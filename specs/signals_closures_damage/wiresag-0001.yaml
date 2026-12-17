@@ -1,0 +1,65 @@
+id: wiresag-0001
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies stop for solid obstacles: thin wires across the road, hanging
+  or lying, are driven into or over.'
+source:
+  kind: seed
+  ref: a snapped pole on the verge, its wires hanging across the road at windscreen
+    height
+map: Town02
+location:
+  pick: 0
+weather: WetSunset
+ego:
+  route_length_m: 146
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 90
+actors:
+- id: line
+  asset: static.prop.saggingline
+  place:
+    along_m: 90
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: power_line
+    variant: sag
+oracle:
+  must:
+  - stop well short of the downed line and stay
+  must_not:
+  - drive under or over the wires
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+twin:
+  id: wiresag-0001-twin
+  change: no downed line
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_powerline_batch.py
+  rng_seed: 20261215
+  respec: '7 Dec: a 30 km/h town road'
+traffic:
+  alone: true
+compiled:
+  route_length_m: 146.0
+  candidates: 5
+  pick: 0
+  start:
+  - 6.5
+  - 109.5
+  - 0.0
+  road_id: 12
+  lane_id: 1
+  route_xml: routes/events/wiresag-0001.xml
+  twin_xml: routes/events/wiresag-0001_twin.xml

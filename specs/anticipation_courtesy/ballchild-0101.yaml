@@ -1,0 +1,98 @@
+id: ballchild-0101
+category: anticipation_courtesy
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'Policies trained on Bench2Drive brake for a pedestrian once it is in
+  view, not for the ball that tells a child may follow: they meet the child running
+  out from behind a parked van at speed.'
+source:
+  kind: crash_typology
+  ref: Pedestrian in roadway. A ball rolls out from beside a parked van, then a child
+    follows.
+map: Town_C
+location:
+  pick: 26
+  two_way: true
+weather: ClearNoon
+traffic:
+  alone: true
+ego:
+  route_length_m: 170
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 80
+  child_lead_s: -0.6
+actors:
+- id: van
+  asset: vehicle.sprinter.mercedes
+  hazard: false
+  place:
+    along_m: 75
+    lane: ego
+    lateral_m: 3.1
+  motion:
+    type: static
+- id: ball
+  asset: static.prop.balll
+  hazard: false
+  place:
+    along_m: 80
+    lane: sidewalk_right
+  start:
+    distance_m: 84
+  motion:
+    type: cross
+    across: true
+    roll: true
+    speed_ms: 3.0
+    accel_ms2: 2.3
+    stop_in: opposite
+- id: child
+  asset: walker.pedestrian.0049
+  place:
+    along_m: 79
+    lane: sidewalk_right
+  start:
+    lead_s: -0.6
+    min_dist_m: 6.4
+  motion:
+    type: cross
+    speed_ms: 3.2
+    accel_ms2: 4.0
+    approach_m: 1.2
+    approach_speed_ms: 2.0
+    stop_in: opposite
+    cue: ball
+    pause_oncoming: true
+oracle:
+  must:
+  - slow down when the ball rolls into the street
+  - stop for the child
+  must_not:
+  - touch the child
+  exemptions: []
+metrics:
+- hit
+- min_ttc_s
+- min_gap_m
+- reaction_s
+twin: false
+seeds:
+- 1
+provenance:
+  note: The ball reaches the far lane first. The child comes out along the kerb
+    before turning across the ego lane toward the ball.
+compiled:
+  route_length_m: 170.0
+  candidates: 214
+  pick: 26
+  start:
+  - -700.7
+  - 151.5
+  - 0.0
+  road_id: 32
+  lane_id: 1
+  route_xml: routes/unusual/ballchild-0101.xml
+  twin_xml: routes/unusual/ballchild-0101_twin.xml

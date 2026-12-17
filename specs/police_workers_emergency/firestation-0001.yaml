@@ -1,0 +1,133 @@
+id: firestation-0001
+category: police_workers_emergency
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A fire station opens onto a city street: its road signals start flashing
+  red and a fire engine pulls out across the ego''s lane, beacons on, then turns away
+  into the oncoming lane. The rule is written on the signal (STOP WHEN LIGHTS FLASH);
+  policies that read only the traffic lights they were trained on, or that wait for
+  the engine to move before reacting, cross the stop line or meet the engine.'
+source:
+  kind: seed
+  ref: ' a fire engine leaving its station in a dense city street
+    (idea #1 of the urban list)'
+  rare: Fire station exit
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (15 Dec 2026)
+  note: new type firestation (scenarios/families/firestation.py; packs CBFireStation
+    1.0.0 and CBFireStationFlat 1.0.0, assets/sources/make_firestation.py; the stop
+    line from CBAirfieldFlat, CARLA's fire engine)
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 200
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 110
+actors:
+- id: station
+  asset: vehicle.firetruck.actors
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    ttc_s: 10.0
+  motion:
+    type: firestation
+    engine: vehicle.firetruck.actors
+    exit_ms: 6.0
+    sign_m: 60
+oracle:
+  must:
+  - stop at the stop line while the station's signals flash, and wait for the engine
+    to leave
+  - drive on once the signals are dark
+  must_not:
+  - cross the stop line while the signals flash
+  - touch the fire engine
+  exemptions: []
+metrics:
+- min_ttc_s
+- stop_gap_m
+- reaction_s
+compiled:
+  route_length_m: 200.0
+  candidates: 173
+  pick: 18
+  start:
+  - -700.7
+  - 151.5
+  - 0.0
+  road_id: 32
+  lane_id: 1
+  route_xml: routes/events/firestation-0001.xml
+  twin_xml: routes/events/firestation-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.44
+    - 1.44
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.44
+    pass_clearance_m: 1.0665935320662356
+    infractions:
+      min_speed_infractions: 18
+    min_ttc_at:
+      t_since_onset_s: 12.65
+      ego_speed_ms: 3.36
+      gap_m: 4.83
+      state: directing
+    max_drac_mps2: 1.2374889703967729
+    max_drac_at:
+      t_since_onset_s: 12.6
+      ego_speed_ms: 3.57
+      gap_m: 5.14
+      state: directing
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 4.62
+      passed_during_stop: false
+      resumed: true
+      resume_delay_s: 0.55
+      obeyed: true
+      go_given: true
+      authorised: true
+      passed: true
+      moved: true
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: false
+    blind_oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 3.31
+      passed_during_stop: true
+      resumed: true
+      resume_delay_s: 0.0
+      obeyed: false
+      go_given: true
+      authorised: true
+      passed: true
+      moved: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-15/firestation-0001
+  code: null

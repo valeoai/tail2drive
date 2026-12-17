@@ -1,0 +1,73 @@
+id: busgate-0101
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies trained on Bench2Drive follow the vehicle ahead and read no
+  access sign: behind a bus they stay in its lane into the bus-only section instead
+  of moving to the free lane.'
+source:
+  kind: seed
+  ref: two lanes; the right one becomes a bus-only lane at a bus gate, a bus ahead
+    in it; the car must move to the free lane before the gate
+map: Town15
+location:
+  pick: 241
+  avoid_starts:
+  - - -289.9
+    - 5103.3
+  - - 3194.5
+    - 3825.6
+  - - 3636.9
+    - 5077.3
+  - - -1436.3
+    - 3797.8
+weather: WetSunset
+ego:
+  route_length_m: 166
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 110
+actors:
+- id: gate
+  asset: static.prop.busgatesign
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: bus_gate
+    variant: lane
+    bus_ahead_m: 25
+    bus_ms: 6.5
+    sign_before_m: 45.0
+    shift_before_m: 70.0
+oracle:
+  must:
+  - move to the free lane before the bus gate
+  must_not:
+  - drive into the bus-only lane past the gate
+  exemptions: []
+metrics:
+- obeyed
+twin: false
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_busgate_batch.py
+  rng_seed: 20261212
+compiled:
+  route_length_m: 166.0
+  candidates: 215
+  pick: 172
+  start:
+  - 595.0
+  - 459.0
+  - 114.8
+  road_id: 265
+  lane_id: -3
+  route_xml: routes/infrastructure/busgate-0101.xml
+  twin_xml: routes/infrastructure/busgate-0101_twin.xml

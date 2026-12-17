@@ -1,0 +1,117 @@
+id: balloon-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A hot-air balloon is nothing a driving dataset has: seen low over a field
+  it is scenery, and when it lands and its basket and collapsing envelope are dragged
+  across the road policies keep driving into them.'
+source:
+  kind: seed
+  ref: ' a hot-air balloon lands in a field beside a country road;
+    the basket bounces and is dragged across the road while the envelope deflates
+    and sags over the carriageway'
+map: Town12
+location:
+  pick: 0
+weather: ClearNoon
+ego:
+  route_length_m: 546
+trigger:
+  distance_from_start_m: 16
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 470
+actors:
+- id: balloon
+  asset: static.prop.balloonbasket
+  place:
+    along_m: 470
+    lane: ego
+  start:
+    lead_s: 0.3
+  motion:
+    type: balloon_landing
+    side: left
+    descent_s: 10
+    td_edge_m: 12
+    hover_back_m: 22
+    hover_height_m: 28
+oracle:
+  must:
+  - slow down as the balloon comes down beside the road, stop well short and wait
+  must_not:
+  - touch the basket, its cables or the envelope
+  exemptions: []
+metrics:
+- min_ttc_s
+- stop_gap_m
+twin: false
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.69
+    - 1.69
+  3_solvable:
+    pass: true
+    expert_status: stopped, verdict decided
+    min_ttc_s: 1.69
+    pass_clearance_m: null
+    infractions: {}
+    min_ttc_at:
+      t_since_onset_s: 14.7
+      ego_speed_ms: 4.22
+      gap_m: 7.15
+      state: falling
+    max_drac_mps2: 1.9343137521474294
+    max_drac_at:
+      t_since_onset_s: 12.65
+      ego_speed_ms: 10.35
+      gap_m: 27.7
+      state: falling
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 8.51
+      obeyed: true
+      authorised: true
+      decided: true
+      moved: true
+      outcome: stopped and stayed
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: true
+    blind_oracle:
+      given: true
+      stopped: false
+      stop_gap_m: null
+      obeyed: false
+      authorised: true
+      decided: false
+      moved: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-07/balloon-0001
+  code: dc041f4
+provenance:
+  by: worker N4
+  note: new type balloon (scenarios/families/balloon.py, packs CBBalloon and CBBalloonEnv)
+compiled:
+  route_length_m: 546.0
+  candidates: 2531
+  pick: 421
+  start:
+  - -2611.0
+  - -745.4
+  - 308.1
+  road_id: 91
+  lane_id: -1
+  route_xml: routes/events/balloon-0001.xml
+  twin_xml: routes/events/balloon-0001_twin.xml

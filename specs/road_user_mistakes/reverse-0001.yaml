@@ -1,0 +1,101 @@
+id: reverse-0001
+category: road_user_mistakes
+scenario_type: CornerScenario
+status: gated
+hypothesis: Policies trained on Bench2Drive see parked cars pull out forwards, not
+  one reversing out of a driveway or a spot across the lane, rear first.
+source:
+  kind: crash_typology
+  ref: a driver backs out of a driveway into the street without seeing the traffic
+map: Town03
+location:
+  pick: 39
+weather: ClearNoon
+ego:
+  route_length_m: 180
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 60
+actors:
+- id: car
+  asset: vehicle.lincoln.mkz
+  place:
+    along_m: 60
+    lane: ego
+  start:
+    ttc_s: 3.3
+  motion:
+    type: reverse_out
+    angle_deg: 90
+    then: drive_off
+    speed_ms: 1.7
+    start_gap_m: 0.6
+    intrude_m: 0.5
+    drive_speed_ms: 6.9
+oracle:
+  must:
+  - slow down or stop for the reversing car
+  - go on once it has cleared the lane or drives off
+  must_not:
+  - touch the car
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.43
+    - 1.43
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.43
+    pass_clearance_m: null
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at:
+      t_since_onset_s: 3.9
+      ego_speed_ms: 5.68
+      gap_m: 8.11
+      state: moving
+    max_drac_mps2: 2.6683638628625737
+    max_drac_at:
+      t_since_onset_s: 1.6
+      ego_speed_ms: 11.82
+      gap_m: 26.16
+      state: moving
+  4_not_trivial:
+    pass: true
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 17
+  runs_dir: runs/2026-11-26/reverse-0001
+  code: e6f91ac
+provenance:
+  by: generator
+  generator: loop/gen_reversing_batch.py
+  rng_seed: 20261140
+compiled:
+  route_length_m: 160.0
+  candidates: 2
+  pick: 1
+  start:
+  - 175.5
+  - 190.8
+  - 2.8
+  road_id: 67
+  lane_id: -2
+  route_xml: routes/unusual/reverse-0001.xml
+  twin_xml: routes/unusual/reverse-0001_twin.xml

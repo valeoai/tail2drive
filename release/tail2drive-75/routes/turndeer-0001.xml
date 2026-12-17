@@ -1,0 +1,77 @@
+<routes>
+  <route id="900001" town="Town07">
+    <waypoints>
+      <position x="-198.4" y="-81.5" z="0.0" />
+      <position x="-198.4" y="-83.5" z="0.0" />
+      <position x="-198.4" y="-85.5" z="0.0" />
+      <position x="-198.4" y="-87.5" z="0.0" />
+      <position x="-198.4" y="-89.5" z="0.0" />
+      <position x="-198.4" y="-91.5" z="0.0" />
+      <position x="-198.4" y="-93.5" z="0.0" />
+      <position x="-198.4" y="-95.5" z="0.0" />
+      <position x="-198.4" y="-97.5" z="0.0" />
+      <position x="-198.4" y="-99.5" z="0.0" />
+      <position x="-198.4" y="-101.5" z="0.0" />
+      <position x="-198.4" y="-103.5" z="0.0" />
+      <position x="-198.4" y="-105.5" z="0.0" />
+      <position x="-198.4" y="-107.5" z="0.0" />
+      <position x="-198.3" y="-109.5" z="0.0" />
+      <position x="-198.3" y="-111.5" z="0.0" />
+      <position x="-198.3" y="-113.5" z="0.0" />
+      <position x="-198.3" y="-115.5" z="0.0" />
+      <position x="-198.3" y="-117.5" z="0.0" />
+      <position x="-198.3" y="-119.5" z="0.0" />
+      <position x="-198.3" y="-121.5" z="0.0" />
+      <position x="-198.3" y="-123.5" z="0.0" />
+      <position x="-198.3" y="-125.5" z="0.0" />
+      <position x="-198.3" y="-127.5" z="0.0" />
+      <position x="-198.3" y="-129.5" z="0.0" />
+      <position x="-198.3" y="-131.5" z="0.0" />
+      <position x="-198.3" y="-133.5" z="0.0" />
+      <position x="-198.3" y="-135.5" z="0.0" />
+      <position x="-198.3" y="-137.5" z="0.0" />
+      <position x="-198.3" y="-139.5" z="0.0" />
+      <position x="-198.3" y="-141.5" z="0.0" />
+      <position x="-198.3" y="-143.5" z="0.0" />
+      <position x="-198.3" y="-145.5" z="0.0" />
+      <position x="-198.3" y="-147.5" z="0.0" />
+      <position x="-198.3" y="-149.5" z="0.0" />
+      <position x="-189.8" y="-159.5" z="0.1" />
+      <position x="-187.8" y="-159.5" z="0.1" />
+      <position x="-185.8" y="-159.4" z="0.1" />
+      <position x="-183.8" y="-159.4" z="0.1" />
+      <position x="-181.8" y="-159.4" z="0.1" />
+      <position x="-179.8" y="-159.4" z="0.1" />
+      <position x="-177.8" y="-159.4" z="0.1" />
+      <position x="-175.8" y="-159.3" z="0.1" />
+      <position x="-173.8" y="-159.3" z="0.1" />
+      <position x="-171.8" y="-159.3" z="0.1" />
+      <position x="-169.8" y="-159.3" z="0.1" />
+      <position x="-167.8" y="-159.3" z="0.1" />
+      <position x="-165.8" y="-159.2" z="0.1" />
+      <position x="-163.8" y="-159.2" z="0.1" />
+      <position x="-161.8" y="-159.2" z="0.1" />
+      <position x="-159.8" y="-159.2" z="0.1" />
+      <position x="-157.8" y="-159.2" z="0.1" />
+      <position x="-155.8" y="-159.1" z="0.1" />
+      <position x="-153.8" y="-159.1" z="0.1" />
+      <position x="-151.8" y="-159.1" z="0.1" />
+      <position x="-149.8" y="-159.1" z="0.1" />
+      <position x="-147.8" y="-159.1" z="0.1" />
+      <position x="-145.8" y="-159.0" z="0.1" />
+      <position x="-143.8" y="-159.0" z="0.1" />
+      <position x="-141.8" y="-159.0" z="0.1" />
+      <position x="-139.8" y="-159.0" z="0.1" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;turndeer-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;deer&quot;,&quot;asset&quot;:&quot;static.prop.deer&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction_exit&quot;,&quot;along_offset_m&quot;:8.0,&quot;lane&quot;:&quot;ego&quot;,&quot;lateral_m&quot;:0.3,&quot;yaw_deg&quot;:90},&quot;motion&quot;:{&quot;type&quot;:&quot;static&quot;}}],&quot;junction_id&quot;:566}" />
+        <trigger_point x="-198.4" y="-95.5" yaw="270.0" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+      <weather route_percentage="100" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+    </weathers>
+  </route>
+</routes>

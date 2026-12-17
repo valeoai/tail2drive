@@ -1,0 +1,147 @@
+<routes>
+  <route id="900009" town="Town06">
+    <waypoints>
+      <position x="353.5" y="248.1" z="0.0" />
+      <position x="355.5" y="248.1" z="0.0" />
+      <position x="357.5" y="248.1" z="0.0" />
+      <position x="359.5" y="248.1" z="0.0" />
+      <position x="361.5" y="248.1" z="0.0" />
+      <position x="363.5" y="248.1" z="0.0" />
+      <position x="365.5" y="248.2" z="0.0" />
+      <position x="367.5" y="248.2" z="0.0" />
+      <position x="369.5" y="248.2" z="0.0" />
+      <position x="371.5" y="248.2" z="0.0" />
+      <position x="373.5" y="248.2" z="0.0" />
+      <position x="375.5" y="248.2" z="0.0" />
+      <position x="377.5" y="248.2" z="0.0" />
+      <position x="379.5" y="248.2" z="0.0" />
+      <position x="381.5" y="248.2" z="0.0" />
+      <position x="383.5" y="248.2" z="0.0" />
+      <position x="385.5" y="248.2" z="0.0" />
+      <position x="387.5" y="248.2" z="0.0" />
+      <position x="389.5" y="248.2" z="0.0" />
+      <position x="391.5" y="248.2" z="0.0" />
+      <position x="393.5" y="248.2" z="0.0" />
+      <position x="395.5" y="248.2" z="0.0" />
+      <position x="397.5" y="248.2" z="0.0" />
+      <position x="399.5" y="248.2" z="0.0" />
+      <position x="401.5" y="248.2" z="0.0" />
+      <position x="403.5" y="248.2" z="0.0" />
+      <position x="405.5" y="248.2" z="0.0" />
+      <position x="407.5" y="248.2" z="0.0" />
+      <position x="409.5" y="248.2" z="0.0" />
+      <position x="411.5" y="248.2" z="0.0" />
+      <position x="413.5" y="248.2" z="0.0" />
+      <position x="415.5" y="248.2" z="0.0" />
+      <position x="417.5" y="248.2" z="0.0" />
+      <position x="419.5" y="248.2" z="0.0" />
+      <position x="421.5" y="248.2" z="0.0" />
+      <position x="423.5" y="248.2" z="0.0" />
+      <position x="425.5" y="248.2" z="0.0" />
+      <position x="427.5" y="248.2" z="0.0" />
+      <position x="429.5" y="248.2" z="0.0" />
+      <position x="431.5" y="248.2" z="0.0" />
+      <position x="433.5" y="248.2" z="0.0" />
+      <position x="435.5" y="248.2" z="0.0" />
+      <position x="437.5" y="248.2" z="0.0" />
+      <position x="439.5" y="248.2" z="0.0" />
+      <position x="441.5" y="248.2" z="0.0" />
+      <position x="443.5" y="248.2" z="0.0" />
+      <position x="445.5" y="248.2" z="0.0" />
+      <position x="447.5" y="248.2" z="0.0" />
+      <position x="449.5" y="248.2" z="0.0" />
+      <position x="451.5" y="248.2" z="0.0" />
+      <position x="453.5" y="248.2" z="0.0" />
+      <position x="455.5" y="248.2" z="0.0" />
+      <position x="457.5" y="248.2" z="0.0" />
+      <position x="459.5" y="248.2" z="0.0" />
+      <position x="461.5" y="248.2" z="0.0" />
+      <position x="463.5" y="248.2" z="0.0" />
+      <position x="465.5" y="248.2" z="0.0" />
+      <position x="467.5" y="248.2" z="0.0" />
+      <position x="469.5" y="248.2" z="0.0" />
+      <position x="471.5" y="248.2" z="0.0" />
+      <position x="473.5" y="248.2" z="0.0" />
+      <position x="475.5" y="248.2" z="0.0" />
+      <position x="477.5" y="248.2" z="0.0" />
+      <position x="479.5" y="248.2" z="0.0" />
+      <position x="481.5" y="248.2" z="0.0" />
+      <position x="483.5" y="248.2" z="0.0" />
+      <position x="485.5" y="248.2" z="0.0" />
+      <position x="487.5" y="248.2" z="0.0" />
+      <position x="489.5" y="248.2" z="0.0" />
+      <position x="491.5" y="248.2" z="0.0" />
+      <position x="493.5" y="248.2" z="0.0" />
+      <position x="495.5" y="248.2" z="0.0" />
+      <position x="497.5" y="248.2" z="0.0" />
+      <position x="499.5" y="248.2" z="0.0" />
+      <position x="501.5" y="248.2" z="0.0" />
+      <position x="503.5" y="248.2" z="0.0" />
+      <position x="505.5" y="248.2" z="0.0" />
+      <position x="507.5" y="248.2" z="0.0" />
+      <position x="509.5" y="248.2" z="0.0" />
+      <position x="511.5" y="248.2" z="0.0" />
+      <position x="513.5" y="248.2" z="0.0" />
+      <position x="515.5" y="248.2" z="0.0" />
+      <position x="517.5" y="248.2" z="0.0" />
+      <position x="519.5" y="248.2" z="0.0" />
+      <position x="521.5" y="248.2" z="0.0" />
+      <position x="523.5" y="248.2" z="0.0" />
+      <position x="525.5" y="248.2" z="0.0" />
+      <position x="527.5" y="248.2" z="0.0" />
+      <position x="529.5" y="248.2" z="0.0" />
+      <position x="531.5" y="248.2" z="0.0" />
+      <position x="533.5" y="248.2" z="0.0" />
+      <position x="535.5" y="248.2" z="0.0" />
+      <position x="537.5" y="248.2" z="0.0" />
+      <position x="539.5" y="248.2" z="0.0" />
+      <position x="541.5" y="248.2" z="0.0" />
+      <position x="543.5" y="248.2" z="0.0" />
+      <position x="545.5" y="248.2" z="0.0" />
+      <position x="547.5" y="248.2" z="0.0" />
+      <position x="549.5" y="248.2" z="0.0" />
+      <position x="551.5" y="248.2" z="0.0" />
+      <position x="553.5" y="248.2" z="0.0" />
+      <position x="555.5" y="248.2" z="0.0" />
+      <position x="557.5" y="248.2" z="0.0" />
+      <position x="559.5" y="248.2" z="0.0" />
+      <position x="561.5" y="248.2" z="0.0" />
+      <position x="563.5" y="248.2" z="0.0" />
+      <position x="565.5" y="248.2" z="0.0" />
+      <position x="567.5" y="248.2" z="0.0" />
+      <position x="569.5" y="248.2" z="0.0" />
+      <position x="571.5" y="248.2" z="0.0" />
+      <position x="573.5" y="248.2" z="0.0" />
+      <position x="575.5" y="248.2" z="0.0" />
+      <position x="577.5" y="248.2" z="0.0" />
+      <position x="579.5" y="248.2" z="0.0" />
+      <position x="581.5" y="248.2" z="0.0" />
+      <position x="583.5" y="248.2" z="0.0" />
+      <position x="585.5" y="248.2" z="0.0" />
+      <position x="587.5" y="248.2" z="0.0" />
+      <position x="589.5" y="248.2" z="0.0" />
+      <position x="591.5" y="248.2" z="0.0" />
+      <position x="593.5" y="248.2" z="0.0" />
+      <position x="595.5" y="248.2" z="0.0" />
+      <position x="597.5" y="248.2" z="0.0" />
+      <position x="599.6" y="248.2" z="0.0" />
+      <position x="601.7" y="248.2" z="0.0" />
+      <position x="603.9" y="248.1" z="0.0" />
+      <position x="606.1" y="248.0" z="0.0" />
+      <position x="608.3" y="247.8" z="0.0" />
+      <position x="610.5" y="247.6" z="0.0" />
+      <position x="612.7" y="247.3" z="0.0" />
+      <position x="614.8" y="247.0" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_9" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;cargo-0009&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;bicycle&quot;,&quot;asset&quot;:&quot;static.prop.bicyclefallen&quot;,&quot;place&quot;:{&quot;along_m&quot;:30,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;activate_after_s&quot;:6.0,&quot;release_after_s&quot;:10.0,&quot;gap_m&quot;:22},&quot;motion&quot;:{&quot;type&quot;:&quot;drop&quot;,&quot;source&quot;:&quot;truck&quot;,&quot;carrier&quot;:&quot;vehicle.sprinter.mercedes&quot;,&quot;carrier_speed_ms&quot;:9.3,&quot;kick_ms&quot;:2.7,&quot;load_rotation&quot;:[0.0,0.0,0.0],&quot;roof_slide_accel_ms2&quot;:5.0}}],&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="367.5" y="248.2" yaw="0.0" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

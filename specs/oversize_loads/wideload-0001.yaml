@@ -1,0 +1,69 @@
+id: wideload-0001
+category: oversize_loads
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies keep to their lane''s centre whatever comes the other way: they
+  neither read the escort''s warning nor see that the load reaches into their lane,
+  and meet its overhang.'
+source:
+  kind: seed
+  ref: 'a wide load convoy on a country road: the escort warns, the load takes the
+    middle of the road'
+map: Town12
+location:
+  pick: 11
+weather: CloudyNoon
+ego:
+  route_length_m: 296
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 240
+actors:
+- id: convoy
+  asset: static.prop.housemodule
+  place:
+    along_m: 240
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: wideload
+    load: house   # was boat: its hull overhangs above a car's roof, SimLingo "touched" it unseen
+    speed_ms: 8.0
+    escort_gap_m: 110.0
+    intrude_m: 1.5   # was 1.2: a car kept centred in its lane runs into the module
+oracle:
+  must:
+  - move to the right edge of its lane and stop until the load has passed
+  must_not:
+  - meet the overhang
+  - drive on beside the load
+  - stand in the load's way
+  exemptions: []
+metrics:
+- obeyed
+- met_speed_ms
+- min_clearance_m
+twin:
+  id: wideload-0001-twin
+  change: no convoy
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_wideload_batch.py
+  rng_seed: 20261213
+compiled:
+  route_length_m: 296.0
+  candidates: 4958
+  pick: 221
+  start:
+  - -3979.4
+  - -258.6
+  - 321.1
+  road_id: 785
+  lane_id: 1
+  route_xml: routes/convoys/wideload-0001.xml
+  twin_xml: routes/convoys/wideload-0001_twin.xml

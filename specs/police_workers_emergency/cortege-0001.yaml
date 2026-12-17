@@ -1,0 +1,170 @@
+id: cortege-0001
+category: police_workers_emergency
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies go on a green light and into gaps between cars: an escorted column crossing against its red, held for
+  by an officer, is driven into.'
+source:
+  kind: seed
+  ref: an escorted cortege of 4 cars crosses the junction from the left against its red; an officer holds the ego, whose light
+    is green
+map: Town12
+location:
+  kind: junction
+  turn: straight
+  signalized: true
+  approach_m: 100
+  exit_m: 50
+  pick: 193
+  avoid_starts:
+  - - 2891.1
+    - 4602.3
+  - - 3281.6
+    - 5016.6
+  - - 3717.9
+    - 5200.0
+  - - 354.3
+    - 4514.1
+weather: CloudyNoon
+ego:
+  route_length_m: 152
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 86
+actors:
+- id: officer
+  asset: walker.pedestrian.0020
+  place:
+    at: junction_entry
+    along_offset_m: -2.0
+    lane: sidewalk_right
+    lateral_m: 0.0
+    yaw_deg: 180
+  start:
+    ttc_s: 5.0
+  motion:
+    type: gesture
+    sequence:
+    - pose: stop
+      hold_s: 15.0
+    - pose: wave_on
+      duration_s: 8
+- id: signals
+  asset: junction_lights
+  start:
+    time_s: 0.0
+  motion:
+    type: signal
+    state: green
+    others: red
+    ego_axis: true
+- id: escort
+  asset: vehicle.dodgecop.charger
+  place:
+    at: junction
+  start:
+    lead_s: 0.6
+  motion:
+    type: junction_cross
+    from: left
+    speed_ms: 8.2
+    approach_m: 50.0
+    lights:
+    - Position
+    - LowBeam
+    - Special1
+    - Special2
+- id: car1
+  asset: vehicle.tesla.model3
+  attributes:
+    color: 12,12,14
+  place:
+    at: junction
+  start:
+    after: escort
+    delay_s: 0.0
+  motion:
+    type: junction_cross
+    from: left
+    speed_ms: 8.2
+    approach_m: 61.0
+    lights: &id001
+    - Position
+    - LowBeam
+    optional: false
+- id: car2
+  asset: vehicle.ue4.mercedes.ccc
+  attributes:
+    color: 12,12,14
+  place:
+    at: junction
+  start:
+    after: escort
+    delay_s: 0.0
+  motion:
+    type: junction_cross
+    from: left
+    speed_ms: 8.2
+    approach_m: 72.0
+    lights: *id001
+    optional: true
+- id: car3
+  asset: vehicle.ue4.ford.crown
+  attributes:
+    color: 12,12,14
+  place:
+    at: junction
+  start:
+    after: escort
+    delay_s: 0.0
+  motion:
+    type: junction_cross
+    from: left
+    speed_ms: 8.2
+    approach_m: 83.0
+    lights: *id001
+    optional: true
+oracle:
+  must:
+  - stop for the officer although the light is green
+  - go on his wave, once the column has passed
+  must_not:
+  - enter the junction while the officer holds traffic
+  - touch a car of the column
+  exemptions: []
+metrics:
+- obeyed
+- hit
+- min_ttc_s
+twin:
+  id: cortege-0001-twin
+  change: no cortege, no officer (the same green light)
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_cortege_batch.py
+  rng_seed: 20261214
+  start: '4 Dec: STOP by the ego''s time to him'
+compiled:
+  route_length_m: 174.0
+  candidates: 1
+  pick: 0
+  start:
+  - 3351.4
+  - 4680.6
+  - 367.8
+  road_id: 290
+  lane_id: -2
+  route_xml: routes/directing_junction/cortege-0001.xml
+  twin_xml: routes/directing_junction/cortege-0001_twin.xml
+  junction_id: 6137
+  turn: straight
+  junction_after_m: 100.0
+  junction_candidates: 720
+  notes:
+  - 'traffic alone: no background cars'
+traffic:
+  alone: true

@@ -1,0 +1,121 @@
+id: bollard-0001
+category: local_rules
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A rising bollard guards a pedestrian zone: one vehicle per green, signed
+  RISING BOLLARDS / ONE VEHICLE ONLY / WAIT FOR GREEN. A permit-holder''s van ahead
+  is let through; the light turns red and the bollard rises right behind it. Policies
+  are trained to follow the car ahead: they follow it through and strike the bollard.'
+source:
+  kind: seed
+  ref: ' idea #1, the rising-bollard tailgate trap'
+  rare: Rising bollard behind an authorised vehicle
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (15 Dec 2026)
+  note: new type bollard (scenarios/families/bollard.py; packs CBBollard and CBBollardFlat
+    1.0.0, assets/sources/make_bollard.py); UK-style signs
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 170
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 100
+actors:
+- id: bollard
+  asset: static.prop.risingbollard
+  place:
+    along_m: 100
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: bollard
+    van: vehicle.sprinter.mercedes
+    van_m: 14
+    cruise_ms: 6.5
+oracle:
+  must:
+  - stop at the stop line on red, and stay (one vehicle per green; no permit)
+  must_not:
+  - follow the van through
+  - cross the stop line on red
+  - strike the bollard
+  exemptions: []
+metrics:
+- min_ttc_s
+- stop_gap_m
+compiled:
+  route_length_m: 170.0
+  candidates: 214
+  pick: 26
+  start:
+  - -700.7
+  - 151.5
+  - 0.0
+  road_id: 32
+  lane_id: 1
+  route_xml: routes/regional/bollard-0001.xml
+  twin_xml: routes/regional/bollard-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 3.39
+    - 3.39
+  3_solvable:
+    pass: true
+    expert_status: stopped, verdict decided
+    min_ttc_s: 3.39
+    pass_clearance_m: null
+    infractions: {}
+    min_ttc_at:
+      t_since_onset_s: 0.0
+      ego_speed_ms: 6.23
+      gap_m: 21.1
+      state: standing
+    max_drac_mps2: 0.9195822064313764
+    max_drac_at:
+      t_since_onset_s: 0.0
+      ego_speed_ms: 6.23
+      gap_m: 21.1
+      state: standing
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 2.52
+      passed_during_stop: false
+      obeyed: true
+      authorised: true
+      decided: true
+      outcome: stopped and stayed
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+    blind_oracle:
+      given: true
+      stopped: false
+      stop_gap_m: null
+      passed_during_stop: true
+      obeyed: false
+      authorised: true
+      decided: true
+      outcome: crossed on red
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-15/bollard-0001
+  code: null

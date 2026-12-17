@@ -1,0 +1,55 @@
+id: xgate-0001
+category: crossings
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies trained on Bench2Drive never met a level crossing: they treat the lowered boom as an obstacle to pass
+  or stop at it too late, on the deck.'
+source:
+  kind: seed
+  ref: the red lamps of a level crossing start flashing as the car comes, the gates come down and a train crosses the road
+map: Town12
+location:
+  pick: 350
+weather: ClearNoon
+ego:
+  route_length_m: 176
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 90
+  onset_ttc_s: 8.0
+actors:
+- id: crossing
+  asset: static.prop.locomotive
+  place:
+    along_m: 90
+    lane: ego
+  start:
+    ttc_s: 8.0
+  motion:
+    type: level_crossing
+    variant: gate
+    train_ms: 20.0
+    from_side: 1
+    coaches: 3
+oracle:
+  must:
+  - stop before the crossing while its lamps flash, go once they are dark
+  must_not:
+  - be on the crossing while the lamps flash
+  - go round a lowered gate
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin:
+  id: xgate-0001-twin
+  change: no crossing
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_railway_batch.py
+  rng_seed: 20261202

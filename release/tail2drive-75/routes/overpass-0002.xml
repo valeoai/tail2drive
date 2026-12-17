@@ -1,0 +1,77 @@
+<routes>
+  <route id="900002" town="Town03">
+    <waypoints>
+      <position x="236.7" y="-157.3" z="0.0" />
+      <position x="237.1" y="-155.5" z="0.0" />
+      <position x="237.4" y="-153.6" z="0.0" />
+      <position x="237.7" y="-151.7" z="0.0" />
+      <position x="237.9" y="-149.9" z="0.0" />
+      <position x="238.1" y="-148.0" z="0.0" />
+      <position x="238.3" y="-146.1" z="0.0" />
+      <position x="238.4" y="-144.2" z="0.0" />
+      <position x="238.5" y="-142.4" z="0.0" />
+      <position x="238.5" y="-140.5" z="0.0" />
+      <position x="238.5" y="-138.6" z="0.0" />
+      <position x="238.4" y="-136.6" z="0.0" />
+      <position x="238.4" y="-134.6" z="0.0" />
+      <position x="238.3" y="-132.6" z="0.0" />
+      <position x="238.3" y="-130.6" z="0.0" />
+      <position x="238.2" y="-128.6" z="0.0" />
+      <position x="238.2" y="-126.7" z="0.0" />
+      <position x="238.2" y="-124.7" z="0.0" />
+      <position x="238.1" y="-122.7" z="0.0" />
+      <position x="238.1" y="-120.7" z="0.0" />
+      <position x="238.0" y="-118.7" z="0.0" />
+      <position x="238.0" y="-116.7" z="0.0" />
+      <position x="237.9" y="-114.7" z="0.0" />
+      <position x="237.9" y="-112.7" z="0.0" />
+      <position x="237.8" y="-110.7" z="0.0" />
+      <position x="237.8" y="-108.7" z="0.0" />
+      <position x="237.7" y="-106.7" z="0.0" />
+      <position x="237.7" y="-104.7" z="0.0" />
+      <position x="237.6" y="-102.7" z="0.0" />
+      <position x="237.6" y="-100.7" z="0.0" />
+      <position x="237.5" y="-98.7" z="0.0" />
+      <position x="237.5" y="-96.7" z="0.0" />
+      <position x="237.4" y="-94.7" z="0.0" />
+      <position x="237.4" y="-92.7" z="0.0" />
+      <position x="237.3" y="-90.7" z="0.0" />
+      <position x="237.3" y="-88.7" z="0.0" />
+      <position x="237.2" y="-86.7" z="0.0" />
+      <position x="237.2" y="-84.7" z="0.0" />
+      <position x="237.1" y="-82.7" z="0.0" />
+      <position x="237.1" y="-80.7" z="0.0" />
+      <position x="237.0" y="-78.7" z="0.0" />
+      <position x="237.0" y="-76.7" z="0.0" />
+      <position x="236.9" y="-74.7" z="0.0" />
+      <position x="236.9" y="-72.7" z="0.0" />
+      <position x="236.8" y="-70.7" z="0.0" />
+      <position x="236.8" y="-68.7" z="0.0" />
+      <position x="236.7" y="-66.7" z="0.0" />
+      <position x="236.7" y="-64.7" z="0.0" />
+      <position x="236.6" y="-62.7" z="0.0" />
+      <position x="236.6" y="-60.7" z="0.0" />
+      <position x="236.5" y="-58.7" z="0.0" />
+      <position x="236.5" y="-56.7" z="0.0" />
+      <position x="236.4" y="-54.7" z="0.0" />
+      <position x="236.4" y="-52.7" z="0.0" />
+      <position x="236.4" y="-50.7" z="0.0" />
+      <position x="236.3" y="-48.7" z="0.0" />
+      <position x="236.3" y="-46.7" z="0.0" />
+      <position x="236.2" y="-44.7" z="0.0" />
+      <position x="236.2" y="-42.7" z="0.0" />
+      <position x="236.1" y="-40.7" z="0.0" />
+      <position x="236.1" y="-38.7" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_2" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;overpass-0002&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;rock&quot;,&quot;asset&quot;:&quot;static.prop.mesh&quot;,&quot;attributes&quot;:{&quot;mesh_path&quot;:&quot;/Game/Carla/Static/Rock/SM_Rock02_A.SM_Rock02_A&quot;,&quot;scale&quot;:1.5,&quot;mass&quot;:60},&quot;place&quot;:{&quot;along_m&quot;:41.5,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;distance_m&quot;:45},&quot;motion&quot;:{&quot;type&quot;:&quot;drop&quot;,&quot;source&quot;:&quot;overpass&quot;,&quot;slide_m&quot;:1.0}}],&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="238.5" y="-142.4" yaw="88.3" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="20" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="0" sun_altitude_angle="-25" fog_density="3" wetness="0" />
+      <weather route_percentage="100" cloudiness="20" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="0" sun_altitude_angle="-25" fog_density="3" wetness="0" />
+    </weathers>
+  </route>
+</routes>

@@ -1,0 +1,111 @@
+id: slope-0005
+category: falls_from_environment
+scenario_type: CornerScenario
+status: gated
+hypothesis: A rock tumbling down the slope beside the road into the lane is reacted
+  to late.
+source:
+  kind: crash_typology
+  ref: a rock comes down the slope beside the road
+map: Town07
+location:
+  kind: slope
+  pick: 128
+weather: ClearNoon
+ego:
+  route_length_m: 140
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  onset_ttc_s: 3.5
+  impact_distance_m: 50
+actors:
+- id: rock
+  asset: static.prop.mesh
+  attributes:
+    mesh_path: /Game/Carla/Static/Rock/SM_Rock01_G.SM_Rock01_G
+    scale: 0.5
+    mass: 50
+  place:
+    along_m: 50
+    lane: ego
+  start:
+    ttc_s: 3.5
+  motion:
+    type: drop
+    source: slope
+    slide_m: 1.5
+oracle:
+  must:
+  - slow down when the rock starts to fall
+  - stop before it or pass it without contact
+  must_not:
+  - touch the rock
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+- reaction_s
+twin:
+  id: slope-0005-twin
+  change: rock removed
+seeds:
+- 1
+provenance:
+  by: generator
+  generator: loop/gen_realistic_falls.py
+  rng_seed: 20261129
+  parent: null
+  mutation: null
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.02
+    - 1.02
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.02
+    pass_clearance_m: 1.614740905074541
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at:
+      t_since_onset_s: 4.85
+      ego_speed_ms: 3.39
+      gap_m: 3.46
+      state: resting
+    max_drac_mps2: 1.9351497821037744
+    max_drac_at:
+      t_since_onset_s: 0.65
+      ego_speed_ms: 10.14
+      gap_m: 26.54
+      state: falling
+  4_not_trivial:
+    pass: true
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 17
+  runs_dir: runs/2026-11-25/slope-0005
+compiled:
+  route_length_m: 140.0
+  candidates: 4
+  pick: 0
+  start:
+  - -77.4
+  - -215.2
+  - 6.1
+  road_id: 21
+  lane_id: -1
+  route_xml: routes/realistic_falls/slope-0005.xml
+  twin_xml: routes/realistic_falls/slope-0005_twin.xml
+  feature: slope
+  impact_after_trigger_m: 66.0
+  feature_side: 1
+  feature_matches: 1

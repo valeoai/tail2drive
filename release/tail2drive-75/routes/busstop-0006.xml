@@ -1,0 +1,112 @@
+<routes>
+  <route id="900006" town="Town12">
+    <waypoints>
+      <position x="983.7" y="5305.9" z="371.6" />
+      <position x="983.7" y="5307.9" z="371.6" />
+      <position x="983.7" y="5309.9" z="371.6" />
+      <position x="983.7" y="5311.9" z="371.6" />
+      <position x="983.7" y="5313.9" z="371.6" />
+      <position x="983.7" y="5315.9" z="371.5" />
+      <position x="983.7" y="5317.9" z="371.5" />
+      <position x="983.7" y="5319.9" z="371.5" />
+      <position x="983.7" y="5321.9" z="371.5" />
+      <position x="983.7" y="5323.9" z="371.5" />
+      <position x="983.7" y="5325.9" z="371.5" />
+      <position x="983.7" y="5327.9" z="371.5" />
+      <position x="983.7" y="5329.9" z="371.5" />
+      <position x="983.7" y="5331.9" z="371.5" />
+      <position x="983.7" y="5333.9" z="371.5" />
+      <position x="983.7" y="5335.9" z="371.5" />
+      <position x="983.7" y="5337.9" z="371.5" />
+      <position x="983.7" y="5339.9" z="371.5" />
+      <position x="983.7" y="5341.9" z="371.5" />
+      <position x="983.7" y="5343.9" z="371.5" />
+      <position x="983.7" y="5345.9" z="371.5" />
+      <position x="983.7" y="5347.9" z="371.5" />
+      <position x="983.6" y="5349.9" z="371.5" />
+      <position x="983.6" y="5351.9" z="371.5" />
+      <position x="983.6" y="5353.9" z="371.5" />
+      <position x="983.6" y="5355.9" z="371.5" />
+      <position x="983.6" y="5357.9" z="371.5" />
+      <position x="983.6" y="5359.9" z="371.5" />
+      <position x="983.6" y="5361.9" z="371.5" />
+      <position x="983.6" y="5363.9" z="371.5" />
+      <position x="983.6" y="5365.9" z="371.5" />
+      <position x="983.6" y="5367.9" z="371.4" />
+      <position x="983.6" y="5369.9" z="371.4" />
+      <position x="983.6" y="5371.9" z="371.4" />
+      <position x="983.6" y="5373.9" z="371.4" />
+      <position x="983.6" y="5375.9" z="371.4" />
+      <position x="983.6" y="5377.9" z="371.4" />
+      <position x="983.6" y="5379.9" z="371.4" />
+      <position x="983.6" y="5381.9" z="371.4" />
+      <position x="983.6" y="5383.9" z="371.4" />
+      <position x="983.6" y="5385.9" z="371.4" />
+      <position x="983.6" y="5387.9" z="371.4" />
+      <position x="983.6" y="5389.9" z="371.4" />
+      <position x="983.6" y="5391.9" z="371.4" />
+      <position x="983.6" y="5393.9" z="371.4" />
+      <position x="983.6" y="5395.9" z="371.4" />
+      <position x="983.6" y="5397.9" z="371.4" />
+      <position x="983.6" y="5399.9" z="371.4" />
+      <position x="983.6" y="5401.9" z="371.3" />
+      <position x="983.6" y="5403.9" z="371.3" />
+      <position x="983.5" y="5405.9" z="371.3" />
+      <position x="983.5" y="5407.9" z="371.3" />
+      <position x="983.5" y="5409.9" z="371.3" />
+      <position x="983.5" y="5411.9" z="371.3" />
+      <position x="983.5" y="5413.9" z="371.3" />
+      <position x="983.5" y="5415.9" z="371.3" />
+      <position x="983.5" y="5417.9" z="371.3" />
+      <position x="983.5" y="5419.9" z="371.3" />
+      <position x="983.5" y="5421.9" z="371.3" />
+      <position x="983.5" y="5423.9" z="371.3" />
+      <position x="983.5" y="5425.9" z="371.3" />
+      <position x="983.5" y="5427.9" z="371.3" />
+      <position x="983.5" y="5429.9" z="371.3" />
+      <position x="983.5" y="5431.9" z="371.2" />
+      <position x="983.5" y="5433.9" z="371.2" />
+      <position x="983.5" y="5435.9" z="371.2" />
+      <position x="983.5" y="5437.9" z="371.2" />
+      <position x="983.5" y="5439.9" z="371.2" />
+      <position x="983.5" y="5441.9" z="371.2" />
+      <position x="983.5" y="5443.9" z="371.2" />
+      <position x="983.5" y="5445.9" z="371.2" />
+      <position x="983.5" y="5447.9" z="371.2" />
+      <position x="983.5" y="5449.9" z="371.2" />
+      <position x="983.5" y="5451.9" z="371.2" />
+      <position x="983.5" y="5453.9" z="371.2" />
+      <position x="983.5" y="5455.9" z="371.2" />
+      <position x="983.5" y="5457.9" z="371.2" />
+      <position x="983.5" y="5459.9" z="371.2" />
+      <position x="983.4" y="5461.9" z="371.1" />
+      <position x="983.4" y="5463.9" z="371.1" />
+      <position x="983.4" y="5465.9" z="371.1" />
+      <position x="983.4" y="5467.9" z="371.1" />
+      <position x="983.4" y="5469.9" z="371.1" />
+      <position x="983.4" y="5471.9" z="371.1" />
+      <position x="983.4" y="5473.9" z="371.1" />
+      <position x="983.4" y="5475.9" z="371.1" />
+      <position x="983.4" y="5477.9" z="371.1" />
+      <position x="983.4" y="5479.9" z="371.1" />
+      <position x="983.4" y="5481.9" z="371.1" />
+      <position x="983.4" y="5483.9" z="371.1" />
+      <position x="983.4" y="5485.9" z="371.1" />
+      <position x="983.4" y="5487.9" z="371.1" />
+      <position x="983.4" y="5489.9" z="371.0" />
+      <position x="983.4" y="5491.9" z="371.0" />
+      <position x="983.4" y="5493.9" z="371.0" />
+      <position x="983.4" y="5495.9" z="371.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_6" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;busstop-0006&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;bus&quot;,&quot;asset&quot;:&quot;vehicle.fuso.mitsubishi&quot;,&quot;place&quot;:{&quot;along_m&quot;:70,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;bus_depart&quot;,&quot;start_within_m&quot;:30,&quot;merge_m&quot;:18,&quot;speed_ms&quot;:8.9,&quot;accel_ms2&quot;:1.2,&quot;drive_m&quot;:250,&quot;shelter&quot;:true}}]}" />
+        <trigger_point x="983.7" y="5311.9" yaw="90.1" z="371.6" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

@@ -1,0 +1,593 @@
+{
+ "static.prop.cow": {
+  "body": "static.prop.cowbody",
+  "parts": [
+   {
+    "bp": "static.prop.cowleglf",
+    "kind": "leg",
+    "pivot": [
+     0.3729,
+     0.2455,
+     0.7842
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.cowlegrf",
+    "kind": "leg",
+    "pivot": [
+     0.365,
+     -0.2286,
+     0.7842
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.cowleglh",
+    "kind": "leg",
+    "pivot": [
+     -1.0623,
+     0.2127,
+     0.7842
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.cowlegrh",
+    "kind": "leg",
+    "pivot": [
+     -1.0623,
+     -0.2127,
+     0.7842
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   1.425,
+   0.35,
+   0.8
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.8
+  ],
+  "stride_m": 1.71,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.064,
+  "belly_m": 0.64
+ },
+ "static.prop.horse": {
+  "body": "static.prop.horsebody",
+  "parts": [
+   {
+    "bp": "static.prop.horseleglf",
+    "kind": "leg",
+    "pivot": [
+     0.4217,
+     0.2552,
+     0.8856
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.horselegrf",
+    "kind": "leg",
+    "pivot": [
+     0.4217,
+     -0.2552,
+     0.8856
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.horseleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.8934,
+     0.2135,
+     0.8856
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.horselegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.8934,
+     -0.2135,
+     0.8856
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   1.271,
+   0.354,
+   0.95
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.95
+  ],
+  "stride_m": 1.52,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.076,
+  "belly_m": 0.707,
+  "ride": "astride"
+ },
+ "static.prop.sheep": {
+  "body": "static.prop.sheepbody",
+  "parts": [
+   {
+    "bp": "static.prop.sheepleglf",
+    "kind": "leg",
+    "pivot": [
+     0.165,
+     0.1938,
+     0.2443
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.sheeplegrf",
+    "kind": "leg",
+    "pivot": [
+     0.165,
+     -0.1938,
+     0.2443
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.sheepleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.5006,
+     0.1546,
+     0.2443
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.sheeplegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.5006,
+     -0.1546,
+     0.2443
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   0.679,
+   0.255,
+   0.5
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "stride_m": 0.81,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.04,
+  "belly_m": 0.111
+ },
+ "static.prop.pig": {
+  "body": "static.prop.pigbody",
+  "parts": [
+   {
+    "bp": "static.prop.pigleglf",
+    "kind": "leg",
+    "pivot": [
+     0.6179,
+     0.2129,
+     0.3515
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.piglegrf",
+    "kind": "leg",
+    "pivot": [
+     0.6179,
+     -0.2129,
+     0.3515
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.pigleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.3081,
+     0.2233,
+     0.3515
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.piglegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.3081,
+     -0.2233,
+     0.3515
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   0.906,
+   0.307,
+   0.425
+  ],
+  "center": [
+   -0.0,
+   -0.0,
+   0.425
+  ],
+  "stride_m": 1.09,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.034,
+  "belly_m": 0.264
+ },
+ "static.prop.dog": {
+  "body": "static.prop.dogbody",
+  "parts": [
+   {
+    "bp": "static.prop.dogleglf",
+    "kind": "leg",
+    "pivot": [
+     0.1932,
+     0.0983,
+     0.3195
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.doglegrf",
+    "kind": "leg",
+    "pivot": [
+     0.1935,
+     -0.1072,
+     0.3195
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.dogleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.2136,
+     0.0933,
+     0.3195
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.doglegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.2165,
+     -0.1003,
+     0.3195
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   0.473,
+   0.146,
+   0.3
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.3
+  ],
+  "stride_m": 0.57,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.024,
+  "belly_m": 0.27
+ },
+ "static.prop.wolf": {
+  "body": "static.prop.wolfbody",
+  "parts": [
+   {
+    "bp": "static.prop.wolfleglf",
+    "kind": "leg",
+    "pivot": [
+     0.2946,
+     0.1232,
+     0.4152
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.wolflegrf",
+    "kind": "leg",
+    "pivot": [
+     0.2946,
+     -0.1232,
+     0.4152
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.wolfleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.3677,
+     0.0913,
+     0.4152
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.wolflegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.3677,
+     -0.0913,
+     0.4152
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   0.8,
+   0.177,
+   0.425
+  ],
+  "center": [
+   -0.0,
+   -0.0,
+   0.425
+  ],
+  "stride_m": 0.96,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.034,
+  "belly_m": 0.339
+ },
+ "static.prop.fox": {
+  "body": "static.prop.foxbody",
+  "parts": [
+   {
+    "bp": "static.prop.foxleglf",
+    "kind": "leg",
+    "pivot": [
+     0.2135,
+     0.0733,
+     0.2609
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.foxlegrf",
+    "kind": "leg",
+    "pivot": [
+     0.2142,
+     -0.0658,
+     0.2609
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.foxleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.1565,
+     0.0751,
+     0.2609
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.foxlegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.1565,
+     -0.0795,
+     0.2609
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   0.569,
+   0.168,
+   0.25
+  ],
+  "center": [
+   0.0,
+   -0.0,
+   0.25
+  ],
+  "stride_m": 0.68,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.02,
+  "belly_m": 0.219
+ },
+ "static.prop.deer": {
+  "body": "static.prop.deerbody",
+  "parts": [
+   {
+    "bp": "static.prop.deerleglf",
+    "kind": "leg",
+    "pivot": [
+     0.2461,
+     0.2419,
+     0.5886
+    ],
+    "phase": 0.25
+   },
+   {
+    "bp": "static.prop.deerlegrf",
+    "kind": "leg",
+    "pivot": [
+     0.2461,
+     -0.2419,
+     0.5886
+    ],
+    "phase": 0.75
+   },
+   {
+    "bp": "static.prop.deerleglh",
+    "kind": "leg",
+    "pivot": [
+     -0.9585,
+     0.2011,
+     0.5886
+    ],
+    "phase": 0.0
+   },
+   {
+    "bp": "static.prop.deerlegrh",
+    "kind": "leg",
+    "pivot": [
+     -0.9585,
+     -0.2011,
+     0.5886
+    ],
+    "phase": 0.5
+   }
+  ],
+  "extent": [
+   1.007,
+   0.3,
+   0.8
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.8
+  ],
+  "stride_m": 1.21,
+  "amplitude_deg": 26.0,
+  "lift_m": 0.064,
+  "belly_m": 0.41
+ },
+ "static.prop.deliveryrobot": {
+  "body": "static.prop.deliveryrobotbody",
+  "parts": [
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     -0.25,
+     -0.29,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     -0.25,
+     0.29,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     0.0,
+     -0.29,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     0.0,
+     0.29,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     0.25,
+     -0.29,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.deliveryrobotwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     0.25,
+     0.29,
+     0.1
+    ]
+   }
+  ],
+  "extent": [
+   0.375,
+   0.34,
+   0.68
+  ],
+  "center": [
+   0.0,
+   0.0,
+   0.68
+  ],
+  "stride_m": 1.0,
+  "amplitude_deg": 0.0,
+  "lift_m": 0.0
+ },
+ "static.prop.escooter": {
+  "body": "static.prop.escooterbody",
+  "only": true,
+  "ride": "stand",
+  "parts": [
+   {
+    "bp": "static.prop.escooterwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     0.42,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "bp": "static.prop.escooterwheel",
+    "kind": "wheel",
+    "radius": 0.1,
+    "pivot": [
+     -0.4,
+     0.0,
+     0.1
+    ]
+   }
+  ],
+  "extent": [
+   0.54,
+   0.29,
+   0.59
+  ],
+  "center": [
+   -0.015,
+   0.0,
+   0.59
+  ],
+  "stride_m": 1.0,
+  "amplitude_deg": 0.0,
+  "lift_m": 0.0
+ }
+}

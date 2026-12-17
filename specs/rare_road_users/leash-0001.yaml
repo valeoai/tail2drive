@@ -1,0 +1,103 @@
+id: leash-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A dog darts across a street on an extendable lead and stops on the far
+  pavement: the lane is empty again, but the lead now spans the road at bumper height
+  from the owner''s hand to the dog. Policies react to the dog, see the lane clear
+  once it is across, and drive into the lead.'
+source:
+  kind: seed
+  ref: ' idea #5, a dog on an extendable lead across the lane'
+  rare: Dog lead across the road
+map: Town02_Opt
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (15 Dec 2026)
+  note: 'new type leash (scenarios/families/leash.py; pack CBLeash 1.0.0, assets/sources/make_leash.py;
+    the articulated dog of CBAnimals); v2 16 Dec after review: Town02,
+    the dog''s height from a ground profile, the lead from the owner''s hand, a 28
+    mm cord (CBLeash 1.0.1), no tree by the owner'
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 170
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 100
+actors:
+- id: leash
+  asset: static.prop.leadcord050
+  place:
+    along_m: 100
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: leash
+    hold_s: 9.0
+    clear_s: 3.0
+oracle:
+  must:
+  - slow for the dog, then wait until it is back on the owner's side
+  must_not:
+  - touch the lead
+  exemptions: []
+metrics:
+- min_ttc_s
+- reaction_s
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.67
+    - 1.67
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.67
+    pass_clearance_m: 2.448409173928166
+    infractions:
+      min_speed_infractions: 15
+    min_ttc_at:
+      t_since_onset_s: 5.15
+      ego_speed_ms: 5.28
+      gap_m: 8.81
+      state: crossing
+    max_drac_mps2: 3.0997235712185454
+    max_drac_at:
+      t_since_onset_s: 2.2
+      ego_speed_ms: 15.56
+      gap_m: 39.04
+      state: crossing
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-16/leash-0001
+  code: null
+compiled:
+  route_length_m: 170.0
+  candidates: 3
+  pick: 0
+  start:
+  - 6.5
+  - 109.5
+  - 0.0
+  road_id: 12
+  lane_id: 1
+  route_xml: routes/unusual/leash-0001.xml
+  twin_xml: routes/unusual/leash-0001_twin.xml

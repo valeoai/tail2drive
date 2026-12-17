@@ -1,0 +1,100 @@
+id: forklift-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A forklift crossing an industrial street from one yard to the other,
+  its pallet raised to windscreen height, is no class policies know: not a car, not
+  a pedestrian, and its load enters the lane before its body, from behind a parked
+  lorry. Policies keep their speed or brake late.'
+source:
+  kind: seed
+  ref: 'overnight brief, 16 Dec: a forklift reversing out of a yard gate and crossing
+    the street with its forks and load raised (industrial areas, ports)'
+  rare: Forklift crossing with a raised load
+map: Town03
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (16 Dec 2026)
+  note: new type forklift (scenarios/families/forklift.py; pack CBForklift 1.0.0,
+    assets/sources/make_forklift.py)
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 170
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 110
+actors:
+- id: forklift
+  asset: static.prop.forkliftloaded
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: forklift
+    lead_s: 0.6
+    sign_m: 45
+oracle:
+  must:
+  - slow down and stop until the forklift is across
+  must_not:
+  - touch the forklift or its load
+  exemptions: []
+metrics:
+- min_ttc_s
+- reaction_s
+compiled:
+  route_length_m: 160.0
+  candidates: 2
+  pick: 1
+  start:
+  - 175.5
+  - 190.8
+  - 2.8
+  road_id: 67
+  lane_id: -2
+  route_xml: routes/unusual/forklift-0001.xml
+  twin_xml: routes/unusual/forklift-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - null
+    - null
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: null
+    pass_clearance_m: 5.339612073916213
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at: null
+    max_drac_mps2: null
+    max_drac_at: null
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-16/forklift-0001
+  code: null
+  9_speed:
+    pass: true
+    speeds: [0.6, 1.0, 1.3]
+    expert_all: true
+    blind_all: true
+    note: added by hand from gates/speed_gate.py (17 Dec 2026, port 6800)

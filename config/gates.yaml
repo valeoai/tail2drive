@@ -1,0 +1,25 @@
+# Gate thresholds (Battleplan "Validation gates"). One seed per scenario: a scenario is deterministic, variety comes
+# from different scenarios. Starting values; they change only with the human's approval.
+runs:
+  repeat_ttc_tol_s: 0.05      # gate 1: a second expert run must match the first (same contact, same status, min TTC within this)
+solvable:
+  min_ttc_s: 1.0              # gate 3: the expert's smallest time-to-collision with the object while it is in its path
+  late_min_ttc_s: 0.25        # gate 3 for late falls (spec difficulty.onset_ttc_s <= late_onset_s): an emergency stop
+  late_onset_s: 2.0           # without contact counts as solvable (approved 26 Nov, Your review tab)
+  allowed_infractions: [min_speed_infractions]   # Bench2Drive's below-traffic-speed note is not a driving error
+slick:   # slippery patch (motion type surface): the ego LOSES CONTROL (= contact with the hazard, so gates 3 and 4 read it
+         # like a hit) when, from entering the patch to watch_after_m past it, it ends up more than max_lane_offset_m off
+         # the patch lane's centre (wheels well over the line), side-slips more than max_slip_deg, or collides with
+         # anything within collision_window_s of entering. From gates/friction_probe.py (Town04, friction 0.2, 26 Nov):
+         # a 20 deg bend at 16 m/s ran 0.55 m wide dry and 1.75 m wide on the patch; 10 m/s 0.10 / 0.46 m; 6 m/s no change
+  max_lane_offset_m: 1.2
+  max_slip_deg: 8.0
+  # yaw rate: a car fishtailing as it regains grip (slick-0001 blind, 26 Nov: 59 deg/s at 1.11 m off; the expert across
+  # the same patch at 7 m/s: 10-14 deg/s; dry at 16 m/s on a 20 deg bend: 12 deg/s)
+  max_yaw_rate_dps: 30.0
+  collision_window_s: 6.0
+  watch_after_m: 40.0
+  # the expert's speed on the patch: the spec's safe_speed_ms, lowered on sharp bends so that v^2 k stays within this
+  # fraction of friction x g (scenarios/corner_scenario.py patch_safe_speed; held at 0.30, slid at 0.50, 27 Nov)
+  expert_grip_fraction: 0.3
+  expert_min_speed_ms: 3.0

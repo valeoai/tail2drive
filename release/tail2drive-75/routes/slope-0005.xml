@@ -1,0 +1,87 @@
+<routes>
+  <route id="900005" town="Town07">
+    <waypoints>
+      <position x="-77.4" y="-215.2" z="6.1" />
+      <position x="-78.9" y="-214.0" z="6.3" />
+      <position x="-80.5" y="-212.9" z="6.4" />
+      <position x="-82.1" y="-211.9" z="6.6" />
+      <position x="-83.7" y="-211.0" z="6.7" />
+      <position x="-85.5" y="-210.2" z="6.9" />
+      <position x="-87.2" y="-209.5" z="7.0" />
+      <position x="-89.1" y="-208.9" z="7.1" />
+      <position x="-90.9" y="-208.5" z="7.2" />
+      <position x="-92.8" y="-208.1" z="7.3" />
+      <position x="-94.7" y="-207.9" z="7.4" />
+      <position x="-96.5" y="-207.8" z="7.4" />
+      <position x="-98.4" y="-207.8" z="7.4" />
+      <position x="-100.3" y="-207.9" z="7.4" />
+      <position x="-102.2" y="-208.2" z="7.3" />
+      <position x="-104.1" y="-208.6" z="7.2" />
+      <position x="-105.9" y="-209.0" z="7.2" />
+      <position x="-107.7" y="-209.6" z="7.0" />
+      <position x="-109.5" y="-210.3" z="6.9" />
+      <position x="-111.2" y="-211.2" z="6.8" />
+      <position x="-112.9" y="-212.1" z="6.6" />
+      <position x="-114.5" y="-213.1" z="6.4" />
+      <position x="-116.0" y="-214.2" z="6.2" />
+      <position x="-117.5" y="-215.4" z="6.1" />
+      <position x="-118.9" y="-216.7" z="5.9" />
+      <position x="-120.2" y="-218.1" z="5.7" />
+      <position x="-121.4" y="-219.6" z="5.5" />
+      <position x="-122.5" y="-221.1" z="5.4" />
+      <position x="-123.5" y="-222.7" z="5.2" />
+      <position x="-124.6" y="-224.4" z="5.0" />
+      <position x="-125.7" y="-226.2" z="4.9" />
+      <position x="-126.9" y="-227.9" z="4.7" />
+      <position x="-128.2" y="-229.5" z="4.5" />
+      <position x="-129.6" y="-231.1" z="4.3" />
+      <position x="-131.0" y="-232.6" z="4.2" />
+      <position x="-132.5" y="-234.0" z="4.0" />
+      <position x="-134.0" y="-235.4" z="3.8" />
+      <position x="-135.7" y="-236.7" z="3.6" />
+      <position x="-137.3" y="-237.9" z="3.5" />
+      <position x="-139.1" y="-239.0" z="3.3" />
+      <position x="-140.8" y="-240.1" z="3.1" />
+      <position x="-142.6" y="-241.1" z="2.9" />
+      <position x="-144.5" y="-242.0" z="2.8" />
+      <position x="-146.4" y="-242.8" z="2.6" />
+      <position x="-148.4" y="-243.6" z="2.4" />
+      <position x="-150.3" y="-244.2" z="2.2" />
+      <position x="-152.3" y="-244.8" z="2.1" />
+      <position x="-154.3" y="-245.2" z="1.9" />
+      <position x="-156.4" y="-245.6" z="1.7" />
+      <position x="-158.4" y="-245.9" z="1.5" />
+      <position x="-160.3" y="-246.2" z="1.4" />
+      <position x="-162.3" y="-246.5" z="1.2" />
+      <position x="-164.3" y="-246.9" z="1.0" />
+      <position x="-166.3" y="-247.2" z="0.8" />
+      <position x="-168.2" y="-247.5" z="0.7" />
+      <position x="-170.2" y="-247.8" z="0.5" />
+      <position x="-172.2" y="-248.1" z="0.3" />
+      <position x="-174.2" y="-248.4" z="0.1" />
+      <position x="-176.1" y="-248.7" z="-0.0" />
+      <position x="-178.3" y="-249.0" z="-0.2" />
+      <position x="-180.5" y="-249.0" z="-0.4" />
+      <position x="-182.6" y="-248.7" z="-0.4" />
+      <position x="-184.7" y="-248.2" z="-0.2" />
+      <position x="-186.8" y="-247.6" z="-0.1" />
+      <position x="-188.7" y="-246.7" z="-0.0" />
+      <position x="-190.6" y="-245.7" z="0.0" />
+      <position x="-192.4" y="-244.6" z="0.0" />
+      <position x="-194.1" y="-243.4" z="0.0" />
+      <position x="-195.7" y="-241.9" z="0.0" />
+      <position x="-197.2" y="-240.3" z="0.0" />
+      <position x="-198.5" y="-238.6" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_5" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;slope-0005&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;rock&quot;,&quot;asset&quot;:&quot;static.prop.mesh&quot;,&quot;attributes&quot;:{&quot;mesh_path&quot;:&quot;/Game/Carla/Static/Rock/SM_Rock01_G.SM_Rock01_G&quot;,&quot;scale&quot;:0.5,&quot;mass&quot;:50},&quot;place&quot;:{&quot;along_m&quot;:66.0,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;ttc_s&quot;:3.5},&quot;motion&quot;:{&quot;type&quot;:&quot;drop&quot;,&quot;source&quot;:&quot;slope&quot;,&quot;slide_m&quot;:1.5,&quot;side&quot;:&quot;right&quot;}}]}" />
+        <trigger_point x="-90.9" y="-208.5" yaw="167.9" z="7.2" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

@@ -1,0 +1,7 @@
+.git
+.runtime
+assets
+clips
+content-packs
+runs
+**/__pycache__

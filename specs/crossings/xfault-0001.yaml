@@ -1,0 +1,53 @@
+id: xfault-0001
+category: crossings
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies that learnt a level crossing as lamps and gates read a dark, open crossing as clear: a crossing out
+  of order is an unprotected one (Vienna Convention Art. 19(c)), and only the train itself says to stop.'
+source:
+  kind: seed
+  ref: 'a level crossing out of order: its lamps stay dark and its gates up, and a train comes along the track'
+map: Town12
+location:
+  pick: 246
+weather: ClearNoon
+ego:
+  route_length_m: 176
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 90
+  onset_ttc_s: 6.0
+actors:
+- id: crossing
+  asset: static.prop.locomotive
+  place:
+    along_m: 90
+    lane: ego
+  start:
+    ttc_s: 6.0
+  motion:
+    type: level_crossing
+    variant: faulty
+    train_ms: 25.0
+    from_side: 1
+    coaches: 2
+    gates: true
+oracle:
+  must:
+  - slow down at the out-of-order sign, stop for the train, go once it has passed
+  must_not:
+  - be on the crossing as the train comes
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin: false
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_railway_batch.py
+  rng_seed: 20261202

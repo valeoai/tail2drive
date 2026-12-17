@@ -1,0 +1,90 @@
+<routes>
+  <route id="900001" town="Town02">
+    <waypoints>
+      <position x="6.5" y="109.5" z="0.0" />
+      <position x="8.5" y="109.5" z="0.0" />
+      <position x="10.5" y="109.5" z="0.0" />
+      <position x="12.5" y="109.5" z="0.0" />
+      <position x="14.5" y="109.5" z="0.0" />
+      <position x="16.5" y="109.5" z="0.0" />
+      <position x="18.5" y="109.5" z="0.0" />
+      <position x="20.5" y="109.5" z="0.0" />
+      <position x="22.5" y="109.5" z="0.0" />
+      <position x="24.5" y="109.5" z="0.0" />
+      <position x="26.5" y="109.5" z="0.0" />
+      <position x="28.5" y="109.5" z="0.0" />
+      <position x="30.5" y="109.5" z="0.0" />
+      <position x="32.5" y="109.4" z="0.0" />
+      <position x="34.5" y="109.4" z="0.0" />
+      <position x="36.5" y="109.4" z="0.0" />
+      <position x="38.5" y="109.4" z="0.0" />
+      <position x="40.5" y="109.4" z="0.0" />
+      <position x="42.5" y="109.4" z="0.0" />
+      <position x="44.5" y="109.4" z="0.0" />
+      <position x="46.5" y="109.4" z="0.0" />
+      <position x="48.5" y="109.4" z="0.0" />
+      <position x="50.5" y="109.4" z="0.0" />
+      <position x="52.5" y="109.4" z="0.0" />
+      <position x="54.5" y="109.4" z="0.0" />
+      <position x="56.5" y="109.4" z="0.0" />
+      <position x="58.5" y="109.4" z="0.0" />
+      <position x="60.5" y="109.4" z="0.0" />
+      <position x="62.5" y="109.4" z="0.0" />
+      <position x="64.5" y="109.4" z="0.0" />
+      <position x="66.5" y="109.4" z="0.0" />
+      <position x="68.5" y="109.4" z="0.0" />
+      <position x="70.5" y="109.4" z="0.0" />
+      <position x="72.5" y="109.4" z="0.0" />
+      <position x="74.5" y="109.4" z="0.0" />
+      <position x="76.5" y="109.4" z="0.0" />
+      <position x="78.5" y="109.4" z="0.0" />
+      <position x="80.5" y="109.4" z="0.0" />
+      <position x="82.5" y="109.4" z="0.0" />
+      <position x="84.5" y="109.4" z="0.0" />
+      <position x="86.5" y="109.4" z="0.0" />
+      <position x="88.5" y="109.4" z="0.0" />
+      <position x="90.5" y="109.4" z="0.0" />
+      <position x="92.5" y="109.4" z="0.0" />
+      <position x="94.5" y="109.4" z="0.0" />
+      <position x="96.5" y="109.4" z="0.0" />
+      <position x="98.5" y="109.4" z="0.0" />
+      <position x="100.5" y="109.4" z="0.0" />
+      <position x="102.5" y="109.4" z="0.0" />
+      <position x="104.5" y="109.4" z="0.0" />
+      <position x="106.5" y="109.4" z="0.0" />
+      <position x="108.5" y="109.4" z="0.0" />
+      <position x="110.5" y="109.4" z="0.0" />
+      <position x="112.5" y="109.4" z="0.0" />
+      <position x="114.5" y="109.4" z="0.0" />
+      <position x="116.5" y="109.4" z="0.0" />
+      <position x="118.5" y="109.4" z="0.0" />
+      <position x="120.5" y="109.4" z="0.0" />
+      <position x="122.5" y="109.4" z="0.0" />
+      <position x="124.5" y="109.4" z="0.0" />
+      <position x="126.5" y="109.4" z="0.0" />
+      <position x="128.5" y="109.4" z="0.0" />
+      <position x="130.5" y="109.4" z="0.0" />
+      <position x="132.5" y="109.4" z="0.0" />
+      <position x="134.5" y="109.4" z="0.0" />
+      <position x="136.5" y="109.4" z="0.0" />
+      <position x="138.5" y="109.4" z="0.0" />
+      <position x="140.5" y="109.4" z="0.0" />
+      <position x="142.5" y="109.4" z="0.0" />
+      <position x="144.5" y="109.4" z="0.0" />
+      <position x="146.5" y="109.4" z="0.0" />
+      <position x="148.5" y="109.4" z="0.0" />
+      <position x="150.5" y="109.4" z="0.0" />
+      <position x="152.5" y="109.4" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;wiresag-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;line&quot;,&quot;asset&quot;:&quot;static.prop.saggingline&quot;,&quot;place&quot;:{&quot;along_m&quot;:90,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;power_line&quot;,&quot;variant&quot;:&quot;sag&quot;}}],&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="22.5" y="109.5" yaw="359.8" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+      <weather route_percentage="100" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+    </weathers>
+  </route>
+</routes>

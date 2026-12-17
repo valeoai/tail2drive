@@ -1,0 +1,23 @@
+# Reconstructed from the compiled spec embedded in release/tail2drive-75/routes/redx-0009.xml (the source YAML was
+# not kept). The route file is authoritative; this file documents the scenario but cannot recompile the route as-is.
+id: redx-0009
+map: Town06
+title: Red X over the lane
+compiled_spec:
+  spec_id: redx-0009
+  actors:
+  - id: gantry
+    asset: static.prop.lcsredx
+    place:
+      along_m: 160
+      lane: ego
+    start:
+      time_s: 0
+    motion:
+      type: lane_signals
+      closed:
+      - ego
+      height_m: 6.6
+      taper_m: 50
+      lead_m: 40
+      check_m: 20

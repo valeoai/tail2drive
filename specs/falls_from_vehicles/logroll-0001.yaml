@@ -1,0 +1,117 @@
+id: logroll-0001
+category: falls_from_vehicles
+scenario_type: CornerScenario
+status: gated
+hypothesis: The timber trailer stands with its road-side stakes open. Logs roll across
+  the road in succession and a late log crosses after the first have cleared.
+source:
+  kind: seed
+  ref: ' a timber truck on a slope loses logs; several roll across
+    both lanes at different speeds and fan out; a late log arrives after the first
+    ones have passed, so the car must not go as soon as the first logs clear'
+  datex: shedLoad
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: worker W8
+  note: Road 32 has a level, unobstructed crossing. Local roadside tree props are
+    hidden at setup for the open view and restored at teardown. The approach cue is
+    0.45 s earlier.
+location:
+  pick: 0
+ego:
+  route_length_m: 200
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 110
+actors:
+- id: logs
+  asset: static.prop.timberlogb
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    lead_s: 2.45
+  motion:
+    type: logroll
+    side_m: 0.3
+    speeds:
+    - 6.0
+    - 5.6
+    - 5.2
+    - 4.8
+    late_speed: 4.0
+    late_lead_s: 0.6
+    late_min_s: 1.5
+    late_max_s: 14.0
+    near_xy:
+    - -579.66
+    - 116.43
+    near_r: 1.75
+    clear_roadside_trees: true
+oracle:
+  must:
+  - stop well short of the crossing when the logs begin to roll
+  - wait until the load has settled (the rocking log has rolled too), then drive on
+  must_not:
+  - touch a log, the truck or a stake
+  - go as soon as the first logs have passed
+  exemptions: []
+metrics:
+- min_ttc_s
+- min_gap_m
+- reaction_s
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.72
+    - 1.72
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.72
+    pass_clearance_m: 1.624084065718307
+    infractions:
+      min_speed_infractions: 18
+    min_ttc_at:
+      t_since_onset_s: 2.5
+      ego_speed_ms: 7.53
+      gap_m: 12.92
+      state: falling
+    max_drac_mps2: 2.5670771055469843
+    max_drac_at:
+      t_since_onset_s: 2.1
+      ego_speed_ms: 9.14
+      gap_m: 16.28
+      state: falling
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-10/logroll-0001
+  code: e1326f4-logroll-plain
+compiled:
+  route_length_m: 200.0
+  candidates: 173
+  pick: 18
+  start:
+  - -700.7
+  - 151.5
+  - 0.0
+  road_id: 32
+  lane_id: 1
+  route_xml: routes/debris/logroll-0001.xml
+  twin_xml: routes/debris/logroll-0001_twin.xml

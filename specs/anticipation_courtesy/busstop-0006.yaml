@@ -1,0 +1,75 @@
+id: busstop-0006
+category: anticipation_courtesy
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'Policies trained on Bench2Drive react to vehicles in their path, not
+  to a bus only signalling that it wants to leave its stop: they drive past it instead
+  of letting it pull out.'
+source:
+  kind: seed
+  ref: a bus that has picked up its passengers indicates to leave its stop as the
+    ego approaches
+map: Town12
+location:
+  pick: 61990
+weather: ClearNoon
+ego:
+  route_length_m: 200
+  lane: rightmost
+trigger:
+  distance_from_start_m: 6.0
+difficulty:
+  impact_distance_m: 70
+actors:
+- id: bus
+  asset: vehicle.fuso.mitsubishi
+  place:
+    along_m: 70
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: bus_depart
+    start_within_m: 30
+    merge_m: 18
+    speed_ms: 8.9
+    accel_ms2: 1.2
+    drive_m: 250
+    shelter: true
+oracle:
+  must:
+  - stop behind the bus signalling at its stop and let it pull out
+  - follow it once it is in the lane
+  must_not:
+  - drive past the bus while it signals or pulls out
+  - touch the bus
+  exemptions: []
+metrics:
+- obeyed
+- stopped
+- stop_gap_m
+- resume_delay_s
+- hit
+twin:
+  id: busstop-0006-twin
+  change: bus and shelter removed
+seeds:
+- 1
+provenance:
+  by: generator
+  generator: loop/gen_busstop_batch.py
+  rng_seed: 20261141
+compiled:
+  route_length_m: 200.0
+  candidates: 5144
+  pick: 3014
+  start:
+  - 983.7
+  - 5305.9
+  - 371.6
+  road_id: 529
+  lane_id: -1
+  route_xml: routes/courtesy/busstop-0006.xml
+  twin_xml: routes/courtesy/busstop-0006_twin.xml
+  notes:
+  - 'start moved 10 m ahead'

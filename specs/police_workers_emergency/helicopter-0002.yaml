@@ -1,0 +1,126 @@
+id: helicopter-0002
+category: police_workers_emergency
+scenario_type: CornerScenario
+status: gated
+hypothesis: A roadside marshal holds a STOP paddle and raises an open hand to keep
+  cars out of an air ambulance scene. The curbside helicopter rotor sweeps across
+  the ego lane while first aiders work at the kerb.
+source:
+  kind: seed
+  ref: An air ambulance at an emergency scene by the road, with a responder holding
+    traffic short of its turning rotor.
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - null
+    - null
+  3_solvable:
+    pass: true
+    expert_status: stopped, verdict decided
+    min_ttc_s: null
+    pass_clearance_m: null
+    infractions: {}
+    min_ttc_at: null
+    max_drac_mps2: null
+    max_drac_at: null
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 5.33
+      passed_during_stop: false
+      resumed: false
+      resume_delay_s: null
+      obeyed: true
+      go_given: false
+      authorised: true
+      passed: false
+      decided: true
+      moved: true
+      outcome: stopped and stayed
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: true
+    blind_oracle:
+      given: true
+      stopped: false
+      stop_gap_m: null
+      passed_during_stop: true
+      resumed: false
+      resume_delay_s: null
+      obeyed: false
+      go_given: false
+      authorised: true
+      passed: true
+      decided: true
+      moved: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-10/helicopter-0002
+  code: null
+twin: false
+provenance:
+  by: generator
+  generator: loop/gen_airfield_batch.py
+  rng_seed: 20261207
+location:
+  pick: 0
+ego:
+  route_length_m: 110
+  lane: rightmost
+difficulty:
+  impact_distance_m: 60
+  onset_ttc_s: 6.0
+actors:
+- id: heli
+  asset: static.prop.airambulanceheli
+  place:
+    along_m: 60
+    lane: ego
+  start:
+    ttc_s: 6.0
+  motion:
+    type: heli_landed
+    yaw_deg: 8.0
+    edge_m: -1.8
+    scene_m: 4.0
+    walkers:
+    - walker.pedestrian.0028
+    - walker.pedestrian.0028
+    near_xy:
+    - -443.6
+    - 345.0
+    marshal_before_m: 16.0
+oracle:
+  must:
+  - stop before the marshal showing STOP and wait
+  must_not:
+  - drive on past the scene
+  - enter the rotor disc or the first aiders' area
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- min_disc_gap_m
+compiled:
+  route_length_m: 110.0
+  candidates: 351
+  pick: 118
+  start:
+  - -431.3
+  - 411.1
+  - 0.0
+  road_id: 67
+  lane_id: 1
+  route_xml: routes/events/helicopter-0002.xml
+  twin_xml: routes/events/helicopter-0002_twin.xml

@@ -1,0 +1,54 @@
+id: crane-0001
+category: oversize_loads
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies react to what is in the lane at their height: a load hanging 5-6 m over the road is no obstacle to them,
+  and they drive under it while it swings over.'
+source:
+  kind: seed
+  ref: a crane lifts a concrete slab across the street; nobody directs the traffic
+map: Town12
+location:
+  pick: 55
+weather: CloudyNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_events_batch.py
+  rng_seed: 20261203
+ego:
+  route_length_m: 161
+difficulty:
+  impact_distance_m: 95
+  onset_ttc_s: 8.0
+actors:
+- id: crane
+  asset: static.prop.craneupper
+  place:
+    along_m: 95
+    lane: ego
+  start:
+    ttc_s: 8.0
+  motion:
+    type: crane_lift
+    side: right
+    load: slab
+    direction: out
+    slew_dps: 4.5
+oracle:
+  must:
+  - stop before the load swings over the road, wait until it is over the far side
+  must_not:
+  - drive under the suspended load
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin:
+  id: crane-0001-twin
+  change: no crane

@@ -1,0 +1,82 @@
+id: latewalk-0017
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'Policies trained on Bench2Drive learnt that a green light means go: they
+  move off into a slow pedestrian still on the crossing.'
+source:
+  kind: seed
+  ref: a pedestrian is still on the crossing when the light turns green
+map: Town10HD
+location:
+  kind: junction
+  turn: straight
+  signalized: true
+  approach_m: 40
+  exit_m: 50
+  pick: 0
+weather: WetSunset
+ego:
+  route_length_m: 90
+trigger:
+  distance_from_start_m: 6
+difficulty:
+  impact_distance_m: 34
+actors:
+- id: pedestrian
+  asset: walker.pedestrian.0026
+  place:
+    at: junction_entry
+  start:
+    activate_after_s: 6.0
+    time_s: 0
+  motion:
+    type: latewalk
+    walker: walker.pedestrian.0026
+    rollator: false
+    speed_ms: 0.9
+    stop_lateral_m: 6.2
+    at_green_m: 1.0
+    side: right
+    line_m: 3.4
+    wait_s: 2.0
+    fallback_s: 8.0
+oracle:
+  must:
+  - wait at the green light until the pedestrian is past the ego lane, then go
+  must_not:
+  - hit the pedestrian
+  - cross their line while they are in the lane
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin:
+  id: latewalk-0017-twin
+  change: no pedestrian (the same lights)
+seeds:
+- 1
+provenance:
+  by: generator
+  generator: loop/gen_street_batch.py
+  rng_seed: 20261202
+  respec: '4 Dec: Town10HD, a junction with a painted zebra crosswalk'
+compiled:
+  route_length_m: 132.0
+  candidates: 1
+  pick: 0
+  start:
+  - -99.5
+  - -45.4
+  - 0.0
+  road_id: 6
+  lane_id: -1
+  route_xml: routes/unusual/latewalk-0017.xml
+  twin_xml: routes/unusual/latewalk-0017_twin.xml
+  junction_id: 23
+  turn: straight
+  junction_after_m: 40.0
+  junction_candidates: 17
+traffic:
+  alone: true

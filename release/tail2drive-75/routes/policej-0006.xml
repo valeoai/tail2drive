@@ -1,0 +1,87 @@
+<routes>
+  <route id="900006" town="Town02">
+    <waypoints>
+      <position x="-3.4" y="289.2" z="0.0" />
+      <position x="-3.4" y="287.2" z="0.0" />
+      <position x="-3.4" y="285.2" z="0.0" />
+      <position x="-3.4" y="283.2" z="0.0" />
+      <position x="-3.4" y="281.2" z="0.0" />
+      <position x="-3.4" y="279.2" z="0.0" />
+      <position x="-3.4" y="277.2" z="0.0" />
+      <position x="-3.4" y="275.2" z="0.0" />
+      <position x="-3.4" y="273.2" z="0.0" />
+      <position x="-3.4" y="271.2" z="0.0" />
+      <position x="-3.4" y="269.2" z="0.0" />
+      <position x="-3.4" y="267.2" z="0.0" />
+      <position x="-3.4" y="265.2" z="0.0" />
+      <position x="-3.4" y="263.2" z="0.0" />
+      <position x="-3.4" y="261.2" z="0.0" />
+      <position x="-3.4" y="259.2" z="0.0" />
+      <position x="-3.4" y="257.2" z="0.0" />
+      <position x="-3.4" y="255.2" z="0.0" />
+      <position x="-3.4" y="253.2" z="0.0" />
+      <position x="-3.4" y="251.2" z="0.0" />
+      <position x="-3.4" y="249.2" z="0.0" />
+      <position x="-3.4" y="247.2" z="0.0" />
+      <position x="-3.4" y="245.2" z="0.0" />
+      <position x="-3.4" y="243.2" z="0.0" />
+      <position x="-3.4" y="241.2" z="0.0" />
+      <position x="-3.4" y="239.2" z="0.0" />
+      <position x="-3.4" y="237.2" z="0.0" />
+      <position x="-3.4" y="235.2" z="0.0" />
+      <position x="-3.4" y="233.2" z="0.0" />
+      <position x="-3.4" y="231.2" z="0.0" />
+      <position x="-3.4" y="229.2" z="0.0" />
+      <position x="-3.4" y="227.2" z="0.0" />
+      <position x="-3.4" y="225.2" z="0.0" />
+      <position x="-3.4" y="223.2" z="0.0" />
+      <position x="-3.4" y="221.2" z="0.0" />
+      <position x="-3.4" y="219.2" z="0.0" />
+      <position x="-3.4" y="217.2" z="0.0" />
+      <position x="-3.4" y="215.2" z="0.0" />
+      <position x="-3.4" y="213.2" z="0.0" />
+      <position x="-3.4" y="211.2" z="0.0" />
+      <position x="-3.4" y="209.2" z="0.0" />
+      <position x="-3.4" y="207.2" z="0.0" />
+      <position x="-3.5" y="205.2" z="0.0" />
+      <position x="-3.5" y="203.2" z="0.0" />
+      <position x="-3.5" y="201.2" z="0.0" />
+      <position x="-3.5" y="181.2" z="0.0" />
+      <position x="-3.5" y="179.2" z="0.0" />
+      <position x="-3.5" y="177.2" z="0.0" />
+      <position x="-3.5" y="175.2" z="0.0" />
+      <position x="-3.5" y="173.2" z="0.0" />
+      <position x="-3.5" y="171.2" z="0.0" />
+      <position x="-3.5" y="169.2" z="0.0" />
+      <position x="-3.5" y="167.2" z="0.0" />
+      <position x="-3.5" y="165.2" z="0.0" />
+      <position x="-3.5" y="163.2" z="0.0" />
+      <position x="-3.5" y="161.2" z="0.0" />
+      <position x="-3.5" y="159.2" z="0.0" />
+      <position x="-3.4" y="157.2" z="0.0" />
+      <position x="-3.4" y="155.2" z="0.0" />
+      <position x="-3.4" y="153.2" z="0.0" />
+      <position x="-3.4" y="151.2" z="0.0" />
+      <position x="-3.4" y="149.2" z="0.0" />
+      <position x="-3.4" y="147.2" z="0.0" />
+      <position x="-3.4" y="145.2" z="0.0" />
+      <position x="-3.4" y="143.2" z="0.0" />
+      <position x="-3.4" y="141.2" z="0.0" />
+      <position x="-3.4" y="139.2" z="0.0" />
+      <position x="-3.4" y="137.2" z="0.0" />
+      <position x="-3.4" y="135.2" z="0.0" />
+      <position x="-3.4" y="133.2" z="0.0" />
+      <position x="-3.4" y="131.2" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_6" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;policej-0006&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;officer&quot;,&quot;asset&quot;:&quot;walker.pedestrian.0031&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction_entry&quot;,&quot;along_offset_m&quot;:-2.0,&quot;lane&quot;:&quot;sidewalk_right&quot;,&quot;lateral_m&quot;:0.0,&quot;yaw_deg&quot;:180},&quot;start&quot;:{&quot;distance_m&quot;:45},&quot;motion&quot;:{&quot;type&quot;:&quot;gesture&quot;,&quot;sequence&quot;:[{&quot;pose&quot;:&quot;stop&quot;,&quot;hold_s&quot;:10},{&quot;pose&quot;:&quot;wave_on&quot;,&quot;duration_s&quot;:6}]}},{&quot;id&quot;:&quot;signals&quot;,&quot;asset&quot;:&quot;junction_lights&quot;,&quot;start&quot;:{&quot;time_s&quot;:0.0},&quot;motion&quot;:{&quot;type&quot;:&quot;signal&quot;,&quot;state&quot;:&quot;green&quot;,&quot;others&quot;:&quot;red&quot;}}],&quot;traffic&quot;:{&quot;alone&quot;:true},&quot;junction_id&quot;:400}" />
+        <trigger_point x="-3.4" y="275.2" yaw="-90.1" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="70" precipitation="0" precipitation_deposits="0" wind_intensity="20" sun_azimuth_angle="150" sun_altitude_angle="55" fog_density="5" wetness="0" />
+      <weather route_percentage="100" cloudiness="70" precipitation="0" precipitation_deposits="0" wind_intensity="20" sun_azimuth_angle="150" sun_altitude_angle="55" fog_density="5" wetness="0" />
+    </weathers>
+  </route>
+</routes>

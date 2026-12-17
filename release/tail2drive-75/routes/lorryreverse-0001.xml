@@ -1,0 +1,64 @@
+<routes>
+  <route id="900001" town="Town05_Opt">
+    <waypoints>
+      <position x="151.5" y="-66.7" z="0.0" />
+      <position x="151.5" y="-64.7" z="0.0" />
+      <position x="151.5" y="-62.7" z="0.0" />
+      <position x="151.5" y="-60.7" z="0.0" />
+      <position x="151.5" y="-58.7" z="0.0" />
+      <position x="151.5" y="-56.7" z="0.0" />
+      <position x="151.5" y="-54.7" z="0.0" />
+      <position x="151.5" y="-52.7" z="0.0" />
+      <position x="151.5" y="-50.7" z="0.0" />
+      <position x="151.5" y="-48.7" z="0.0" />
+      <position x="151.5" y="-46.7" z="0.0" />
+      <position x="151.5" y="-44.7" z="0.0" />
+      <position x="151.5" y="-42.7" z="0.0" />
+      <position x="151.5" y="-40.7" z="0.0" />
+      <position x="151.5" y="-38.7" z="0.0" />
+      <position x="151.5" y="-36.7" z="0.0" />
+      <position x="151.5" y="-34.7" z="0.0" />
+      <position x="151.5" y="-32.7" z="0.0" />
+      <position x="151.5" y="-30.7" z="0.0" />
+      <position x="151.5" y="-28.7" z="0.0" />
+      <position x="151.5" y="-26.7" z="0.0" />
+      <position x="151.5" y="-24.7" z="0.0" />
+      <position x="151.5" y="-22.7" z="0.0" />
+      <position x="151.5" y="-20.7" z="0.0" />
+      <position x="151.5" y="-18.7" z="0.0" />
+      <position x="151.5" y="-16.7" z="0.0" />
+      <position x="151.5" y="-14.7" z="0.0" />
+      <position x="151.5" y="13.3" z="0.0" />
+      <position x="151.5" y="15.3" z="0.0" />
+      <position x="151.5" y="17.3" z="0.0" />
+      <position x="151.5" y="19.3" z="0.0" />
+      <position x="151.5" y="21.3" z="0.0" />
+      <position x="151.5" y="23.3" z="0.0" />
+      <position x="151.5" y="25.3" z="0.0" />
+      <position x="151.5" y="27.3" z="0.0" />
+      <position x="151.5" y="29.3" z="0.0" />
+      <position x="151.5" y="31.3" z="0.0" />
+      <position x="151.6" y="33.3" z="0.0" />
+      <position x="151.6" y="35.3" z="0.0" />
+      <position x="151.6" y="37.3" z="0.0" />
+      <position x="151.6" y="39.3" z="0.0" />
+      <position x="151.6" y="41.3" z="0.0" />
+      <position x="151.6" y="43.3" z="0.0" />
+      <position x="151.6" y="45.3" z="0.0" />
+      <position x="151.6" y="47.3" z="0.0" />
+      <position x="151.6" y="49.3" z="0.0" />
+      <position x="151.6" y="51.3" z="0.0" />
+      <position x="151.6" y="53.3" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;lorryreverse-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;lorry&quot;,&quot;asset&quot;:&quot;static.prop.boxtrailerreversing&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction&quot;},&quot;start&quot;:{&quot;time_s&quot;:0.0},&quot;motion&quot;:{&quot;type&quot;:&quot;lorryreverse&quot;,&quot;rev_ms&quot;:2.2,&quot;lead_s&quot;:1.5,&quot;in_lead_s&quot;:0.5}}],&quot;traffic&quot;:{&quot;alone&quot;:true},&quot;junction_id&quot;:359}" />
+        <trigger_point x="151.5" y="-52.7" yaw="89.9" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

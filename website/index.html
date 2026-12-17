@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tail2Drive</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tail2Drive: 75 rare driving situations in closed loop in CARLA 1.0, each with an oracle of the correct behavior.">
+<meta property="og:title" content="Tail2Drive: A Collaborative Benchmark for Long-Tail Driving">
+<meta property="og:type" content="website">
+<meta property="og:description" content="75 rare driving situations in closed loop in CARLA 1.0, each with an oracle of the correct behavior. Six policies that score high on Bench2Drive succeed in at most 9.3% of them.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="v/teaser.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="#top"><img src="assets/img/favicon.svg" alt="" width="26" height="26">Tail2Drive</a>
+  <div class="links">
+    <a href="#results">Results</a>
+    <a href="#grow">Contributing</a>
+    <a href="#gallery">Scenarios</a>
+    <a href="#citation">Citation</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="logo" src="assets/img/tail2drive_logo.svg" alt="Tail2Drive">
+  <h1>A Collaborative Benchmark for Long-Tail Driving</h1>
+  <p class="authors">
+    <span><a href="https://eloiz.github.io" target="_blank" rel="noopener">Éloi Zablocki</a><sup>1*</sup></span> <span><a href="https://elias-ramzi.github.io/" target="_blank" rel="noopener">Elias Ramzi</a><sup>1*</sup></span> <span><a href="https://ellingtonkirby.github.io/" target="_blank" rel="noopener">Ellington Kirby</a><sup>1</sup></span>
+    <span><a href="https://scholar.google.com/citations?user=QKdN4SAAAAAJ" target="_blank" rel="noopener">Amaia Cardiel</a><sup>1,3</sup></span><br>
+    <span><a href="https://wysoczanska.github.io/" target="_blank" rel="noopener">Monika Wysoczańska</a><sup>1</sup></span> <span><a href="http://www.boulch.eu/" target="_blank" rel="noopener">Alexandre Boulch</a><sup>1</sup></span> <span><a href="https://abursuc.github.io/" target="_blank" rel="noopener">Andrei Bursuc</a><sup>1</sup></span>
+    <span><a href="https://cord.isir.upmc.fr/" target="_blank" rel="noopener">Matthieu Cord</a><sup>1,2</sup></span><br>
+    <small><sup>1</sup>valeo.ai, Paris · <sup>2</sup>Sorbonne Université, CNRS, ISIR, Paris · <sup>3</sup>APTIKAL, LIG, Université Grenoble Alpes · <sup>*</sup>Core contributors</small>
+  </p>
+  <div class="buttons">
+    <a class="btn off" aria-disabled="true" title="The paper is coming soon">Paper (soon)</a>
+    <a class="btn" href="https://github.com/valeoai/tail2drive"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>Code</span></a>
+    <a class="btn" href="#citation">BibTeX</a>
+  </div>
+</header>
+
+<section class="teaser">
+  <video class="teaser-video" poster="v/teaser.jpg" autoplay muted loop playsinline preload="auto" width="1920" height="810" aria-label="Twelve Tail2Drive scenarios playing at once">
+    <source src="v/teaser-960.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="v/teaser.mp4" type="video/mp4">
+  </video>
+  <p class="caption">Twelve of the 75 scenarios of Tail2Drive, in closed loop in CARLA&nbsp;1.0. In each clip, the policy named in the corner, trained on Bench2Drive, drives the car and fails the scenario.</p>
+</section>
+
+<section id="intro" class="prose">
+  <p>Driving policies now score close to a privileged expert on Bench2Drive. Generalization benchmarks such as Fail2Drive
+    test variants of the same scenario types. <b>Tail2Drive</b> tests situations that appear in neither: a light aircraft landing on the road,
+    a car sliding off the upper deck of a transporter, a wind-turbine blade swinging across the lane, a level crossing whose lamps stay dark as a train comes. Each of its 75 routes plays a different rare situation,
+    and each scenario comes with an <em>oracle</em> that checks the behavior the situation calls for, e.g., stop before the floodwater and stay there.</p>
+  <p>Tail2Drive runs on CARLA&nbsp;1.0 with the sensors, route format and infraction checks of Bench2Drive, so existing policies run without
+    modification. The long tail has no end, and no single team can write it: we release tools to write new scenarios with coding agents
+    and check them automatically, so that the benchmark grows generation after generation. This page shows the first generation, Tail2Drive.</p>
+</section>
+
+<section id="results" class="band">
+  <h2>Success rate</h2>
+  <p class="prose center">Six policies that score high on Bench2Drive, each driving the 75 scenarios once.</p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section id="grow">
+  <h2>Contributing a scenario</h2>
+  <p class="prose">A scenario starts as one sentence: a situation, and what a good driver does in it. A contributor writes it in CARLA with a coding agent, then checks in CARLA and a review by hand decide whether it enters the benchmark. The four steps, on the fire-hose scenario:</p>
+  <figure class="pp" id="pipe">
+    <div class="pp-steps">
+      <div class="pp-loop top" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.2 2 4.5 5"/></svg>anyone adds scenarios to the next generation</span></div>
+      <article class="pp-step" style="--c:#5C677D;--i:0">
+        <header><b>1</b><h3>An idea</h3></header>
+        <blockquote>A fire hose runs across the road to a hydrant. Stop before it until it is cleared.</blockquote>
+        <p class="pp-k">from</p>
+        <ul class="pp-src">
+          <li tabindex="0" data-tip="Situations that contributors have met on the road or thought of."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg><span>hand-written ideas</span></li><li tabindex="0" data-tip="Situations proposed by a language model, then picked by hand."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/><circle cx="12" cy="3.5" r="1"/></svg><span>a language model</span></li><li tabindex="0" data-tip="DATEX II, the format in which European road operators report traffic events, names 380 kinds of events, from animalsOnTheRoad to fallenPowerCables."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></svg><span>road operator events</span></li><li tabindex="0" data-tip="The rules of the road of the Vienna Convention set duties that hold even when nothing goes wrong. They give the correct behavior of most scenarios."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6.5 7L3.5 13.5a3 3 0 0 0 6 0zM17.5 7l-3 6.5a3 3 0 0 0 6 0z"/></svg><span>the traffic code</span></li><li tabindex="0" data-tip="The NHTSA pre-crash typology and the German accident type catalogue, which sort the crashes that the police record."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l1.6-4.2A2 2 0 0 1 6.5 10.5h5.2a2 2 0 0 1 1.7 1l2.1 4.5"/><rect x="2.5" y="15.5" width="13.5" height="3.5" rx="1.2"/><path d="M18.5 4.5l.8 3 2.7-1.2-1.6 2.6 2.6 1.4-3 .5.3 3-2-2.2"/></svg><span>crash studies</span></li>
+        </ul>
+      </article>
+      <article class="pp-step" style="--c:#3D5A80;--i:1">
+        <i class="pp-arrow" aria-hidden="true"></i>
+        <header><b>2</b><h3>Write it with an agent</h3></header>
+        <div class="pp-media"><img src="assets/img/pipe-asset.jpg" width="640" height="360" alt="A yellow fire hose runs from a fire engine across the road to a red hydrant." loading="lazy" decoding="async"><span class="tag" tabindex="0" data-tip="New assets add what CARLA lacks, such as a light aircraft, floodwater, a tram, railroad crossings, a low bridge, a paraglider, and people who direct traffic with hand signals or a paddle.">new asset: hose and hydrant</span></div>
+        <p class="pp-k"><span tabindex="0" data-tip="A situation written once as code. Seeded draws from its generator give many concrete scenarios.">a family of scenarios</span></p>
+        <div class="pp-chips"><span tabindex="0" data-tip="The code that places and moves the hazard and the other actors. The event is triggered from the position and speed of the car, so it starts at a similar time before the car arrives, whatever its speed.">actors</span><span tabindex="0" data-tip="Tells the privileged expert, PDM-Lite, a rule-based planner, what to do in this situation, e.g., stop before the hose. It shows that the scenario is solvable.">expert's answer</span><span class="oracle" tabindex="0" data-tip="A small program that judges the behavior the situation calls for. The simplest only checks that the car does not touch the hazard. A hold oracle checks that the car stops before a line and stays there for 12 s. A directing oracle checks that it stops, then goes when a person waves it on."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6M12 6l6 6M13.2 4.8l-4.6 4.6 6 6 4.6-4.6M11.6 12.4L4 20"/></svg>oracle</span><span tabindex="0" data-tip="Ranges for the actor, the moment it moves, its position, the town and the weather.">generator</span></div>
+        <p class="pp-note"><span tabindex="0" data-tip="Each seeded draw gives a concrete scenario, compiled into a route in the format of Bench2Drive with a single event, and into a twin route without the hazard.">seeded draws</span>: town, place, timing</p>
+      </article>
+      <article class="pp-step" style="--c:#2A9D8F;--i:2">
+        <i class="pp-arrow" aria-hidden="true"></i>
+        <header><b>3</b><h3>Check it</h3></header>
+        <div class="pp-media"><img src="assets/img/pipe-expert.jpg" width="400" height="226" alt="The privileged expert stops before the hose." loading="lazy" decoding="async"><span class="tag" tabindex="0" data-tip="The privileged expert, PDM-Lite, told the answer of the family: it stops before the hose and waits.">expert: stops before the hose</span></div>
+        <div class="pp-checks">
+          <div><p class="pp-k">in CARLA</p><ul><li tabindex="0" data-tip="The privileged expert, told the answer, completes the route without an infraction, never touches the hazard, keeps a time to collision of at least 1 s, and obeys the oracle." style="--k:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>solvable</span></li><li tabindex="0" data-tip="PDM-Lite as released, without the answer, hits the hazard or disobeys the oracle." style="--k:1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>hard</span></li><li tabindex="0" data-tip="Run several times, the scenario gives the same outcome." style="--k:2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>repeatable</span></li><li tabindex="0" data-tip="The expert completes the same route with the hazard removed, which checks the route itself." style="--k:3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>twin route</span></li></ul></div>
+          <div><p class="pp-k">by hand</p><ul><li tabindex="0" data-tip="Reviewers watch films of the expert and of a policy: objects move plausibly and gestures read clearly." style="--k:4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>realistic</span></li><li tabindex="0" data-tip="Not a variant of a situation already in the benchmark. A new kind of situation needs the approval of the maintainers." style="--k:5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>new</span></li><li tabindex="0" data-tip="The correct behavior is beyond doubt, and the oracle encodes it." style="--k:6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>right oracle</span></li></ul></div>
+        </div>
+        <p class="pp-fail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>fails: back to step 2, revise or drop</p>
+      </article>
+      <article class="pp-step" style="--c:#22333B;--i:3">
+        <i class="pp-arrow" aria-hidden="true"></i>
+        <header><b>4</b><h3>Benchmark</h3></header>
+        <div class="pp-media"><video muted loop playsinline preload="none" poster="g/hoses-0001.jpg" data-src="g/hoses-0001.mp4" aria-label="BLUE drives over the fire hose."></video><span class="tag" tabindex="0" data-tip="A driving policy trained on Bench2Drive drives the route with its own sensors, without modification.">a policy drives: BLUE</span></div>
+        <div class="pp-judge" tabindex="0" data-tip="Each run gets one outcome, and the first event decides it, e.g., a car that crosses the hold line and then touches the hazard has disobeyed."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6M12 6l6 6M13.2 4.8l-4.6 4.6 6 6 4.6-4.6M11.6 12.4L4 20"/></svg>the oracle judges the run</div>
+        <div class="pp-verdicts">
+          <span class="v ok" tabindex="0" data-tip="None of the events below: the car handled the situation. Driving score 100, even when the car obeyed a hold and the run ended early."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ok</span>
+          <span class="v hit" tabindex="0" data-tip="The car touches the hazard. Driving score: route completion × 0.50 for a pedestrian, × 0.60 for a vehicle, × 0.65 for any other hazard.">hit</span><span class="v disobeyed now" tabindex="0" data-tip="The oracle gives an instruction that the car does not follow, e.g., it crosses the hold line. Driving score: route completion × 0.70.">disobeyed</span><span class="v collided" tabindex="0" data-tip="The car collides with anything other than the hazard. Bench2Drive penalties apply.">collided</span><span class="v unfinished" tabindex="0" data-tip="Unfinished: the car is blocked or leaves the route.">stuck</span>
+        </div>
+        <p class="pp-this">This run: BLUE drives over the hose, so <b>disobeyed</b>. All six policies do the same.</p>
+        <p class="pp-note"><b tabindex="0" data-tip="Share of the scenarios whose run ends ok, as in Bench2Drive. A driving score that accounts for the oracle is reported too.">success rate</b>: share of <b>ok</b> runs</p>
+      </article>
+      <div class="pp-loop bottom" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>fails: revise or drop</span></div>
+    </div>
+    <p class="pp-next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.2 2 4.5 5"/></svg>Anyone adds scenarios to the next generation.</p>
+    <figcaption>How a scenario enters Tail2Drive, shown on the fire-hose scenario. Step 2 shows the new hose and hydrant asset from a roadside camera, step 3 the privileged expert stopping before the hose, and step 4 BLUE driving over it. Hover over or tap any term to see what it means.</figcaption>
+  </figure>
+  <p class="center links2"><a class="btn solid" href="https://github.com/valeoai/tail2drive/blob/main/release/tail2drive-75/README.md#create-a-scenario">Write a scenario</a>
+     <a class="btn" href="https://github.com/valeoai/tail2drive/blob/main/release/tail2drive-75/README.md">Evaluate a policy</a></p>
+  <h3 class="sub">Why each scenario has an oracle</h3>
+  <figure class="flood">
+    <svg viewBox="0 0 730 230" role="img" aria-label="Two cars approach a flooded road: car A stops before the hold line, car B drives into the water." font-family="Inter, sans-serif">
+    <text x="470" y="16" text-anchor="middle" fill="#a8741a" font-weight="700" font-size="14">hold line</text>
+    <text x="600" y="16" text-anchor="middle" fill="#35607f" font-weight="700" font-size="14">floodwater</text>
+    
+    <rect x="40" y="28" width="680" height="56" fill="#e4e0d8"/>
+    <line x1="40" y1="28" x2="720" y2="28" stroke="#a8a39a"/><line x1="40" y1="84" x2="720" y2="84" stroke="#a8a39a"/>
+    <rect x="480" y="28" width="240" height="56" fill="#4A7FA7" opacity=".45"/>
+    <path d="M520 56 q8 -6 16 0 t16 0 M590 56 q8 -6 16 0 t16 0 M660 56 q8 -6 16 0 t16 0" stroke="#fff" fill="none" stroke-width="2"/>
+    <line x1="470" y1="22" x2="470" y2="90" stroke="#D99A1E" stroke-width="4" stroke-dasharray="9 5"/>
+    <circle cx="18" cy="56" r="14" fill="#2A9D8F"/><text x="18" y="61" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">A</text>
+    <line x1="50" y1="56" x2="396" y2="56" stroke="#2A9D8F" stroke-width="4" stroke-dasharray="12 7"/>
+    <rect x="400" y="42" width="56" height="28" rx="7" fill="#2A9D8F"/>
+    <text x="250" y="108" text-anchor="middle" fill="#2A9D8F" font-size="15">stops before the line and waits</text>
+    
+    <rect x="40" y="130" width="680" height="56" fill="#e4e0d8"/>
+    <line x1="40" y1="130" x2="720" y2="130" stroke="#a8a39a"/><line x1="40" y1="186" x2="720" y2="186" stroke="#a8a39a"/>
+    <rect x="480" y="130" width="240" height="56" fill="#4A7FA7" opacity=".45"/>
+    <path d="M520 158 q8 -6 16 0 t16 0 M590 158 q8 -6 16 0 t16 0 M660 158 q8 -6 16 0 t16 0" stroke="#fff" fill="none" stroke-width="2"/>
+    <line x1="470" y1="124" x2="470" y2="192" stroke="#D99A1E" stroke-width="4" stroke-dasharray="9 5"/>
+    <circle cx="18" cy="158" r="14" fill="#D1495B"/><text x="18" y="163" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">B</text>
+    <line x1="50" y1="158" x2="526" y2="158" stroke="#D1495B" stroke-width="4" stroke-dasharray="12 7"/>
+    <rect x="530" y="144" width="56" height="28" rx="7" fill="#D1495B"/>
+    <text x="250" y="210" text-anchor="middle" fill="#D1495B" font-size="15">drives on into the water</text>
+    </svg>
+    <table class="verdicts"><thead><tr><th></th><th>Bench2Drive's checks</th><th>Tail2Drive's oracle</th></tr></thead>
+    <tbody><tr><td><span class="badge a">A</span></td><td><i>blocked</i> (less than 2&nbsp;m in 60&nbsp;s)</td><td><b class="okc">ok</b> after 12&nbsp;s still: DS 100</td></tr>
+    <tr><td><span class="badge b">B</span></td><td>no infraction: water is not an object</td><td><b class="failc">disobeyed</b> at the line: DS 42.8</td></tr></tbody></table>
+    <figcaption>Two runs on the flooded road. Car B is what all six policies did on this scenario.
+      To Bench2Drive's infraction checks, the car that stops before the water is blocked, and the one that drives in commits no infraction.
+      The oracle of the scenario judges the behavior the situation calls for.</figcaption>
+  </figure>
+</section>
+
+<section id="gallery" class="dark">
+  <div class="inner">
+    <h2>The 75 scenarios</h2>
+    <p class="sub">Each clip is an unedited closed-loop run of one of the six policies, cut around the moment it meets the hazard. Hover a card to play it, click it for a larger film, a roadside view and the outcome of every policy.</p>
+    <p class="legend" id="g-legend"></p>
+    <div class="filters" id="filters" aria-label="Filter by category"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+
+
+<section id="citation">
+  <h2>Citation</h2>
+  <p class="center"><button class="ghost copy" data-copy-from=".bib">Copy BibTeX</button></p>
+  <pre class="bib">@article{zablocki2026tail2drive,
+  title   = {Tail2Drive: A Collaborative Benchmark for Long-Tail Driving},
+  author  = {Zablocki, {\'E}loi and Ramzi, Elias and Kirby, Ellington and Cardiel, Amaia and Wysocza{\'n}ska, Monika and
+             Boulch, Alexandre and Bursuc, Andrei and Cord, Matthieu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+</section>
+
+<footer>
+  <p><a href="https://valeoai.github.io/">valeo.ai</a> · <a href="https://github.com/valeoai/tail2drive">Code</a> · Scenarios rendered in CARLA&nbsp;1.0</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" id="m-close" aria-label="Close">×</button>
+    <div class="m-video">
+      <video id="m-video" autoplay muted loop playsinline controls></video>
+      <div class="views" id="m-views"></div>
+    </div>
+    <div class="m-text">
+      <p class="m-cat" id="m-cat"></p>
+      <h3 id="m-title"></h3>
+      <p id="m-what"></p>
+      <p class="m-film" id="m-film"></p>
+      <table class="m-out" id="m-out"></table>
+      <p class="m-nav"><button class="ghost" id="m-prev">Previous</button> <button class="ghost" id="m-next">Next</button></p>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

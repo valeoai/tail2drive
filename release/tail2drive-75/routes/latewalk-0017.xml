@@ -1,0 +1,62 @@
+<routes>
+  <route id="900017" town="Town10HD">
+    <waypoints>
+      <position x="-99.5" y="-45.4" z="0.0" />
+      <position x="-98.4" y="-47.0" z="0.0" />
+      <position x="-97.3" y="-48.5" z="0.0" />
+      <position x="-96.1" y="-50.0" z="0.0" />
+      <position x="-94.8" y="-51.4" z="0.0" />
+      <position x="-93.5" y="-52.8" z="0.0" />
+      <position x="-92.1" y="-54.0" z="0.0" />
+      <position x="-90.6" y="-55.2" z="0.0" />
+      <position x="-89.0" y="-56.3" z="0.0" />
+      <position x="-87.4" y="-57.3" z="0.0" />
+      <position x="-85.7" y="-58.2" z="0.0" />
+      <position x="-84.0" y="-59.0" z="0.0" />
+      <position x="-82.2" y="-59.7" z="0.0" />
+      <position x="-80.4" y="-60.3" z="0.0" />
+      <position x="-78.6" y="-60.8" z="0.0" />
+      <position x="-76.8" y="-61.2" z="0.0" />
+      <position x="-74.9" y="-61.5" z="0.0" />
+      <position x="-73.0" y="-61.7" z="0.0" />
+      <position x="-71.1" y="-61.7" z="0.0" />
+      <position x="-69.1" y="-61.7" z="0.0" />
+      <position x="-27.1" y="-61.3" z="0.0" />
+      <position x="-25.1" y="-61.3" z="0.0" />
+      <position x="-23.1" y="-61.2" z="0.0" />
+      <position x="-21.1" y="-61.2" z="0.0" />
+      <position x="-19.1" y="-61.2" z="0.0" />
+      <position x="-17.1" y="-61.2" z="0.0" />
+      <position x="-15.1" y="-61.2" z="0.0" />
+      <position x="-13.1" y="-61.1" z="0.0" />
+      <position x="-11.1" y="-61.1" z="0.0" />
+      <position x="-9.1" y="-61.1" z="0.0" />
+      <position x="-7.1" y="-61.1" z="0.0" />
+      <position x="-5.1" y="-61.0" z="0.0" />
+      <position x="-3.1" y="-61.0" z="0.0" />
+      <position x="-1.1" y="-61.0" z="0.0" />
+      <position x="0.9" y="-61.0" z="0.0" />
+      <position x="2.9" y="-60.9" z="0.0" />
+      <position x="4.9" y="-60.9" z="0.0" />
+      <position x="6.9" y="-60.9" z="0.0" />
+      <position x="8.9" y="-60.9" z="0.0" />
+      <position x="10.9" y="-60.9" z="0.0" />
+      <position x="12.9" y="-60.9" z="0.0" />
+      <position x="14.9" y="-60.9" z="0.0" />
+      <position x="16.9" y="-60.9" z="0.0" />
+      <position x="18.9" y="-60.9" z="0.0" />
+      <position x="20.9" y="-60.9" z="0.0" />
+      <position x="22.9" y="-60.9" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_17" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;latewalk-0017&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;pedestrian&quot;,&quot;asset&quot;:&quot;walker.pedestrian.0026&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction_entry&quot;},&quot;start&quot;:{&quot;activate_after_s&quot;:6.0,&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;latewalk&quot;,&quot;walker&quot;:&quot;walker.pedestrian.0026&quot;,&quot;rollator&quot;:false,&quot;speed_ms&quot;:0.9,&quot;stop_lateral_m&quot;:6.2,&quot;at_green_m&quot;:1.0,&quot;side&quot;:&quot;right&quot;,&quot;line_m&quot;:3.4,&quot;wait_s&quot;:2.0,&quot;fallback_s&quot;:8.0}}],&quot;junction_id&quot;:23,&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="-96.1" y="-50.0" yaw="-49.8" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+      <weather route_percentage="100" cloudiness="30" precipitation="10" precipitation_deposits="30" wind_intensity="30" sun_azimuth_angle="260" sun_altitude_angle="8" fog_density="5" wetness="60" />
+    </weathers>
+  </route>
+</routes>

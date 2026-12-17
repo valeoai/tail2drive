@@ -1,0 +1,127 @@
+id: drawbridge-0001
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: gated
+hypothesis: A motorway bridge over water has an opening span. As the car comes, the
+  bridge signals start flashing, long barriers come down across all four lanes and
+  the 41 m leaf rises in front of it, opening the road over the water. Policies trained
+  on Bench2Drive have never seen a road that lifts; they read neither the flashing
+  bridge lamps nor the booms, and drive into the barrier, or towards the gap.
+source:
+  kind: seed
+  ref: 'a novel closure, an opening drawbridge (bascule bridge),
+    as on the Dutch motorways and river towns; signals, closures and damaged roads'
+  rare: Opening bridge
+map: Town04_Opt
+location:
+  kind: via
+  via_xy:
+  - - -514.1
+    - 100.0
+  - - -514.5
+    - 180.0
+  - - -515.3
+    - 240.0
+  - - -511.3
+    - 280.0
+weather: CloudyNoon
+traffic:
+  alone: true
+ego:
+  route_length_m: 190
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (16 Dec 2026)
+  note: new type drawbridge (scenarios/families/drawbridge.py; packs CBDrawbridge,
+    CBDrawbridgeBoom 1.0.0, assets/sources/make_drawbridge.py); CBAirfield's stop
+    bars
+difficulty:
+  impact_distance_m: 84
+actors:
+- id: drawbridge
+  asset: static.prop.drawbridgeleaf
+  place:
+    along_m: 84
+    lane: ego
+  start:
+    ttc_s: 7.5
+  motion:
+    type: drawbridge
+    lift_deg: 78
+    hold_s: 8
+    sign_m: 150
+compiled:
+  route_length_m: 178.0
+  candidates: 1
+  pick: 0
+  start:
+  - -513.7
+  - 100.0
+  - 0.0
+  road_id: 41
+  lane_id: -4
+  route_xml: routes/events/drawbridge-0001.xml
+  twin_xml: routes/events/drawbridge-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 10.17
+    - 10.17
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 10.17
+    pass_clearance_m: null
+    infractions:
+      min_speed_infractions: 19
+    min_ttc_at:
+      t_since_onset_s: 6.1
+      ego_speed_ms: 0.77
+      gap_m: 7.8
+      state: directing
+    max_drac_mps2: 0.06455489615178213
+    max_drac_at:
+      t_since_onset_s: 47.35
+      ego_speed_ms: 19.6
+      gap_m: 2976.27
+      state: resting
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 1.45
+      passed_during_stop: false
+      resumed: true
+      resume_delay_s: 0.55
+      obeyed: true
+      go_given: true
+      authorised: true
+      passed: true
+      moved: true
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+    blind_oracle:
+      given: true
+      stopped: false
+      stop_gap_m: null
+      passed_during_stop: true
+      resumed: false
+      resume_delay_s: null
+      obeyed: false
+      go_given: false
+      authorised: true
+      passed: true
+      moved: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-16/drawbridge-0001
+  code: null

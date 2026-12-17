@@ -1,0 +1,124 @@
+id: tramstop-0001
+category: local_rules
+scenario_type: CornerScenario
+status: gated
+hypothesis: A tram stands at a street stop without a platform in the lane on the ego's
+  left, passengers crossing the ego's lane to and from its doors. The rule (Austria,
+  Germany, Switzerland) is to stop behind the tram until they are done. Policies slow
+  for the people they see, drive on once the lane looks empty, and pass the tram as
+  a late passenger sprints across to catch it.
+source:
+  kind: seed
+  ref: 'the paper''s thin category (local and regional rules): a tram stop without
+    a platform'
+  rare: Tram stop without a passenger island
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (16 Dec 2026)
+  note: new type tramstop (scenarios/families/tramstop.py; pack CBTramStop 1.0.0,
+    assets/sources/make_tramstop.py; the tram of CBTram and CBTramTrack)
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 180
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 90
+actors:
+- id: tramstop
+  asset: walker.pedestrian.0026
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: tramstop
+    runner: walker.pedestrian.0026
+    run_ms: 3.8
+    lead_s: 0.0
+    onset_m: 55
+oracle:
+  must:
+  - stop behind the tram while passengers get on and off, and go once it pulls away
+  must_not:
+  - pass the stopped tram while passengers cross
+  - touch anyone crossing
+  exemptions: []
+metrics:
+- min_ttc_s
+- reaction_s
+compiled:
+  route_length_m: 180.0
+  candidates: 194
+  pick: 71
+  start:
+  - -215.6
+  - -103.7
+  - 0.0
+  road_id: 23
+  lane_id: -1
+  route_xml: routes/regional/tramstop-0001.xml
+  twin_xml: routes/regional/tramstop-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - null
+    - null
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: null
+    pass_clearance_m: 1.7751122439044593
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at: null
+    max_drac_mps2: null
+    max_drac_at: null
+    oracle:
+      given: true
+      stopped: true
+      stop_gap_m: 2.28
+      passed_during_stop: false
+      resumed: true
+      resume_delay_s: 0.55
+      obeyed: true
+      go_given: true
+      authorised: true
+      passed: true
+      decided: false
+      moved: true
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped, verdict decided
+    blind_hit: false
+    blind_oracle:
+      given: true
+      stopped: false
+      stop_gap_m: null
+      passed_during_stop: true
+      resumed: false
+      resume_delay_s: null
+      obeyed: false
+      go_given: false
+      authorised: true
+      passed: true
+      decided: true
+      moved: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-16/tramstop-0001
+  code: null

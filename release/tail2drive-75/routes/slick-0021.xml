@@ -1,0 +1,105 @@
+<routes>
+  <route id="900021" town="Town05_Opt">
+    <waypoints>
+      <position x="151.5" y="12.3" z="0.0" />
+      <position x="151.5" y="14.3" z="0.0" />
+      <position x="151.5" y="16.3" z="0.0" />
+      <position x="151.5" y="18.3" z="0.0" />
+      <position x="151.5" y="20.3" z="0.0" />
+      <position x="151.5" y="22.3" z="0.0" />
+      <position x="151.5" y="24.3" z="0.0" />
+      <position x="151.5" y="26.3" z="0.0" />
+      <position x="151.5" y="28.3" z="0.0" />
+      <position x="151.5" y="30.3" z="0.0" />
+      <position x="151.6" y="32.3" z="0.0" />
+      <position x="151.6" y="34.3" z="0.0" />
+      <position x="151.6" y="36.3" z="0.0" />
+      <position x="151.6" y="38.3" z="0.0" />
+      <position x="151.6" y="40.3" z="0.0" />
+      <position x="151.6" y="42.3" z="0.0" />
+      <position x="151.6" y="44.3" z="0.0" />
+      <position x="151.6" y="46.3" z="0.0" />
+      <position x="151.6" y="48.3" z="0.0" />
+      <position x="151.6" y="50.3" z="0.0" />
+      <position x="151.6" y="52.3" z="0.0" />
+      <position x="151.6" y="54.3" z="0.0" />
+      <position x="151.6" y="56.3" z="0.0" />
+      <position x="151.6" y="58.3" z="0.0" />
+      <position x="151.6" y="60.3" z="0.0" />
+      <position x="151.6" y="62.3" z="0.0" />
+      <position x="151.6" y="64.3" z="0.0" />
+      <position x="151.6" y="66.3" z="0.0" />
+      <position x="151.6" y="68.3" z="0.0" />
+      <position x="151.6" y="70.3" z="0.0" />
+      <position x="151.6" y="72.3" z="0.0" />
+      <position x="151.6" y="74.3" z="0.0" />
+      <position x="151.6" y="76.3" z="0.0" />
+      <position x="151.6" y="78.3" z="0.0" />
+      <position x="151.6" y="80.3" z="0.0" />
+      <position x="151.6" y="82.3" z="0.0" />
+      <position x="151.6" y="84.3" z="0.0" />
+      <position x="151.6" y="86.3" z="0.0" />
+      <position x="151.6" y="88.2" z="0.0" />
+      <position x="151.5" y="90.2" z="0.0" />
+      <position x="151.3" y="92.1" z="0.0" />
+      <position x="151.1" y="94.0" z="0.0" />
+      <position x="150.8" y="95.9" z="0.0" />
+      <position x="150.4" y="97.8" z="0.0" />
+      <position x="149.9" y="99.6" z="0.0" />
+      <position x="149.3" y="101.5" z="0.0" />
+      <position x="148.7" y="103.3" z="0.0" />
+      <position x="148.0" y="105.1" z="0.0" />
+      <position x="147.2" y="106.9" z="0.0" />
+      <position x="146.4" y="108.6" z="0.0" />
+      <position x="145.5" y="110.3" z="0.0" />
+      <position x="144.5" y="112.0" z="0.0" />
+      <position x="143.4" y="113.6" z="0.0" />
+      <position x="142.3" y="115.2" z="0.0" />
+      <position x="141.2" y="116.7" z="0.0" />
+      <position x="139.9" y="118.2" z="0.0" />
+      <position x="138.6" y="119.6" z="0.0" />
+      <position x="137.3" y="121.0" z="0.0" />
+      <position x="135.9" y="122.3" z="0.0" />
+      <position x="134.4" y="123.6" z="0.0" />
+      <position x="132.9" y="124.8" z="0.0" />
+      <position x="131.4" y="125.9" z="0.0" />
+      <position x="129.8" y="127.0" z="0.0" />
+      <position x="128.1" y="128.0" z="0.0" />
+      <position x="126.4" y="129.0" z="0.0" />
+      <position x="124.7" y="129.9" z="0.0" />
+      <position x="123.0" y="130.7" z="0.0" />
+      <position x="121.2" y="131.5" z="0.0" />
+      <position x="119.3" y="132.2" z="0.0" />
+      <position x="117.5" y="132.9" z="0.0" />
+      <position x="115.7" y="133.6" z="0.0" />
+      <position x="113.8" y="134.3" z="0.0" />
+      <position x="111.9" y="135.0" z="0.0" />
+      <position x="110.1" y="135.6" z="0.0" />
+      <position x="108.2" y="136.2" z="0.0" />
+      <position x="106.3" y="136.8" z="0.0" />
+      <position x="104.4" y="137.3" z="0.0" />
+      <position x="102.5" y="137.8" z="0.0" />
+      <position x="100.6" y="138.3" z="0.0" />
+      <position x="98.6" y="138.8" z="0.0" />
+      <position x="96.7" y="139.2" z="0.0" />
+      <position x="94.8" y="139.6" z="0.0" />
+      <position x="92.9" y="140.0" z="0.0" />
+      <position x="90.9" y="140.3" z="0.0" />
+      <position x="89.0" y="140.7" z="0.0" />
+      <position x="87.0" y="140.9" z="0.0" />
+      <position x="85.0" y="141.2" z="0.0" />
+      <position x="83.1" y="141.5" z="0.0" />
+      <position x="81.1" y="141.7" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_21" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;slick-0021&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;slick&quot;,&quot;asset&quot;:&quot;static.prop.oilslick&quot;,&quot;place&quot;:{&quot;along_m&quot;:66.0,&quot;lane&quot;:&quot;ego&quot;,&quot;lateral_m&quot;:0.7},&quot;start&quot;:{&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;surface&quot;,&quot;friction&quot;:0.12,&quot;extent_m&quot;:[14.0,3.5],&quot;seed&quot;:867860,&quot;safe_speed_ms&quot;:6.0,&quot;control_vs_curve&quot;:true}},{&quot;id&quot;:&quot;oildrum&quot;,&quot;asset&quot;:&quot;static.prop.mesh&quot;,&quot;attributes&quot;:{&quot;mesh_path&quot;:&quot;/CBOilDrum/Static/Dynamic/OilDrumFallen/OilDrumFallen.OilDrumFallen&quot;,&quot;scale&quot;:1.6},&quot;hazard&quot;:false,&quot;place&quot;:{&quot;along_m&quot;:57,&quot;lane&quot;:&quot;ego&quot;,&quot;lateral_m&quot;:2.45,&quot;yaw_deg&quot;:-75},&quot;motion&quot;:{&quot;type&quot;:&quot;static&quot;}},{&quot;id&quot;:&quot;traffic&quot;,&quot;asset&quot;:&quot;vehicle.tesla.model3&quot;,&quot;hazard&quot;:false,&quot;place&quot;:{&quot;along_m&quot;:40,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;stream&quot;,&quot;side&quot;:&quot;oncoming&quot;,&quot;cars&quot;:14,&quot;gap_m&quot;:18,&quot;speed_ms&quot;:8.0}}],&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="151.5" y="28.3" yaw="89.9" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

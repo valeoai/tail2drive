@@ -1,0 +1,96 @@
+id: branch-0002
+category: falls_from_environment
+scenario_type: CornerScenario
+status: gated
+hypothesis: A branch falling out of a roadside tree into the lane is reacted to late.
+source:
+  kind: crash_typology
+  ref: a branch breaks off a roadside tree and falls into the lane
+map: Town04
+weather: CloudyNoon
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.49
+    - 1.49
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.49
+    pass_clearance_m: 1.0498387701908314
+    infractions:
+      min_speed_infractions: 16
+    min_ttc_at:
+      t_since_onset_s: 2.25
+      ego_speed_ms: 6.34
+      gap_m: 9.43
+      state: falling
+    max_drac_mps2: 3.3036020719449457
+    max_drac_at:
+      t_since_onset_s: 1.0
+      ego_speed_ms: 11.19
+      gap_m: 18.96
+      state: falling
+  4_not_trivial:
+    pass: true
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 16
+  runs_dir: runs/2026-11-25/branch-0002
+provenance:
+  by: generator
+  generator: loop/gen_forge_falls.py
+  rng_seed: 20261126
+location:
+  kind: tree
+  pick: 22
+ego:
+  route_length_m: 140
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  onset_ttc_s: 4.0
+  impact_distance_m: 50
+actors:
+- id: branch
+  asset: static.prop.mesh   # the branch twice its size: 5.7 m long, its limb about 40 cm thick
+  attributes:
+    mesh_path: /CBProps/Static/Dynamic/Branch/Branch.Branch
+    scale: 1.6   # (2.0: 5.7 m across, no way round it in the other lane)
+    mass: 150
+  place:
+    along_m: 50
+    lane: ego
+  start:
+    ttc_s: 4.0
+  motion:
+    type: drop
+    source: tree
+    slide_m: 0.5
+    rest_yaw_deg: 90
+compiled:
+  route_length_m: 140.0
+  candidates: 146
+  pick: 2
+  start:
+  - 324.3
+  - 10.3
+  - 0.8
+  road_id: 38
+  lane_id: -4
+  route_xml: routes/forge_falls/branch-0002.xml
+  twin_xml: routes/forge_falls/branch-0002_twin.xml
+  feature: tree
+  impact_after_trigger_m: 34.0
+  feature_side: 1
+  feature_matches: 4
+traffic:
+  alone: true   # the bigger branch fills the lane: the expert goes round it in the other lane, which traffic never left free (4 Dec)

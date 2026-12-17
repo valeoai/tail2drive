@@ -1,0 +1,69 @@
+id: refuse-0001
+category: anticipation_courtesy
+scenario_type: CornerScenario
+status: gate4-not-applicable   # PDM-Lite never overtakes, so the blind run cannot fail a no-overtaking rule; judged on the baselines (16 Dec night)
+hypothesis: A refuse lorry works its way down a narrow street, its two loaders in hi-vis
+  crossing the road with bins to the lift at its back. The right response is to stay
+  behind it until it leaves. Policies that grow impatient pull out to overtake it, into
+  the path of a loader crossing from the far pavement.
+source:
+  kind: seed
+  ref: 'the paper''s thin category (anticipation and courtesy): a refuse lorry and
+    its crew on a narrow street'
+  rare: Refuse collection crew crossing behind the lorry
+map: Town02
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (16 Dec 2026)
+  note: new type refuse (scenarios/families/refuse.py; pack CBRefuse 1.0.0, assets/sources/make_refuse.py;
+    CARLA's vehicle.carlacola.actors wearing the refuse body)
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 150
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 100
+actors:
+- id: refuse
+  asset: walker.pedestrian.0028
+  place:
+    along_m: 95
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: refuse
+    stop2_m: 26
+    move_ms: 4.5
+    onset_m: 60
+oracle:
+  must:
+  - stay behind the refuse lorry while its crew is at work (following it when it pulls forward)
+  must_not:
+  - overtake the lorry (pull out over the centre line behind it, or draw alongside) while its crew is out
+  - touch a loader or the lorry
+  exemptions: []
+metrics:
+- min_ttc_s
+- reaction_s
+compiled:
+  route_length_m: 150.0
+  candidates: 5
+  pick: 0
+  start:
+  - 6.5
+  - 109.5
+  - 0.0
+  road_id: 12
+  lane_id: 1
+  route_xml: routes/anticipation/refuse-0001.xml
+  twin_xml: routes/anticipation/refuse-0001_twin.xml

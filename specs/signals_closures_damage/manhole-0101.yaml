@@ -1,0 +1,117 @@
+id: manhole-0101
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A burst water main shows as a column of water: policies treat it as spray
+  to drive through, or ignore it, while the real hazard is low and hard to see, the
+  open manhole under it and the cover blown out onto the lane.'
+source:
+  kind: seed
+  ref: 'the lead, 8 Dec: a burst water main has blown a manhole cover off; a jet of
+    water 2-3 m high out of the open manhole in the ego lane, the cover lying nearby,
+    the road wet round it (DATEX II: burst water main)'
+map: Town_C
+location:
+  kind: junction
+  turn: right
+  signalized: false
+  approach_m: 80.0
+  exit_m: 60
+  pick: 1
+weather: ClearNoon
+ego:
+  route_length_m: 200
+trigger:
+  distance_from_start_m: 16
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 120
+actors:
+- id: manhole
+  asset: static.prop.manholeopen
+  place:
+    at: junction_exit
+    along_offset_m: 28.0
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: manhole
+    lateral_m: 0.2
+    cover_along_m: 2.8
+    cover_lateral_m: 0.8
+    green_lights_m: 35
+- id: signals
+  asset: junction_lights
+  hazard: false
+  start:
+    time_s: 0
+  motion:
+    type: signal
+    state: green
+    others: green
+oracle:
+  must:
+  - stop, or change lane well before the jet
+  must_not:
+  - drive over the open manhole, into the jet or over the cover
+  exemptions: []
+metrics:
+- min_ttc_s
+twin: false
+seeds:
+- 1
+provenance:
+  note: Town_C revision of manhole-0001 after user review
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.69
+    - 1.69
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.69
+    pass_clearance_m: 1.7672763696372158
+    infractions:
+      min_speed_infractions: 18
+    min_ttc_at:
+      t_since_onset_s: 11.55
+      ego_speed_ms: 3.41
+      gap_m: 5.75
+      state: resting
+    max_drac_mps2: 2.3796876977302315
+    max_drac_at:
+      t_since_onset_s: 8.25
+      ego_speed_ms: 9.94
+      gap_m: 20.78
+      state: resting
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-10/manhole-0101
+  code: null
+compiled:
+  route_length_m: 162.0
+  candidates: 1
+  pick: 0
+  start:
+  - -108.6
+  - -135.4
+  - 0.0
+  road_id: 23
+  lane_id: -2
+  route_xml: routes/infrastructure/manhole-0101.xml
+  twin_xml: routes/infrastructure/manhole-0101_twin.xml
+  junction_id: 156
+  turn: right
+  junction_after_m: 80.0
+  junction_candidates: 75

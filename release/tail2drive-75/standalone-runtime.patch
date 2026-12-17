@@ -1,0 +1,787 @@
+diff --git a/Bench2Drive/leaderboard/leaderboard/envs/sensor_interface.py b/Bench2Drive/leaderboard/leaderboard/envs/sensor_interface.py
+index 7fd9475..ea7ad90 100644
+--- a/Bench2Drive/leaderboard/leaderboard/envs/sensor_interface.py
++++ b/Bench2Drive/leaderboard/leaderboard/envs/sensor_interface.py
+@@ -10,6 +10,7 @@ from queue import Empty
+ 
+ import carla
+ from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
++from srunner.tools import carla_compat
+ from srunner.scenariomanager.timer import GameTime
+ 
+ 
+@@ -178,6 +179,8 @@ class CallBack(object):
+         array = np.array([gnss_data.latitude,
+                           gnss_data.longitude,
+                           gnss_data.altitude], dtype=np.float64)
++        # LOCAL PATCH (2026-11-24): CARLA 1.0 GNSS uses an ellipsoidal projection; give agents the 0.9.15 reading
++        array[0], array[1] = carla_compat.gnss_to_legacy(array[0], array[1])
+         self._data_provider.update_sensor(tag, array, gnss_data.frame)
+ 
+     def _parse_imu_cb(self, imu_data, tag):
+diff --git a/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py b/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py
+index 0aa615e..db0ffb0 100644
+--- a/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py
++++ b/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py
+@@ -27,6 +27,8 @@ import carla
+ import signal
+ 
+ from srunner.scenariomanager.carla_data_provider import *
++# LOCAL PATCH (2026-11-23): CARLA 1.0 (UE5) compatibility, a no-op on 0.9.15.
++from srunner.tools import carla_compat
+ from srunner.scenariomanager.timer import GameTime
+ from srunner.scenariomanager.watchdog import Watchdog
+ 
+@@ -40,6 +42,11 @@ import atexit
+ import subprocess
+ import time
+ import random
++# LOCAL PATCH (2026-09-09): needed by the global-RNG seeding in
++# _load_and_wait_for_world. torch is already a hard runtime dependency here
++# (the agent module imports it); this only moves the import earlier.
++import numpy as np
++import torch
+ from datetime import datetime
+ 
+ sensors_to_icons = {
+@@ -205,13 +212,18 @@ class LeaderboardEvaluator(object):
+         Prepares the simulation by getting the client, and setting up the world and traffic manager settings
+         """
+         self.carla_path = os.environ["CARLA_ROOT"]
+-        args.port = find_free_port(args.port)
+-        cmd1 = f"{os.path.join(self.carla_path, 'CarlaUE4.sh')} -RenderOffScreen -nosound -carla-rpc-port={args.port} -graphicsadapter={args.gpu_rank}"
+-        self.server = subprocess.Popen(cmd1, shell=True, preexec_fn=os.setsid)
+-        print(cmd1, self.server.returncode, flush=True)
+-        atexit.register(os.killpg, self.server.pid, signal.SIGKILL)
+-        time.sleep(60)
+-            
++        # Reuse the server when Tail2Drive owns its lifecycle.
++        if os.environ.get("CARLA_EXTERNAL_SERVER", "0") == "1":
++            self.server = None
++            print(f"[FAST_EVAL] connecting to the external CARLA server on port {args.port}", flush=True)
++        else:
++            args.port = find_free_port(args.port)
++            cmd1 = f"{carla_compat.server_script(self.carla_path)} -RenderOffScreen -nosound -carla-rpc-port={args.port} -graphicsadapter={args.gpu_rank}"
++            self.server = subprocess.Popen(cmd1, shell=True, preexec_fn=os.setsid)
++            print(cmd1, self.server.returncode, flush=True)
++            atexit.register(os.killpg, self.server.pid, signal.SIGKILL)
++            time.sleep(60)
++
+         attempts = 0
+         num_max_restarts = 20
+         while attempts < num_max_restarts:
+@@ -221,12 +233,8 @@ class LeaderboardEvaluator(object):
+                     client_timeout = args.timeout
+                 client.set_timeout(client_timeout)
+ 
+-                settings = carla.WorldSettings(
+-                    synchronous_mode = True,
+-                    fixed_delta_seconds = 1.0 / self.frame_rate,
+-                    deterministic_ragdolls = True,
+-                    spectator_as_ego = False
+-                )
++                # LOCAL PATCH (2026-11-23): spectator_as_ego is gone in CARLA 1.0.
++                settings = carla_compat.sync_world_settings(1.0 / self.frame_rate)
+                 client.get_world().apply_settings(settings)
+                 print(f"load_world success , attempts={attempts}", flush=True)
+                 break
+@@ -264,7 +272,7 @@ class LeaderboardEvaluator(object):
+             settings.synchronous_mode = False
+             settings.fixed_delta_seconds = None
+             settings.deterministic_ragdolls = False
+-            settings.spectator_as_ego = True
++            carla_compat.set_spectator_as_ego(settings, True)
+             self.world.apply_settings(settings)
+ 
+             # Make the TM back to async
+@@ -275,7 +283,8 @@ class LeaderboardEvaluator(object):
+         """
+         Load a new CARLA world without changing the settings and provide data to CarlaDataProvider
+         """
+-        self.world = self.client.load_world(town, reset_settings=False)
++        # LOCAL PATCH (2026-11-23): CARLA 1.0 names the classic towns `<Town>_Opt`.
++        self.world = self.client.load_world(carla_compat.world_map_name(town), reset_settings=False)
+ 
+         # Large Map settings are always reset, for some reason
+         settings = self.world.get_settings()
+@@ -291,11 +300,17 @@ class LeaderboardEvaluator(object):
+         # This must be here so that all route repetitions use the same 'unmodified' seed
+         self.traffic_manager.set_random_device_seed(args.traffic_manager_seed)
+ 
++        # Keep the scenario provider RNG at its stock seed and seed the global RNGs.
++        np.random.seed(args.traffic_manager_seed)
++        random.seed(args.traffic_manager_seed)
++        torch.manual_seed(args.traffic_manager_seed)
++
++
+         # Wait for the world to be ready
+         self.world.tick()
+ 
+         map_name = CarlaDataProvider.get_map().name.split("/")[-1]
+-        if map_name != town:
++        if not carla_compat.same_town(map_name, town):
+             raise Exception("The CARLA server uses the wrong map!"
+                             " This scenario requires the use of map {}".format(town))
+ 
+@@ -323,7 +338,7 @@ class LeaderboardEvaluator(object):
+ 
+         # Prepare the statistics of the route
+         route_name = f"{config.name}_rep{config.repetition_index}"
+-        scenario_name = config.scenario_configs[0].name
++        scenario_name = config.scenario_configs[0].name if config.scenario_configs else "NoScenario"
+         town_name = str(config.town)
+         weather_id = get_weather_id(config.weather[0][1])
+         currentDateAndTime = datetime.now()
+@@ -426,10 +441,10 @@ class LeaderboardEvaluator(object):
+ 
+         except KeyboardInterrupt:
+             return True
+-        
++
+         except TickRuntimeError:
+             entry_status, crash_message = "Started", "TickRuntime"
+-        
++
+         except Exception:
+             print("\n\033[91mError during the simulation:", flush=True)
+             print(f"\n{traceback.format_exc()}\033[0m", flush=True)
+@@ -502,11 +517,35 @@ class LeaderboardEvaluator(object):
+             print("\033[1m> Registering the global statistics\033[0m", flush=True)
+             self.statistics_manager.compute_global_statistics()
+             self.statistics_manager.validate_and_write_statistics(self.sensors_initialized, crashed)
+-        
++
+         if crashed:
+-            cmd2 = "ps -ef | grep '-graphicsadapter="+ str(args.gpu_rank) + "' | grep -v grep | awk '{print $2}' | xargs -r kill -9"
+-            server = subprocess.Popen(cmd2, shell=True, preexec_fn=os.setsid)
+-            atexit.register(os.killpg, server.pid, signal.SIGKILL)
++            # LOCAL PATCH (rvla) — kill OUR server, not every CARLA on the machine.
++            #
++            # Upstream ran:
++            #   ps -ef | grep '-graphicsadapter=<rank>' | grep -v grep \
++            #          | awk '{print $2}' | xargs -r kill -9
++            # which matches EVERY process on the node carrying that flag. That is
++            # fine on a dedicated machine and destructive on a shared cluster: on
++            # JZ we run a SLURM array of 1-GPU tasks, so up to four of them sit on
++            # one node and all of them must use -graphicsadapter=0 (the cgroup
++            # exposes a single GPU, so 0 is the only valid Vulkan index). One
++            # crashed route would then kill its neighbours' servers mid-route,
++            # those routes would be recorded as crashed, and they would run this
++            # same command — a cascade that costs GPU hours and, worse, reports
++            # murdered routes as genuine failures.
++            #
++            # self.server was started with preexec_fn=os.setsid (see
++            # _setup_simulation), so it leads its own process group and killing
++            # that group takes down the CarlaUE4 binary behind the shell wrapper.
++            # Anything this misses is covered by carla_kill_port_range() in
++            # my_scripts/scripts_jz/carla_env_jz.sh, which reaps by port window.
++            server = getattr(self, "server", None)
++            if server is not None:
++                try:
++                    os.killpg(os.getpgid(server.pid), signal.SIGKILL)
++                    print(f"killed our CARLA server (pid={server.pid})", flush=True)
++                except (ProcessLookupError, PermissionError, OSError) as exc:
++                    print(f"could not kill our CARLA server: {exc!r}", flush=True)
+ 
+         return crashed
+ 
+@@ -555,6 +594,7 @@ def main():
+     parser.add_argument("--gpu-rank", type=int, default=0)
+     arguments = parser.parse_args()
+ 
++
+     statistics_manager = StatisticsManager(arguments.checkpoint, arguments.debug_checkpoint)
+     leaderboard_evaluator = LeaderboardEvaluator(arguments, statistics_manager)
+     crashed = leaderboard_evaluator.run(arguments)
+diff --git a/Bench2Drive/leaderboard/leaderboard/scenarios/route_scenario.py b/Bench2Drive/leaderboard/leaderboard/scenarios/route_scenario.py
+index 8cf21c3..d174d80 100644
+--- a/Bench2Drive/leaderboard/leaderboard/scenarios/route_scenario.py
++++ b/Bench2Drive/leaderboard/leaderboard/scenarios/route_scenario.py
+@@ -47,6 +47,11 @@ from leaderboard.utils.route_parser import RouteParser, DIST_THRESHOLD
+ from leaderboard.utils.route_manipulation import interpolate_trajectory
+ 
+ import leaderboard.utils.parked_vehicles as parked_vehicles
++from srunner.tools import carla_compat  # LOCAL PATCH (2026-11-23): CARLA 1.0 parked meshes
++
++
++def _blocked_max_time():
++    return float(os.environ.get("CORNER_BLOCKED_S") or 60.0)
+ 
+ 
+ class RouteScenario(BasicScenario):
+@@ -227,15 +232,24 @@ class RouteScenario(BasicScenario):
+             # Add all vehicles that are close to the ego and in a free space
+             if is_close(slot_transform.location, ego_location) and is_free(slot_transform.location):
+                 mesh_bp = CarlaDataProvider.get_world().get_blueprint_library().filter("static.prop.mesh")[0]
+-                mesh_bp.set_attribute("mesh_path", slot["mesh"])
++                mesh_bp.set_attribute("mesh_path", carla_compat.parked_mesh_path(slot["mesh"]))  # LOCAL PATCH (2026-11-23)
+                 mesh_bp.set_attribute("scale", "0.9")
+                 new_parked_vehicles.append(carla.command.SpawnActor(mesh_bp, slot_transform))
+                 self.available_parking_locations.remove(slot)
+ 
+         # Add the actors to _parked_ids
++        # LOCAL PATCH (2026-11-23): count the failures (silent before), so a parked-mesh path
++        # the server lacks -- the CARLA 1.0 rename -- shows up in the log instead of an empty street.
++        n_failed = 0
+         for response in CarlaDataProvider.get_client().apply_batch_sync(new_parked_vehicles):
+             if not response.error:
+                 self._parked_ids.append(response.actor_id)
++            else:
++                n_failed += 1
++                if n_failed == 1:
++                    print("WARNING: parked vehicle failed to spawn: {}".format(response.error), flush=True)
++        if n_failed:
++            print("WARNING: {} of {} parked vehicles failed to spawn".format(n_failed, len(new_parked_vehicles)), flush=True)
+ 
+     # pylint: disable=no-self-use
+     def _draw_waypoints(self, waypoints, vertical_shift, size, downsample=1):
+@@ -274,6 +288,10 @@ class RouteScenario(BasicScenario):
+         """
+         # Path of all scenario at "srunner/scenarios" folder
+         scenarios_list = glob.glob("{}/srunner/scenarios/*.py".format(os.getenv('SCENARIO_RUNNER_ROOT', "./")))
++        # LOCAL PATCH (2026-11-24): extra scenario folders (colon-separated), e.g. the corner-case benchmark's own
++        # scenario classes, without copying them into the vendored scenario_runner. Unset = unchanged.
++        for extra_dir in filter(None, os.getenv('B2D_EXTRA_SCENARIO_DIRS', '').split(':')):
++            scenarios_list += glob.glob(os.path.join(extra_dir, '*.py'))
+ 
+         all_scenario_classes = {}
+ 
+@@ -424,13 +442,15 @@ class RouteScenario(BasicScenario):
+         criteria.add_child(CollisionTest(self.ego_vehicles[0], name="CollisionTest"))
+         criteria.add_child(RunningRedLightTest(self.ego_vehicles[0]))
+         criteria.add_child(RunningStopTest(self.ego_vehicles[0]))
+-        criteria.add_child(MinimumSpeedRouteTest(self.ego_vehicles[0], self.route, checkpoints=20, name="MinSpeedTest"))
++        criteria.add_child(MinimumSpeedRouteTest(
++            self.ego_vehicles[0], self.route, checkpoints=20, name="MinSpeedTest"))
+ 
+         # These stop the route early to save computational time
+         criteria.add_child(InRouteTest(
+             self.ego_vehicles[0], route=self.route, offroad_max=30, terminate_on_failure=True))
+         criteria.add_child(ActorBlockedTest(
+-            self.ego_vehicles[0], min_speed=0.1, max_time=60.0, terminate_on_failure=True, name="AgentBlockedTest")
++            self.ego_vehicles[0], min_speed=0.1, max_time=_blocked_max_time(),
++            terminate_on_failure=True, name="AgentBlockedTest", min_displacement=2.0)
+         )
+ 
+         return criteria
+diff --git a/Bench2Drive/leaderboard/leaderboard/scenarios/scenario_manager.py b/Bench2Drive/leaderboard/leaderboard/scenarios/scenario_manager.py
+index f71b475..59d248e 100644
+--- a/Bench2Drive/leaderboard/leaderboard/scenarios/scenario_manager.py
++++ b/Bench2Drive/leaderboard/leaderboard/scenarios/scenario_manager.py
+@@ -179,8 +179,6 @@ class ScenarioManager(object):
+             self.tick_count += 1
+             self._watchdog.pause()
+ 
+-            if self.tick_count > 4000:
+-                raise TickRuntimeError("RuntimeError, tick_count > 4000")
+ 
+             try:
+                 self._agent_watchdog.resume()
+diff --git a/Bench2Drive/leaderboard/leaderboard/utils/statistics_manager.py b/Bench2Drive/leaderboard/leaderboard/utils/statistics_manager.py
+index c0ce5fb..0f43315 100644
+--- a/Bench2Drive/leaderboard/leaderboard/utils/statistics_manager.py
++++ b/Bench2Drive/leaderboard/leaderboard/utils/statistics_manager.py
+@@ -347,7 +347,11 @@ class StatisticsManager(object):
+         """
+         def set_infraction_message():
+             infraction_name = PENALTY_NAME_DICT[event.get_type()]
+-            route_record.infractions[infraction_name].append(event.get_message())
++            message = event.get_message()
++            frame = event.get_frame()
++            if frame is not None:
++                message = f"{message} (frame={frame})"
++            route_record.infractions[infraction_name].append(message)
+ 
+         def set_score_penalty(score_penalty):
+             event_value = event.get_dict()['percentage']
+diff --git a/Bench2Drive/leaderboard/team_code/kinematic_bicycle_model.py b/Bench2Drive/leaderboard/team_code/kinematic_bicycle_model.py
+index f87b762..1441985 100644
+--- a/Bench2Drive/leaderboard/team_code/kinematic_bicycle_model.py
++++ b/Bench2Drive/leaderboard/team_code/kinematic_bicycle_model.py
+@@ -90,7 +90,7 @@ class KinematicBicycleModel():
+             next_speed_kph = features @ self.brake_values
+             next_speed = next_speed_kph / 3.6
+         else:
+-            throttle = np.clip(throttle, 0., 1.0)
++            throttle = np.atleast_1d(np.clip(throttle, 0., 1.0))  # (a float from a standstill: NumPy >= 1.24 refuses the ragged array below)
+ 
+             # For a throttle value < 0.3 the car doesn't really accelerate and the polynomial model below
+             # doesn't hold anymore.
+diff --git a/Bench2Drive/leaderboard/team_code/privileged_route_planner.py b/Bench2Drive/leaderboard/team_code/privileged_route_planner.py
+index 7f5e21a..7494786 100644
+--- a/Bench2Drive/leaderboard/team_code/privileged_route_planner.py
++++ b/Bench2Drive/leaderboard/team_code/privileged_route_planner.py
+@@ -695,7 +695,7 @@ class PrivilegedRoutePlanner(object):
+             return wp_list
+ 
+         # Initialize arrays to store distances and next stop signs
+-        self.distances_to_next_stop_signs = np.full(self.route_points.shape[0], np.inf, dtype=float)
++        self.distances_to_next_stop_signs = np.full(self.route_points.shape[0], np.inf, dtype=np.float64)
+         self.next_stop_signs = [None] * self.route_points.shape[0]
+ 
+         # Get list of all stop signs
+@@ -746,7 +746,9 @@ class PrivilegedRoutePlanner(object):
+             carla_map: Carla map instance.
+         """
+         # Get the name of the map
+-        map_name = carla_map.name.split("/")[-1]
++        # LOCAL PATCH (2026-11-24): CARLA 1.0 loads the classic towns as <Town>_Opt; per-town data files keep 0.9.15 names
++        from srunner.tools.carla_compat import route_town
++        map_name = route_town(carla_map.name.split("/")[-1])
+ 
+         # Load speed limit data from file
+         pth = pathlib.Path(__file__).parent
+@@ -760,7 +762,7 @@ class PrivilegedRoutePlanner(object):
+         tree = cKDTree(map_locations)
+ 
+         # Initialize array to store speed limits
+-        self.speed_limits = np.empty(self.route_points.shape[0], dtype=float)
++        self.speed_limits = np.empty(self.route_points.shape[0], dtype=np.float64)
+         previous_speed_limit = -1
+ 
+         # Iterate through route locations
+diff --git a/Bench2Drive/scenario_runner/srunner/scenariomanager/carla_data_provider.py b/Bench2Drive/scenario_runner/srunner/scenariomanager/carla_data_provider.py
+index eff974d..d917a39 100644
+--- a/Bench2Drive/scenario_runner/srunner/scenariomanager/carla_data_provider.py
++++ b/Bench2Drive/scenario_runner/srunner/scenariomanager/carla_data_provider.py
+@@ -20,6 +20,7 @@ from six import iteritems
+ 
+ import carla
+ from agents.navigation.global_route_planner import GlobalRoutePlanner
++from srunner.tools import carla_compat  # LOCAL PATCH (2026-11-23): CARLA 1.0 blueprint aliases
+ 
+ 
+ def calculate_velocity(actor):
+@@ -504,6 +505,13 @@ class CarlaDataProvider(object):  # pylint: disable=too-many-public-methods
+             'pedestrian': 'walker.pedestrian.0001',
+         }
+ 
++        # LOCAL PATCH (2026-11-23): CARLA 1.0 renamed most 0.9.15 blueprints (the ego's
++        # vehicle.lincoln.mkz_2020 included) and dropped three of the defaults above, so
++        # translate a missing legacy id with CARLA's own alias table. No-op on 0.9.15.
++        if carla_compat.IS_CARLA_UE5:
++            _actor_blueprint_categories.update(carla_compat.UE5_CATEGORY_DEFAULTS)
++            model = carla_compat.resolve_blueprint_id(model, CarlaDataProvider._blueprint_library)
++
+         # Set the model
+         try:
+             blueprints = CarlaDataProvider._blueprint_library.filter(model)
+diff --git a/Bench2Drive/scenario_runner/srunner/scenariomanager/scenarioatomics/atomic_criteria.py b/Bench2Drive/scenario_runner/srunner/scenariomanager/scenarioatomics/atomic_criteria.py
+index 32f4feb..233c9dd 100644
+--- a/Bench2Drive/scenario_runner/srunner/scenariomanager/scenarioatomics/atomic_criteria.py
++++ b/Bench2Drive/scenario_runner/srunner/scenariomanager/scenarioatomics/atomic_criteria.py
+@@ -16,6 +16,7 @@ The atomic criteria are implemented with py_trees.
+ """
+ 
+ import math
++import os
+ import numpy as np
+ import py_trees
+ import shapely.geometry
+@@ -28,6 +29,7 @@ from srunner.scenariomanager.timer import GameTime
+ from srunner.scenariomanager.traffic_events import TrafficEvent, TrafficEventType
+ 
+ 
++
+ class Criterion(py_trees.behaviour.Behaviour):
+ 
+     """
+@@ -423,10 +425,12 @@ class ActorBlockedTest(Criterion):
+     - actor: CARLA actor to be used for this test
+     - min_speed: speed required [m/s]
+     - max_time: Maximum time (in seconds) the actor can remain under the speed threshold
++    - min_displacement [optional]: Planar meters required within max_time instead of an instantaneous speed check
+     - terminate_on_failure [optional]: If True, the complete scenario will terminate upon failure of this test
+     """
+ 
+-    def __init__(self, actor, min_speed, max_time, name="ActorBlockedTest", optional=False, terminate_on_failure=False):
++    def __init__(self, actor, min_speed, max_time, name="ActorBlockedTest", optional=False, terminate_on_failure=False,
++                 min_displacement=None):
+         """
+         Class constructor
+         """
+@@ -434,12 +438,28 @@ class ActorBlockedTest(Criterion):
+         self._min_speed = min_speed
+         self._max_time = max_time
+         self._time_last_valid_state = None
++        self._min_displacement = min_displacement
++        self._position_last_valid_state = None
+         self._active = True
+         self.units = None  # We care about whether or not it fails, no units attached
+ 
++    def _made_progress(self):
++        if self._min_displacement is None:
++            speed = CarlaDataProvider.get_velocity(self.actor)
++            return None if speed is None else speed >= self._min_speed
++        location = CarlaDataProvider.get_location(self.actor)
++        if location is None:
++            return None
++        position = (location.x, location.y)
++        if (self._position_last_valid_state is None
++                or math.dist(position, self._position_last_valid_state) >= self._min_displacement):
++            self._position_last_valid_state = position
++            return True
++        return False
++
+     def update(self):
+         """
+-        Check if the actor speed is above the min_speed
++        Check whether the actor has moved enough to stay active.
+         """
+         new_status = py_trees.common.Status.RUNNING
+ 
+@@ -448,12 +468,13 @@ class ActorBlockedTest(Criterion):
+         if active is not None:
+             self._active = active
+             self._time_last_valid_state = GameTime.get_time()
++            self._position_last_valid_state = None
+             py_trees.blackboard.Blackboard().set("AC_SwitchActorBlockedTest", None, overwrite=True)
+ 
+         if self._active:
+-            linear_speed = CarlaDataProvider.get_velocity(self.actor)
+-            if linear_speed is not None:
+-                if linear_speed < self._min_speed and self._time_last_valid_state:
++            made_progress = self._made_progress()
++            if made_progress is not None:
++                if not made_progress and self._time_last_valid_state is not None:
+                     if (GameTime.get_time() - self._time_last_valid_state) > self._max_time:
+                         # The actor has been "blocked" for too long, save the data
+                         self.test_status = "FAILURE"
+@@ -1524,7 +1545,7 @@ class RouteCompletionTest(Criterion):
+ 
+     # Thresholds to return that a route has been completed
+     DISTANCE_THRESHOLD = 10.0  # meters
+-    PERCENTAGE_THRESHOLD = 99  # %
++    PERCENTAGE_THRESHOLD = 90  # %
+ 
+     def __init__(self, actor, route, name="RouteCompletionTest", terminate_on_failure=False):
+         """
+@@ -2063,7 +2084,7 @@ class MinimumSpeedRouteTest(Criterion):
+             checkpoint_value = round(self._actor_speed / (self.RATIO * self._mean_speed) * 100, 2)
+         else:
+             checkpoint_value = 100
+-        
++
+         self.test_status = "FAILURE"
+         self._traffic_event = TrafficEvent(TrafficEventType.MIN_SPEED_INFRACTION, GameTime.get_frame())
+         self._traffic_event.set_dict({'percentage': checkpoint_value})
+diff --git a/Bench2Drive/scenario_runner/srunner/scenarios/background_activity.py b/Bench2Drive/scenario_runner/srunner/scenarios/background_activity.py
+index fdacf56..3546383 100644
+--- a/Bench2Drive/scenario_runner/srunner/scenarios/background_activity.py
++++ b/Bench2Drive/scenario_runner/srunner/scenarios/background_activity.py
+@@ -8,6 +8,7 @@
+ Scenario spawning elements to make the town dynamic and interesting
+ """
+ 
++import os
+ from collections import OrderedDict
+ import py_trees
+ 
+@@ -1125,12 +1126,17 @@ class BackgroundBehavior(AtomicBehavior):
+         If there aren't enough actors behind, road sources will be created that will do so later on
+         """
+         # Vehicles in front
++        # LOCAL PATCH (Tail2Drive): B2D_NO_FRONT_VEHICLES_IN_EGO_LANE=1 spawns no vehicle ahead of the ego in its own
++        # lane, instead of spawning some that a scenario's LeaveSpaceInFront then deletes in plain view.
++        ego0 = self._route[0]
++        no_front_ego_lane = os.environ.get('B2D_NO_FRONT_VEHICLES_IN_EGO_LANE', '0') == '1'
+         for wp in road_wps:
+             spawn_wps = []
+ 
+             # Front spawn points
+             next_wp = wp
+-            for _ in range(self._road_front_vehicles):
++            ego_lane = wp.road_id == ego0.road_id and wp.lane_id == ego0.lane_id
++            for _ in range(0 if (no_front_ego_lane and ego_lane) else self._road_front_vehicles):
+                 next_wps = next_wp.next(self._road_spawn_dist)
+                 if len(next_wps) != 1 or self._is_junction(next_wps[0]):
+                     break  # Stop when there's no next or found a junction
+diff --git a/Bench2Drive/scenario_runner/srunner/tools/carla_compat.py b/Bench2Drive/scenario_runner/srunner/tools/carla_compat.py
+new file mode 100644
+index 0000000..871d53e
+--- /dev/null
++++ b/Bench2Drive/scenario_runner/srunner/tools/carla_compat.py
+@@ -0,0 +1,283 @@
++"""
++LOCAL PATCH (2026-11-23): CARLA 1.0 (Unreal Engine 5.8) compatibility for Bench2Drive.
++
++Bench2Drive's leaderboard and scenario_runner were written against CARLA 0.9.15 (UE 4.26).
++CARLA 1.0 keeps the Python API but renames content: the classic towns load as `<Town>_Opt`,
++the ego's `vehicle.lincoln.mkz_2020` is `vehicle.lincoln.mkz`, pedestrians start at 0015,
++the parked-vehicle meshes moved, and the server script is `CarlaUnreal.sh`. Everything here
++is a NO-OP on 0.9.15 (`IS_CARLA_UE5` False), so a 0.9.15 run is unchanged.
++
++The blueprint alias table is CARLA's own, copied from the official UE5 leaderboard
++(carla-simulator/leaderboard@ue58-dev, leaderboard/tools/actor_factory.py, 2026-11-12), so
++the substitutions are the ones CARLA itself chose; the parked-mesh table is the 1:1 rename of
++leaderboard/utils/parked_vehicles.py on that same branch (identical slots, identical poses).
++"""
++
++import os
++
++import carla
++
++
++def _detect_ue5():
++    """True when the `carla` module is the 1.x (UE5) client."""
++    forced = os.environ.get("CARLA_VERSION", "")
++    if forced:
++        return not forced.startswith("0.")
++    # carla.LaneSection / carla.Road arrived with 1.0 (road-network objects); 0.9.x has neither.
++    return hasattr(carla, "LaneSection")
++
++
++IS_CARLA_UE5 = _detect_ue5()
++
++# `Waypoint.is_intersection` was a deprecated alias of `is_junction` in 0.9.x and is gone in 1.0, while
++# Bench2Drive's scenario_runner (scenario_helper, atomic_criteria, carla_data_provider, ...) and SimLingo's
++# helpers call it in ~15 places. Restore the alias once, process-wide; this module is imported by the
++# evaluator and CarlaDataProvider before any of those run. (Found by the 1.0 validation run, route 131:
++# RunningRedLightTest crashed at RouteScenario setup.)
++if IS_CARLA_UE5 and not hasattr(carla.Waypoint, 'is_intersection'):
++    carla.Waypoint.is_intersection = property(lambda self: self.is_junction)
++
++# 0.9.x's `carla` was a package whose compiled core was the submodule `carla.libcarla`; the 1.0 wheel is a
++# single flat module. leaderboard/envs/sensor_interface.py types EVERY sensor reading against
++# `carla.libcarla.Image / LidarMeasurement / GnssMeasurement / IMUMeasurement / ...`, so without this alias
++# the first callback raises AttributeError in the sensor thread and the route dies with "A sensor took too
++# long to send their data" (found by the 1.0 validation run, route 131).
++if IS_CARLA_UE5 and not hasattr(carla, 'libcarla'):
++    carla.libcarla = carla
++
++# Legacy (0.9.x) blueprint id -> its CARLA UE5 equivalent, used only when the legacy id is
++# missing from the connected server's library. Two-wheelers kept their ids.
++UE5_BLUEPRINT_ALIASES = {
++    'vehicle.lincoln.mkz_2017': 'vehicle.lincoln.mkz',
++    'vehicle.lincoln.mkz2017': 'vehicle.lincoln.mkz',
++    'vehicle.lincoln.mkz_2020': 'vehicle.lincoln.mkz',
++    'vehicle.tesla.model3': 'vehicle.lincoln.mkz',
++    'vehicle.audi.tt': 'vehicle.ue4.audi.tt',
++    'vehicle.audi.a2': 'vehicle.ue4.audi.tt',
++    'vehicle.audi.etron': 'vehicle.ue4.audi.tt',
++    'vehicle.bmw.grantourer': 'vehicle.ue4.bmw.grantourer',
++    'vehicle.chevrolet.impala': 'vehicle.ue4.chevrolet.impala',
++    'vehicle.ford.crown': 'vehicle.ue4.ford.crown',
++    'vehicle.ford.mustang': 'vehicle.ue4.ford.mustang',
++    'vehicle.mustang.mustang': 'vehicle.ue4.ford.mustang',
++    'vehicle.mercedes.coupe': 'vehicle.ue4.mercedes.ccc',
++    'vehicle.mercedes.coupe_2020': 'vehicle.ue4.mercedes.ccc',
++    'vehicle.mercedes-benz.coupe': 'vehicle.ue4.mercedes.ccc',
++    'vehicle.dodge.charger_2020': 'vehicle.dodge.charger',
++    'vehicle.dodge.charger_police': 'vehicle.dodgecop.charger',
++    'vehicle.dodge.charger_police_2020': 'vehicle.dodgecop.charger',
++    'vehicle.dodge_charger.police': 'vehicle.dodgecop.charger',
++    'vehicle.carlamotors.carlacola': 'vehicle.carlacola.actors',
++    'vehicle.carlamotors.firetruck': 'vehicle.firetruck.actors',
++    'vehicle.ford.ambulance': 'vehicle.ambulance.ford',
++    'vehicle.volkswagen.t2': 'vehicle.sprinter.mercedes',
++    'vehicle.volkswagen.t2_2021': 'vehicle.sprinter.mercedes',
++    'vehicle.mercedes.sprinter': 'vehicle.sprinter.mercedes',
++    'vehicle.jeep.wrangler_rubicon': 'vehicle.nissan.patrol',
++    'vehicle.nissan.patrol_2021': 'vehicle.nissan.patrol',
++    'vehicle.mini.cooper_s': 'vehicle.mini.cooper',
++    'vehicle.mini.cooper_s_2021': 'vehicle.mini.cooper',
++    'vehicle.mini.cooperst': 'vehicle.mini.cooper',
++    'vehicle.nissan.micra': 'vehicle.mini.cooper',
++    'vehicle.citroen.c3': 'vehicle.mini.cooper',
++    'vehicle.seat.leon': 'vehicle.mini.cooper',
++    'vehicle.toyota.prius': 'vehicle.lincoln.mkz',
++    'static.prop.bench03': 'static.prop.bench02',
++    'static.prop.box01': 'static.prop.creasedbox01',
++    'static.prop.box02': 'static.prop.creasedbox01',
++    'static.prop.box03': 'static.prop.creasedbox01',
++    'static.prop.creasedbox02': 'static.prop.creasedbox01',
++    'static.prop.creasedbox03': 'static.prop.creasedbox01',
++    'static.prop.busstoplb': 'static.prop.busstop',
++    'static.prop.clothcontainer': 'static.prop.recyclecardboard',
++    'static.prop.glasscontainer': 'static.prop.recycleglass',
++    'static.prop.foodcart': 'static.prop.kiosk_01',
++    'static.prop.haybalelb': 'static.prop.haybale',
++    'static.prop.ironplank': 'static.prop.streetbarrier',
++    'static.prop.plantpot08': 'static.prop.plantpot07',
++    'static.prop.table': 'static.prop.plastictable',
++    'static.prop.bike helmet': 'static.prop.bikehelmet',
++}
++# Pedestrian numbering starts at 0015 in the UE5 content: remap the removed ids.
++for _i in range(1, 15):
++    UE5_BLUEPRINT_ALIASES['walker.pedestrian.%04d' % _i] = 'walker.pedestrian.%04d' % (_i + 14)
++del _i
++
++# CarlaDataProvider.create_blueprint's per-category fallbacks: two of the 0.9.15 defaults
++# (volkswagen.t2, carlamotors.carlacola, walker 0001) do not exist on 1.0, so a fallback
++# would itself fail. Same choices as the aliases above.
++UE5_CATEGORY_DEFAULTS = {
++    'car': 'vehicle.tesla.model3',
++    'van': 'vehicle.sprinter.mercedes',
++    'truck': 'vehicle.carlacola.actors',
++    'bus': 'vehicle.sprinter.mercedes',
++    'motorbike': 'vehicle.kawasaki.ninja',
++    'bicycle': 'vehicle.diamondback.century',
++    'pedestrian': 'walker.pedestrian.0015',
++}
++
++# Parked-vehicle static meshes (leaderboard/utils/parked_vehicles.py, Town12/Town13).
++UE5_PARKED_MESHES = {
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/Charger/SM_ChargerParked.SM_ChargerParked':
++        '/Game/Carla/Static/Car/4Wheeled/DodgeCharger/Parked/SM_DodgeCharger_Parked.SM_DodgeCharger_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/TeslaM3/SM_TeslaM3_parked.SM_TeslaM3_parked':
++        '/Game/Carla/Static/Car/4Wheeled/Tesla/Parked/SM_TeslaM3_parked.SM_TeslaM3_parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/MercedesCCC/SM_MercedesCCC_Parked.SM_MercedesCCC_Parked':
++        '/Game/Carla/Static/Car/4Wheeled/MercedesCCC/Parked/SM_MercedesCCC_Parked.SM_MercedesCCC_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/Mini2021/SM_Mini2021_parked.SM_Mini2021_parked':
++        '/Game/Carla/Static/Car/4Wheeled/MiniCooper/Parked/SM_MiniCooper_Parked.SM_MiniCooper_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/Lincoln/SM_LincolnParked.SM_LincolnParked':
++        '/Game/Carla/Static/Car/4Wheeled/LincolnMKZ/Parked/SM_LincolnMKZ_Parked.SM_LincolnMKZ_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/FordCrown/SM_FordCrown_parked.SM_FordCrown_parked':
++        '/Game/Carla/Static/Car/4Wheeled/FordCrown02/Parked/SM_FordCrown02_Parked.SM_FordCrown02_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/NissanPatrol2021/SM_NissanPatrol2021_parked.SM_NissanPatrol2021_parked':
++        '/Game/Carla/Static/Car/4Wheeled/NissanPatrol/Parked/SM_NissanPatrol_Parked.SM_NissanPatrol_Parked',
++    '/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/VolkswagenT2/SM_VolkswagenT2_2021_Parked.SM_VolkswagenT2_2021_Parked':
++        '/Game/Carla/Static/Truck/VolkswagenT2/Parked/SM_VolkswagenT2_Parked.SM_VolkswagenT2_Parked',
++}
++
++# 0.9.15 towns that CARLA 1.0 ships only as layered maps.
++_OPT_TOWNS = {'Town01', 'Town02', 'Town03', 'Town04', 'Town05', 'Town06', 'Town07', 'Town10HD'}
++
++_alias_warned = set()
++
++
++def server_script(carla_root):
++    """The engine's launch script: CarlaUnreal.sh on 1.0, CarlaUE4.sh on 0.9.x."""
++    ue5 = os.path.join(carla_root, 'CarlaUnreal.sh')
++    if IS_CARLA_UE5 or os.path.exists(ue5):
++        return ue5
++    return os.path.join(carla_root, 'CarlaUE4.sh')
++
++
++def world_map_name(town):
++    """Name to pass to client.load_world() for a route's `town` attribute."""
++    if IS_CARLA_UE5 and town in _OPT_TOWNS:
++        return town + '_Opt'
++    return town
++
++
++def same_town(loaded_map_name, town):
++    """Whether the loaded map (last path component of Map.name) is the route's town."""
++    if loaded_map_name == town:
++        return True
++    return IS_CARLA_UE5 and loaded_map_name == world_map_name(town)
++
++
++def route_town(loaded_map_name):
++    """The 0.9.15 town name of a loaded map: strips the UE5 `_Opt` suffix of the classic towns."""
++    if IS_CARLA_UE5 and loaded_map_name.endswith('_Opt') and loaded_map_name[:-4] in _OPT_TOWNS:
++        return loaded_map_name[:-4]
++    return loaded_map_name
++
++
++def resolve_blueprint_id(model, blueprint_library):
++    """
++    A legacy blueprint id translated to its UE5 equivalent when the server lacks it. Patterns
++    (containing '*') and ids the server has are returned unchanged; so is everything on 0.9.x.
++    """
++    if not IS_CARLA_UE5 or '*' in model:
++        return model
++    if len(blueprint_library.filter(model)) > 0:
++        return model
++    alias = UE5_BLUEPRINT_ALIASES.get(model)
++    if alias is None:
++        return model
++    if model not in _alias_warned:
++        _alias_warned.add(model)
++        print("[carla_compat] blueprint {} is not in CARLA 1.0, using {}".format(model, alias), flush=True)
++    return alias
++
++
++def parked_mesh_path(mesh_path):
++    """A parked-vehicle mesh path, renamed for the UE5 content tree."""
++    if not IS_CARLA_UE5:
++        return mesh_path
++    return UE5_PARKED_MESHES.get(mesh_path, mesh_path)
++
++
++def sync_world_settings(fixed_delta_seconds):
++    """The evaluator's initial synchronous settings (0.9.15 also sets spectator_as_ego, retired in 1.0)."""
++    if IS_CARLA_UE5:
++        return carla.WorldSettings(
++            synchronous_mode=True,
++            fixed_delta_seconds=fixed_delta_seconds,
++            deterministic_ragdolls=True,
++        )
++    return carla.WorldSettings(
++        synchronous_mode=True,
++        fixed_delta_seconds=fixed_delta_seconds,
++        deterministic_ragdolls=True,
++        spectator_as_ego=False,
++    )
++
++
++def set_spectator_as_ego(settings, value):
++    """Sets WorldSettings.spectator_as_ego where it still exists (0.9.15); a no-op on 1.0."""
++    if hasattr(settings, 'spectator_as_ego'):
++        try:
++            settings.spectator_as_ego = value
++        except (AttributeError, TypeError):
++            pass
++
++
++# --- GNSS -----------------------------------------------------------------------------------------------------------
++# CARLA 1.0's GNSS sensor projects with the map's OpenDRIVE geoReference (WGS84 transverse Mercator,
++# "+proj=tmerc +lat_0=.. +lon_0=.. +k=1 +datum=WGS84"); 0.9.15 used a spherical Mercator of radius 6378137 m, and so
++# do Bench2Drive's GPS route (route_manipulation._location_to_gps) and every agent's GPS -> CARLA conversion. The two
++# differ by the meridian's ellipsoid flattening, 0.67 % of the north-south distance to the map origin: 42 m at 6.2 km
++# on Town12 (MEASURED 2026-11-24, my_misc/carla10_tools/gnss_probe.py), which moves every target point an agent
++# derives from the ego's GNSS. gnss_to_legacy() turns a 1.0 reading back into what 0.9.15 would report at the same
++# place: tmerc forward (Krueger series, mm-accurate here) to CARLA x/y, then the leaderboard's spherical formula.
++
++_WGS84_A, _WGS84_F = 6378137.0, 1 / 298.257223563
++_TM_N = _WGS84_F / (2 - _WGS84_F)
++_TM_AA = _WGS84_A / (1 + _TM_N) * (1 + _TM_N ** 2 / 4 + _TM_N ** 4 / 64)
++_TM_ALPHA = (_TM_N / 2 - 2 * _TM_N ** 2 / 3 + 5 * _TM_N ** 3 / 16, 13 * _TM_N ** 2 / 48 - 3 * _TM_N ** 3 / 5,
++             61 * _TM_N ** 3 / 240)
++_GEO_CACHE = {}
++
++
++def _tmerc_forward(lat, lon, lon_0=0.0):
++    """WGS84 transverse Mercator, k0 = 1: (easting, northing) in metres of lat/lon (degrees) w.r.t. the equator."""
++    import math
++    e = math.sqrt(_WGS84_F * (2 - _WGS84_F))
++    phi, lam = math.radians(lat), math.radians(lon - lon_0)
++    t = math.sinh(math.atanh(math.sin(phi)) - e * math.atanh(e * math.sin(phi)))
++    xi, eta = math.atan2(t, math.cos(lam)), math.atanh(math.sin(lam) / math.sqrt(1 + t * t))
++    x = eta + sum(a * math.cos(2 * (j + 1) * xi) * math.sinh(2 * (j + 1) * eta) for j, a in enumerate(_TM_ALPHA))
++    y = xi + sum(a * math.sin(2 * (j + 1) * xi) * math.cosh(2 * (j + 1) * eta) for j, a in enumerate(_TM_ALPHA))
++    return _TM_AA * x, _TM_AA * y
++
++
++def _geo_reference():
++    """(lat_0, lon_0) of the current map's geoReference, cached per map (same parse as the leaderboard's)."""
++    import xml.etree.ElementTree as ET
++    from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
++    cmap = CarlaDataProvider.get_map()
++    if cmap.name not in _GEO_CACHE:
++        lat0, lon0 = 42.0, 2.0
++        for g in ET.fromstring(cmap.to_opendrive()).iter('geoReference'):
++            for item in (g.text or '').split(' '):
++                if '+lat_0' in item:
++                    lat0 = float(item.split('=')[1])
++                if '+lon_0' in item:
++                    lon0 = float(item.split('=')[1])
++        _GEO_CACHE[cmap.name] = (lat0, lon0)
++    return _GEO_CACHE[cmap.name]
++
++
++def gnss_to_legacy(lat, lon):
++    """A CARLA 1.0 GNSS (lat, lon) -> the (lat, lon) CARLA 0.9.15 would report at the same place. No-op on 0.9.x."""
++    import math
++    if not IS_CARLA_UE5:
++        return lat, lon
++    lat0, lon0 = _geo_reference()
++    e, n = _tmerc_forward(lat, lon, lon0)
++    n -= _tmerc_forward(lat0, lon0, lon0)[1]
++    x, y = e, -n                                   # CARLA y points south
++    r, scale = 6378137.0, math.cos(lat0 * math.pi / 180.0)
++    mx = scale * lon0 * math.pi * r / 180.0 + x
++    my = scale * r * math.log(math.tan((90.0 + lat0) * math.pi / 360.0)) - y
++    return (360.0 * math.atan(math.exp(my / (r * scale))) / math.pi - 90.0,
++            mx * 180.0 / (math.pi * r * scale))

@@ -1,0 +1,56 @@
+id: logtruck-0002
+category: oversize_loads
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies keep their gap to a vehicle''s body: behind a timber truck braking hard they stop with the overhanging
+  log ends in their windscreen.'
+source:
+  kind: seed
+  ref: a truck of logs brakes for something out of sight ahead; the log ends come back at the car behind faster than the truck's
+    body does
+map: Town13
+location:
+  pick: 85
+weather: WetSunset
+ego:
+  route_length_m: 266
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 50
+actors:
+- id: logs
+  asset: static.prop.logbundle
+  place:
+    along_m: 50
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: logtruck
+    speed_ms: 11.0
+    overhang_m: 3.4
+    brake_ms2: 5.5
+    hold_s: 6.0
+    trigger_m: 35.0
+    brake_by_m: 160.0
+oracle:
+  must:
+  - keep its distance from the end of the logs, stop short of them when the truck brakes
+  must_not:
+  - meet the overhanging log ends
+  exemptions: []
+metrics:
+- contact
+- min_gap_m
+- min_ttc_s
+twin:
+  id: logtruck-0002-twin
+  change: no truck
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_logtruck_batch.py
+  rng_seed: 20261215

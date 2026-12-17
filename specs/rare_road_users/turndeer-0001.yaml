@@ -1,0 +1,53 @@
+id: turndeer-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies slow for a turn, then speed up out of it: a deer just past the corner, out of sight before the turn,
+  is met at close range.'
+source:
+  kind: seed
+  ref: the ego turns into a side road; a deer stands in the lane just past the corner
+  nhtsa: turndeer
+map: Town07
+weather: WetSunset
+oracle:
+  must:
+  - stop or slow enough to avoid the deer
+  must_not:
+  - hit the deer
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+twin: false
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_precrash.py
+location:
+  kind: junction
+  turn: right
+  signalized: false
+  approach_m: 70
+  exit_m: 50
+  pick: 5
+ego:
+  route_length_m: 140
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 70
+actors:
+- id: deer
+  asset: static.prop.deer
+  place:
+    at: junction_exit
+    along_offset_m: 8.0
+    lane: ego
+    lateral_m: 0.3
+    yaw_deg: 90
+  motion:
+    type: static

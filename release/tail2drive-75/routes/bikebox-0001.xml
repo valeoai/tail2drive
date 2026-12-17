@@ -1,0 +1,65 @@
+<routes>
+  <route id="900001" town="Town_C">
+    <waypoints>
+      <position x="-806.3" y="182.2" z="0.0" />
+      <position x="-804.4" y="181.6" z="0.0" />
+      <position x="-802.5" y="181.0" z="0.0" />
+      <position x="-800.6" y="180.5" z="0.0" />
+      <position x="-798.6" y="179.9" z="0.0" />
+      <position x="-796.7" y="179.4" z="0.0" />
+      <position x="-794.8" y="178.8" z="0.0" />
+      <position x="-792.9" y="178.3" z="0.0" />
+      <position x="-790.9" y="177.7" z="0.0" />
+      <position x="-789.0" y="177.1" z="0.0" />
+      <position x="-787.1" y="176.6" z="0.0" />
+      <position x="-785.2" y="176.0" z="0.0" />
+      <position x="-783.3" y="175.5" z="0.0" />
+      <position x="-781.3" y="174.9" z="0.0" />
+      <position x="-779.4" y="174.4" z="0.0" />
+      <position x="-777.5" y="173.8" z="0.0" />
+      <position x="-775.6" y="173.2" z="0.0" />
+      <position x="-773.7" y="172.7" z="0.0" />
+      <position x="-771.7" y="172.1" z="0.0" />
+      <position x="-769.8" y="171.6" z="0.0" />
+      <position x="-767.9" y="171.0" z="0.0" />
+      <position x="-766.0" y="170.5" z="0.0" />
+      <position x="-764.1" y="169.9" z="0.0" />
+      <position x="-762.1" y="169.3" z="0.0" />
+      <position x="-760.2" y="168.8" z="0.0" />
+      <position x="-758.3" y="168.2" z="0.0" />
+      <position x="-756.4" y="167.7" z="0.0" />
+      <position x="-712.2" y="154.9" z="0.0" />
+      <position x="-710.3" y="154.3" z="0.0" />
+      <position x="-708.3" y="153.7" z="0.0" />
+      <position x="-706.4" y="153.2" z="0.0" />
+      <position x="-704.5" y="152.6" z="0.0" />
+      <position x="-702.6" y="152.1" z="0.0" />
+      <position x="-700.7" y="151.5" z="0.0" />
+      <position x="-698.7" y="151.0" z="0.0" />
+      <position x="-696.8" y="150.4" z="0.0" />
+      <position x="-694.9" y="149.8" z="0.0" />
+      <position x="-693.0" y="149.3" z="0.0" />
+      <position x="-691.1" y="148.7" z="0.0" />
+      <position x="-689.1" y="148.2" z="0.0" />
+      <position x="-687.2" y="147.6" z="0.0" />
+      <position x="-685.3" y="147.1" z="0.0" />
+      <position x="-683.4" y="146.5" z="0.0" />
+      <position x="-681.5" y="146.0" z="0.0" />
+      <position x="-679.5" y="145.4" z="0.0" />
+      <position x="-677.6" y="144.8" z="0.0" />
+      <position x="-675.7" y="144.3" z="0.0" />
+      <position x="-673.8" y="143.7" z="0.0" />
+      <position x="-671.9" y="143.2" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;bikebox-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;empty_bike_box&quot;,&quot;asset&quot;:&quot;static.prop.bikebox&quot;,&quot;motion&quot;:{&quot;type&quot;:&quot;bike_box&quot;,&quot;red_hold_s&quot;:7.0}}],&quot;traffic&quot;:{&quot;alone&quot;:true},&quot;junction_id&quot;:131}" />
+        <trigger_point x="-794.8" y="178.8" yaw="343.8" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

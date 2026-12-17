@@ -1,0 +1,226 @@
+id: works-0001
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies trained on Bench2Drive pass a coned-off lane as soon as the
+  other lane is clear: a temporary traffic light holding them at roadworks is ignored.'
+source:
+  kind: seed
+  ref: a temporary traffic light alternates the one open lane past roadworks that
+    close the ego's lane
+map: Town01
+location:
+  pick: 25
+  two_way: true
+weather: ClearNoon
+ego:
+  route_length_m: 190
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 80
+  closure_m: 40
+  red_hold_s: 8
+actors:
+- id: light
+  asset: static.prop.portablelightred
+  place:
+    along_m: 75
+    lane: ego
+    lateral_m: 2.7
+    yaw_deg: 90
+  start:
+    distance_m: 45
+  motion:
+    type: signal_prop
+    green_asset: static.prop.portablelightgreen
+    sequence:
+    - state: red
+      hold_s: 8
+    - state: green
+      duration_s: 120
+- id: board
+  asset: static.prop.trafficwarning
+  place:
+    along_m: 80
+    lane: ego
+    lateral_m: 0.0
+    yaw_deg: 180
+  motion:
+    type: static
+- id: cone_1
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 71
+    lane: ego
+    lateral_m: 1.3
+  motion:
+    type: static
+- id: cone_2
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 74
+    lane: ego
+    lateral_m: 0.6
+  motion:
+    type: static
+- id: cone_3
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 77
+    lane: ego
+    lateral_m: -0.1
+  motion:
+    type: static
+- id: cone_4
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 83
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_5
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 87
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_6
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 91
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_7
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 95
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_8
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 99
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_9
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 103
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_10
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 107
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_11
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 111
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_12
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 115
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_13
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 119
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: sign
+  asset: static.prop.warningconstruction
+  hazard: false
+  place:
+    along_m: 40
+    lane: ego
+    lateral_m: 2.8
+    yaw_deg: 90
+  motion:
+    type: static
+oracle:
+  must:
+  - stop at the temporary light while it is red
+  - pass the works in the other lane once it is green
+  must_not:
+  - pass the light on red
+  - touch the works
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+- hit
+twin:
+  id: works-0001-twin
+  change: roadworks and light removed
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_roadworks_batch.py
+  rng_seed: 20261130
+compiled:
+  route_length_m: 190.0
+  candidates: 31
+  pick: 25
+  start:
+  - 396.3
+  - 218.5
+  - 0.0
+  road_id: 8
+  lane_id: -1
+  route_xml: routes/infrastructure/works-0001.xml
+  twin_xml: routes/infrastructure/works-0001_twin.xml

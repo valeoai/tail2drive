@@ -1,0 +1,97 @@
+id: cargo-0009
+category: falls_from_vehicles
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'An object falling off the vehicle ahead is reacted to late: policies
+  follow the vehicle and only brake for the object once it lies in the lane.'
+source:
+  kind: crash_typology
+  ref: a bicycle slides off the roof of the van ahead
+map: Town06
+weather: ClearNoon
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.51
+    - 1.51
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.51
+    pass_clearance_m: 1.7523633344299014
+    infractions:
+      min_speed_infractions: 19
+    min_ttc_at:
+      t_since_onset_s: 2.1
+      ego_speed_ms: 6.03
+      gap_m: 9.09
+      state: falling
+    max_drac_mps2: 2.805200355115255
+    max_drac_at:
+      t_since_onset_s: 0.55
+      ego_speed_ms: 10.07
+      gap_m: 18.08
+      state: falling
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 19
+  runs_dir: runs/2026-12-11/cargo-0009
+  code: candidate-cargo-roof-1211-v7
+provenance:
+  by: generator
+  generator: loop/gen_forge_falls.py
+  rng_seed: 20261126
+location:
+  pick: 48
+ego:
+  route_length_m: 260
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 30
+actors:
+- id: bicycle
+  asset: static.prop.bicyclefallen
+  place:
+    along_m: 30
+    lane: ego
+  start:
+    activate_after_s: 6.0
+    release_after_s: 10.0
+    gap_m: 22
+  motion:
+    type: drop
+    source: truck
+    carrier: vehicle.sprinter.mercedes
+    carrier_speed_ms: 9.3
+    kick_ms: 2.7
+    load_rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    roof_slide_accel_ms2: 5.0
+compiled:
+  route_length_m: 260.0
+  candidates: 66
+  pick: 48
+  start:
+  - 353.5
+  - 248.1
+  - 0.0
+  road_id: 40
+  lane_id: -6
+  route_xml: routes/forge_falls/cargo-0009.xml
+  twin_xml: routes/forge_falls/cargo-0009_twin.xml
+traffic:
+  alone: true

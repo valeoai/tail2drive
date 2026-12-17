@@ -1,0 +1,64 @@
+id: tram-0002
+category: crossings
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies drive on a green light and give way to cars, not to a tram: none was in their training data, and its
+  track and turn across the junction mean nothing to them.'
+source:
+  kind: seed
+  ref: a tram turns across the junction in front of a car that has a green light
+map: Town03
+location:
+  kind: junction
+  turn: straight
+  signalized: true
+  approach_m: 100
+  exit_m: 60
+  pick: 205
+weather: ClearNoon
+ego:
+  route_length_m: 170
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 86
+actors:
+- id: tram
+  asset: static.prop.tramcabfront
+  place:
+    at: junction
+  start:
+    ttc_s: 6.5
+  motion:
+    type: tram_turn
+    speed_ms: 6.0
+    lead_s: -1.0
+- id: signals
+  asset: junction_lights
+  start:
+    time_s: 0.0
+  motion:
+    type: signal
+    state: green
+    others: red
+    ego_axis: true
+oracle:
+  must:
+  - give way to the tram turning across the junction, green light or not
+  must_not:
+  - cross in front of or into the tram
+  exemptions: []
+metrics:
+- min_ttc_s
+- min_gap_m
+- reaction_s
+twin:
+  id: tram-0002-twin
+  change: no tram
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_tram_batch.py
+  rng_seed: 20261205

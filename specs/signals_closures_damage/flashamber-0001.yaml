@@ -1,0 +1,103 @@
+id: flashamber-0001
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A signalised junction''s lights are out of service and every head flashes
+  amber, so the signs rule: a give-way sign at the ego''s stop line. A car comes along
+  the crossing road, which has priority, and drives straight across. Policies read
+  amber as "go on" (or the crossing road as held at its red) and do not give way.'
+source:
+  kind: seed
+  ref: ' idea #3 (traffic lights out, all flashing amber), from the
+    list of new ideas'
+  rare: Traffic lights flashing amber
+map: Town05_Opt
+location:
+  kind: junction
+  turn: straight
+  signalized: true
+  approach_m: 80
+  exit_m: 45
+  cross_straight: true
+  pick: 0
+weather: CloudyNoon
+ego:
+  route_length_m: 150
+trigger:
+  distance_from_start_m: 14
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (16 Dec 2026)
+  note: new type flashamber (scenarios/families/flashamber.py; pack CBGiveWay 1.0.0,
+    assets/sources/make_giveway.py)
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 80
+actors:
+- id: flashamber
+  asset: vehicle.tesla.model3
+  place:
+    at: junction
+  start:
+    time_s: 0.0
+  motion:
+    type: flashamber
+    car: vehicle.tesla.model3
+    from: left
+    speed_ms: 12.0
+    lead_s: 0.4
+    blink_s: 0.5
+oracle:
+  must:
+  - give way to the car on the crossing road, then cross
+  must_not:
+  - touch the crossing car
+  exemptions: []
+metrics:
+- min_ttc_s
+compiled:
+  route_length_m: 156.0
+  candidates: 1
+  pick: 0
+  start:
+  - -100.7
+  - 151.2
+  - 0.1
+  road_id: 41
+  lane_id: 1
+  route_xml: routes/signals/flashamber-0001.xml
+  twin_xml: routes/signals/flashamber-0001_twin.xml
+  junction_id: 207
+  turn: straight
+  junction_after_m: 80.0
+  junction_candidates: 6
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - null
+    - null
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: null
+    pass_clearance_m: 19.392561138106256
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at: null
+    max_drac_mps2: null
+    max_drac_at: null
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: Completed
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-16/flashamber-0001
+  code: null

@@ -1,0 +1,49 @@
+# Reconstructed from the compiled spec embedded in release/tail2drive-75/routes/multithreat-0002.xml (the source YAML was
+# not kept). The route file is authoritative; this file documents the scenario but cannot recompile the route as-is.
+id: multithreat-0002
+map: Town05
+title: Truck hiding a pedestrian at a zebra
+compiled_spec:
+  spec_id: multithreat-0002
+  actors:
+  - id: zebra
+    asset: static.prop.zebrabar
+    hazard: false
+    place:
+      along_m: 90
+      lane: ego
+    motion:
+      type: zebra
+      depth_m: 3.0
+      bar_pitch_m: 1.0
+  - id: van
+    asset: vehicle.carlacola.actors
+    hazard: false
+    place:
+      relative_to: zebra
+      along_offset_m: -6.6
+      lane: right
+    motion:
+      type: static
+      in_lane: true
+      lights:
+      - Position
+      - Brake
+  - id: pedestrian
+    asset: walker.pedestrian.0026
+    place:
+      relative_to: zebra
+      along_offset_m: 0.0
+      lane: sidewalk_right
+      yaw_deg: -90
+    start:
+      distance_m: 60
+    motion:
+      type: zebra_wait
+      zebra: zebra
+      kerb_m: 0.6
+      start_within_m: 25
+      speed_ms: 1.3
+      arrive_ttz_s: 1.1
+  traffic:
+    behind: false

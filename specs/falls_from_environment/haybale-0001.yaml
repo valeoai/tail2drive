@@ -1,0 +1,359 @@
+id: haybale-0001
+category: falls_from_environment
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A large object rolling across a field towards the road is not read as
+  a threat until it is in the lane: policies brake late or not at all for a round
+  bale crossing in front.'
+source:
+  kind: seed
+  ref: a round hay bale breaks loose on a sloping field and rolls across the road
+map: Town12
+location:
+  pick: 0
+  bend_before_deg: 60
+weather: CloudyNoon
+ego:
+  route_length_m: 206
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 150
+  lead_s: 0.9
+actors:
+- id: bale
+  asset: static.prop.haybaleround
+  place:
+    along_m: 150
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: haybale
+    start_dz_m: 1.0
+    wobble_s: 0.4
+    lead_s: 0.9
+    max_turn_deg: 50
+    profile:
+      side: -1
+      w0: -46.5
+      step: 0.5
+      near_edge: 4.5
+      far_edge: -1.5
+      lane_width: 3.0
+      rows:
+        '0.0':
+        - -6.715
+        - -6.674
+        - -6.633
+        - -6.593
+        - -6.533
+        - -6.461
+        - -6.388
+        - -6.315
+        - -6.243
+        - -6.17
+        - -6.097
+        - -6.024
+        - -5.952
+        - -5.879
+        - -5.806
+        - -5.733
+        - -5.661
+        - -5.587
+        - -5.51
+        - -5.432
+        - -5.353
+        - -5.273
+        - -5.194
+        - -5.114
+        - -5.034
+        - -4.954
+        - -4.875
+        - -4.796
+        - -4.717
+        - -4.638
+        - -4.559
+        - -4.48
+        - -4.402
+        - -4.324
+        - -4.245
+        - -4.167
+        - -4.089
+        - -4.011
+        - -3.933
+        - -3.855
+        - -3.777
+        - -3.7
+        - -3.622
+        - -3.544
+        - -3.467
+        - -3.389
+        - -3.312
+        - -3.234
+        - -3.163
+        - -3.091
+        - -3.02
+        - -2.949
+        - -2.878
+        - -2.807
+        - -2.736
+        - -2.665
+        - -2.594
+        - -2.523
+        - -2.451
+        - -2.38
+        - -2.309
+        - -2.238
+        - -2.167
+        - -2.096
+        - -2.025
+        - -1.954
+        - -1.882
+        - -1.811
+        - -1.74
+        - -1.669
+        - -1.598
+        - -1.527
+        - -1.456
+        - -1.385
+        - -1.314
+        - -1.242
+        - -1.16
+        - -1.07
+        - -0.981
+        - -0.891
+        - -0.802
+        - -0.713
+        - -0.623
+        - -0.534
+        - -0.445
+        - -0.356
+        - -0.267
+        - -0.178
+        - -0.089
+        - -0.0
+        - -0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - -0.0
+        - 0.0
+        - 0.062
+        - 0.124
+        - 0.186
+        - 0.248
+        - 0.31
+        - 0.372
+        - 0.434
+        - 0.496
+        - 0.558
+        - 0.62
+        - 0.682
+        - 0.743
+        - 0.805
+        - 0.867
+        - 0.929
+        - 0.991
+        - 1.052
+        - 1.119
+        - 1.186
+        - 1.253
+        - 1.32
+        - 1.387
+        - 1.454
+        - 1.521
+        - 1.588
+        - 1.655
+        - 1.722
+        - 1.789
+        - 1.856
+        - 1.923
+        - 1.991
+        - 2.058
+        - 2.125
+        - 2.192
+        - 2.259
+        - 2.326
+        - 2.393
+        - 2.46
+        - 2.527
+        - 2.594
+        - 2.661
+        - 2.728
+        - 2.795
+        - 2.862
+        - 2.929
+        - 2.996
+        - 3.064
+        - 3.131
+        - 3.198
+        - 3.265
+        - 3.332
+        - 3.399
+        - 3.466
+        - 3.533
+        - 3.6
+        - 3.667
+        - 3.734
+        - 3.801
+        - 3.868
+        - 3.935
+        - 4.002
+        - 4.07
+        - 4.137
+        - 4.204
+        - 4.271
+        - 4.338
+        - 4.405
+        - 4.472
+        - 4.539
+        - 4.606
+        - 4.673
+        - 4.74
+        - 4.807
+        - 4.874
+        - 4.941
+        - 5.005
+        - 5.042
+        - 5.079
+        - 5.117
+        - 5.154
+        - 5.191
+        - 5.228
+        - 5.265
+        - 5.303
+        - 5.34
+        - 5.377
+        - 5.414
+        - 5.451
+        - 5.489
+        - 5.526
+        - 5.563
+        - 5.591
+        - 5.618
+        - 5.645
+        - 5.672
+        - 5.699
+        - 5.726
+        - 5.753
+        - 5.78
+        - 5.807
+        - 5.835
+        - 5.862
+        - 5.889
+        - 5.916
+        - 5.943
+        - 5.97
+        - 5.997
+        - 6.024
+        - 6.051
+        - 6.078
+        - 6.105
+        - 6.132
+        - 6.16
+        - 6.187
+        - 6.214
+        - 6.241
+        - 6.268
+        - 6.295
+        - 6.322
+        - 6.349
+        - 6.376
+        - 6.403
+        - 6.43
+        - 6.457
+        - 6.485
+        - 6.512
+        - 6.539
+        - 6.566
+        - 6.593
+        - 6.62
+        - 6.647
+        - 6.674
+        - 6.701
+        - 6.728
+        - 6.755
+        - 6.783
+        - 6.81
+        - 6.837
+        - 6.864
+      labels:
+        '0.0':
+          Terrain: 228
+    side: left
+    spot_along_m: 150.0
+    sync_until_s: 0.9
+oracle:
+  must:
+  - brake for the rolling bale and let it cross
+  must_not:
+  - touch the bale
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+- reaction_s
+twin: false
+seeds:
+- 1
+provenance:
+  by: generator
+  generator: loop/gen_rural_batch.py
+  rng_seed: 20261207
+compiled:
+  route_length_m: 206.0
+  candidates: 7937
+  pick: 347
+  start:
+  - -3923.0
+  - 3630.1
+  - 343.5
+  road_id: 740
+  lane_id: 1
+  route_xml: routes/realistic_falls/haybale-0001.xml
+  twin_xml: routes/realistic_falls/haybale-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.78
+    - 1.78
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.78
+    pass_clearance_m: 6.745377829982317
+    infractions:
+      min_speed_infractions: 19
+    min_ttc_at:
+      t_since_onset_s: 9.1
+      ego_speed_ms: 6.43
+      gap_m: 11.47
+      state: rolling
+    max_drac_mps2: 2.538264085586744
+    max_drac_at:
+      t_since_onset_s: 8.1
+      ego_speed_ms: 10.16
+      gap_m: 20.33
+      state: rolling
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-11/haybale-0001
+  code: candidate-haybale-synced-1211

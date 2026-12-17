@@ -1,0 +1,3252 @@
+{
+ "static.prop.advertisement": {
+  "extent": [
+   0.775,
+   0.143,
+   1.221
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.221
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.airambulanceheli": {
+  "extent": [
+   5.258,
+   1.17,
+   1.667
+  ],
+  "location": [
+   -1.658,
+   -0.0,
+   1.672
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.airfieldsign": {
+  "extent": [
+   1.8,
+   0.096,
+   2.05
+  ],
+  "location": [
+   0.0,
+   -0.034,
+   2.05
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.armchair": {
+  "extent": [
+   0.48,
+   0.4,
+   0.438
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.437
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.atm": {
+  "extent": [
+   0.286,
+   0.416,
+   1.097
+  ],
+  "location": [
+   -0.0,
+   -0.0,
+   1.097
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.ball": {
+  "extent": [
+   0.11,
+   0.11,
+   0.11
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.11
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.balloonred": {
+  "extent": [
+   0.17,
+   0.17,
+   0.71
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.71
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.balloonsilver": {
+  "extent": [
+   0.17,
+   0.17,
+   0.71
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.71
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.barbeque": {
+  "extent": [
+   0.473,
+   0.249,
+   0.632
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.634
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.barrel": {
+  "extent": [
+   0.23,
+   0.236,
+   0.403
+  ],
+  "location": [
+   0.012,
+   0.0,
+   0.403
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.bench01": {
+  "extent": [
+   0.897,
+   0.319,
+   0.502
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.bench02": {
+  "extent": [
+   1.201,
+   0.339,
+   0.388
+  ],
+  "location": [
+   -0.025,
+   -0.02,
+   0.382
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.bicyclefallen": {
+  "extent": [
+   0.849,
+   0.489,
+   0.303
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.303
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.bikehelmet": {
+  "extent": [
+   0.093,
+   0.139,
+   0.086
+  ],
+  "location": [
+   -0.0,
+   -0.017,
+   -0.05
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.boatoncradle": {
+  "extent": [
+   5.947,
+   2.2,
+   2.702
+  ],
+  "location": [
+   -0.127,
+   -0.0,
+   2.697
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.bollardplate": {
+  "extent": [
+   0.18,
+   0.18,
+   0.004
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.004
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.branch": {
+  "extent": [
+   1.418,
+   0.732,
+   0.164
+  ],
+  "location": [
+   0.118,
+   0.004,
+   0.168
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.briefcase": {
+  "extent": [
+   0.272,
+   0.091,
+   0.216
+  ],
+  "location": [
+   -0.0,
+   0.022,
+   -0.216
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.brokentile01": {
+  "extent": [
+   0.067,
+   0.088,
+   0.003
+  ],
+  "location": [
+   0.181,
+   -0.036,
+   0.003
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.brokentile02": {
+  "extent": [
+   0.105,
+   0.076,
+   0.004
+  ],
+  "location": [
+   0.44,
+   -0.005,
+   0.004
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.brokentile03": {
+  "extent": [
+   0.077,
+   0.072,
+   0.004
+  ],
+  "location": [
+   0.719,
+   -0.001,
+   0.004
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.brokentile04": {
+  "extent": [
+   0.065,
+   0.063,
+   0.005
+  ],
+  "location": [
+   0.005,
+   -0.008,
+   0.006
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.busgatepaint": {
+  "extent": [
+   2.9,
+   1.1,
+   0.002
+  ],
+  "location": [
+   0.439,
+   0.009,
+   0.002
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.busgatesign": {
+  "extent": [
+   0.67,
+   0.051,
+   1.61
+  ],
+  "location": [
+   0.0,
+   -0.02,
+   1.61
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.busstop": {
+  "extent": [
+   0.947,
+   1.938,
+   1.369
+  ],
+  "location": [
+   -0.177,
+   0.367,
+   1.369
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.busstoparm": {
+  "extent": [
+   0.03,
+   0.358,
+   0.335
+  ],
+  "location": [
+   0.0,
+   -0.358,
+   -0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.calibrator": {
+  "extent": [
+   0.774,
+   0.345,
+   0.101
+  ],
+  "location": [
+   0.002,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.caravan": {
+  "extent": [
+   2.935,
+   1.152,
+   1.325
+  ],
+  "location": [
+   -2.855,
+   0.002,
+   1.345
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.cardboardbox": {
+  "extent": [
+   0.31,
+   0.2,
+   0.201
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.2
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagebuggy": {
+  "extent": [
+   2.404,
+   0.78,
+   0.965
+  ],
+  "location": [
+   1.359,
+   -0.0,
+   1.46
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagelandau": {
+  "extent": [
+   2.808,
+   0.8,
+   0.72
+  ],
+  "location": [
+   1.393,
+   -0.0,
+   1.215
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagewheelbigblack": {
+  "extent": [
+   0.627,
+   0.11,
+   0.627
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagewheelbigcream": {
+  "extent": [
+   0.667,
+   0.11,
+   0.667
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagewheelsmallblack": {
+  "extent": [
+   0.527,
+   0.11,
+   0.527
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.carriagewheelsmallcream": {
+  "extent": [
+   0.527,
+   0.11,
+   0.527
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.chainbarrier": {
+  "extent": [
+   0.842,
+   0.122,
+   0.346
+  ],
+  "location": [
+   0.72,
+   0.0,
+   0.346
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.chainbarrierend": {
+  "extent": [
+   0.122,
+   0.122,
+   0.346
+  ],
+  "location": [
+   -0.0,
+   0.0,
+   0.346
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.chair": {
+  "extent": [
+   0.22,
+   0.213,
+   0.462
+  ],
+  "location": [
+   0.0,
+   -0.003,
+   0.462
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.chickencostume": {
+  "extent": [
+   0.687,
+   0.607,
+   0.995
+  ],
+  "location": [
+   -0.063,
+   -0.0,
+   1.595
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.coach": {
+  "extent": [
+   11.5,
+   1.51,
+   2.037
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   2.037
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.colacan": {
+  "extent": [
+   0.034,
+   0.036,
+   0.055
+  ],
+  "location": [
+   -0.004,
+   -0.0,
+   0.052
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.constructioncone": {
+  "extent": [
+   0.239,
+   0.239,
+   0.356
+  ],
+  "location": [
+   0.003,
+   -0.005,
+   0.351
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.container": {
+  "extent": [
+   2.7,
+   0.826,
+   0.674
+  ],
+  "location": [
+   0.113,
+   0.015,
+   0.476
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.cow": {
+  "extent": [
+   1.426,
+   0.352,
+   0.8
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.8
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.cowbody": {
+  "extent": [
+   1.425,
+   0.35,
+   0.6
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   1.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.cowleglf": {
+  "extent": [
+   0.112,
+   0.063,
+   0.317
+  ],
+  "location": [
+   -0.026,
+   -0.002,
+   -0.467
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.cowleglh": {
+  "extent": [
+   0.114,
+   0.081,
+   0.263
+  ],
+  "location": [
+   -0.023,
+   -0.001,
+   -0.514
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.cowlegrf": {
+  "extent": [
+   0.113,
+   0.155,
+   0.317
+  ],
+  "location": [
+   -0.019,
+   -0.073,
+   -0.467
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.cowlegrh": {
+  "extent": [
+   0.114,
+   0.081,
+   0.263
+  ],
+  "location": [
+   -0.023,
+   0.001,
+   -0.514
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.cranecarrier": {
+  "extent": [
+   5.887,
+   3.1,
+   1.56
+  ],
+  "location": [
+   0.087,
+   0.0,
+   1.56
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.craneloadbeam": {
+  "extent": [
+   0.18,
+   3.0,
+   4.355
+  ],
+  "location": [
+   0.0,
+   0.0,
+   -4.355
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.craneloadslab": {
+  "extent": [
+   1.1,
+   1.7,
+   4.24
+  ],
+  "location": [
+   0.0,
+   0.0,
+   -4.24
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.craneupper": {
+  "extent": [
+   9.338,
+   1.25,
+   6.419
+  ],
+  "location": [
+   5.438,
+   -0.0,
+   6.419
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crate": {
+  "extent": [
+   0.51,
+   0.36,
+   0.3
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.3
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.creasedbox01": {
+  "extent": [
+   0.514,
+   0.453,
+   0.031
+  ],
+  "location": [
+   0.09,
+   0.046,
+   0.029
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossinggatearm": {
+  "extent": [
+   0.06,
+   3.006,
+   0.11
+  ],
+  "location": [
+   0.0,
+   -3.006,
+   0.03
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossinggatearmplain": {
+  "extent": [
+   0.06,
+   3.006,
+   0.08
+  ],
+  "location": [
+   0.0,
+   -3.006,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossinggatepost": {
+  "extent": [
+   0.25,
+   0.575,
+   0.65
+  ],
+  "location": [
+   0.0,
+   0.325,
+   0.65
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossingsignall": {
+  "extent": [
+   0.625,
+   0.28,
+   2.303
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.297
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossingsignaloff": {
+  "extent": [
+   0.625,
+   0.28,
+   2.303
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.297
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.crossingsignalr": {
+  "extent": [
+   0.625,
+   0.28,
+   2.303
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.297
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.deer": {
+  "extent": [
+   1.007,
+   0.3,
+   0.8
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.8
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.deerbody": {
+  "extent": [
+   0.989,
+   0.3,
+   0.635
+  ],
+  "location": [
+   0.019,
+   -0.0,
+   0.965
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.deerleglf": {
+  "extent": [
+   0.073,
+   0.039,
+   0.192
+  ],
+  "location": [
+   -0.009,
+   0.007,
+   -0.388
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.deerleglh": {
+  "extent": [
+   0.049,
+   0.027,
+   0.17
+  ],
+  "location": [
+   0.0,
+   0.001,
+   -0.419
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.deerlegrf": {
+  "extent": [
+   0.073,
+   0.039,
+   0.192
+  ],
+  "location": [
+   -0.009,
+   -0.007,
+   -0.388
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.deerlegrh": {
+  "extent": [
+   0.049,
+   0.027,
+   0.17
+  ],
+  "location": [
+   0.0,
+   -0.001,
+   -0.419
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.deliveryrobot": {
+  "extent": [
+   0.375,
+   0.34,
+   0.68
+  ],
+  "location": [
+   0.0,
+   -0.02,
+   0.68
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.deliveryrobotbody": {
+  "extent": [
+   0.375,
+   0.32,
+   0.64
+  ],
+  "location": [
+   0.0,
+   -0.04,
+   0.72
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.deliveryrobotwheel": {
+  "extent": [
+   0.1,
+   0.035,
+   0.1
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dirtdebris01": {
+  "extent": [
+   0.937,
+   0.763,
+   0.081
+  ],
+  "location": [
+   -0.008,
+   0.006,
+   0.059
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dirtdebris02": {
+  "extent": [
+   0.929,
+   0.757,
+   0.081
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.059
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dirtdebris03": {
+  "extent": [
+   0.929,
+   0.757,
+   0.101
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.078
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dog": {
+  "extent": [
+   0.491,
+   0.163,
+   0.3
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.3
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dogbody": {
+  "extent": [
+   0.473,
+   0.139,
+   0.224
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.376
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.doghouse": {
+  "extent": [
+   0.54,
+   0.636,
+   0.547
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.483
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dogleglf": {
+  "extent": [
+   0.096,
+   0.073,
+   0.13
+  ],
+  "location": [
+   -0.002,
+   0.025,
+   -0.182
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.dogleglh": {
+  "extent": [
+   0.089,
+   0.07,
+   0.131
+  ],
+  "location": [
+   0.003,
+   0.024,
+   -0.189
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.doglegrf": {
+  "extent": [
+   0.084,
+   0.044,
+   0.13
+  ],
+  "location": [
+   -0.014,
+   -0.005,
+   -0.182
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.doglegrh": {
+  "extent": [
+   0.072,
+   0.029,
+   0.131
+  ],
+  "location": [
+   -0.011,
+   0.01,
+   -0.189
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.dumpster": {
+  "extent": [
+   1.129,
+   0.582,
+   0.963
+  ],
+  "location": [
+   0.784,
+   -0.446,
+   0.963
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.dumpster02": {
+  "extent": [
+   1.433,
+   0.697,
+   1.134
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.134
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.escooterbody": {
+  "extent": [
+   0.529,
+   0.29,
+   0.565
+  ],
+  "location": [
+   -0.019,
+   -0.0,
+   0.62
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.escooterwheel": {
+  "extent": [
+   0.1,
+   0.026,
+   0.1
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.escortsignoff": {
+  "extent": [
+   0.64,
+   1.14,
+   0.386
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.356
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.escortsignon": {
+  "extent": [
+   0.64,
+   1.14,
+   0.386
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.356
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.fountain": {
+  "extent": [
+   4.201,
+   4.201,
+   3.462
+  ],
+  "location": [
+   0.0,
+   0.0,
+   3.462
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.fox": {
+  "extent": [
+   0.535,
+   0.158,
+   0.25
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.25
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.foxbody": {
+  "extent": [
+   0.569,
+   0.168,
+   0.181
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.319
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.foxleglf": {
+  "extent": [
+   0.03,
+   0.025,
+   0.089
+  ],
+  "location": [
+   -0.005,
+   -0.005,
+   -0.171
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.foxleglh": {
+  "extent": [
+   0.045,
+   0.024,
+   0.074
+  ],
+  "location": [
+   0.003,
+   -0.003,
+   -0.174
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.foxlegrf": {
+  "extent": [
+   0.031,
+   0.026,
+   0.09
+  ],
+  "location": [
+   -0.006,
+   0.005,
+   -0.171
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.foxlegrh": {
+  "extent": [
+   0.045,
+   0.024,
+   0.074
+  ],
+  "location": [
+   0.003,
+   0.003,
+   -0.174
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.fridge": {
+  "extent": [
+   0.305,
+   0.343,
+   0.9
+  ],
+  "location": [
+   0.0,
+   0.012,
+   0.9
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.gantrybeam": {
+  "extent": [
+   1.013,
+   0.502,
+   0.562
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.542
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.gantrypost": {
+  "extent": [
+   0.65,
+   0.65,
+   4.0
+  ],
+  "location": [
+   0.0,
+   0.0,
+   4.0
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage01": {
+  "extent": [
+   0.027,
+   0.027,
+   0.043
+  ],
+  "location": [
+   -0.128,
+   -0.261,
+   0.043
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage02": {
+  "extent": [
+   0.027,
+   0.027,
+   0.005
+  ],
+  "location": [
+   -0.154,
+   -0.101,
+   0.005
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage03": {
+  "extent": [
+   0.03,
+   0.03,
+   0.04
+  ],
+  "location": [
+   -0.209,
+   0.002,
+   0.04
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage04": {
+  "extent": [
+   0.029,
+   0.028,
+   0.034
+  ],
+  "location": [
+   -0.108,
+   -0.205,
+   0.034
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage05": {
+  "extent": [
+   0.116,
+   0.116,
+   0.029
+  ],
+  "location": [
+   0.037,
+   -0.196,
+   0.026
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.garbage06": {
+  "extent": [
+   0.183,
+   0.107,
+   0.038
+  ],
+  "location": [
+   0.186,
+   0.335,
+   0.038
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.gnome": {
+  "extent": [
+   0.183,
+   0.188,
+   0.441
+  ],
+  "location": [
+   0.001,
+   0.019,
+   0.441
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.guitarcase": {
+  "extent": [
+   0.621,
+   0.063,
+   0.247
+  ],
+  "location": [
+   -0.036,
+   0.003,
+   -0.22
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.haultractor": {
+  "extent": [
+   4.0,
+   1.4,
+   2.19
+  ],
+  "location": [
+   2.6,
+   -0.0,
+   2.61
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.haulwheel": {
+  "extent": [
+   0.52,
+   0.195,
+   0.52
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.haulwheeldual": {
+  "extent": [
+   0.52,
+   0.345,
+   0.52
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.haybale": {
+  "extent": [
+   0.624,
+   0.597,
+   0.597
+  ],
+  "location": [
+   -0.002,
+   0.003,
+   0.488
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.helimainrotor": {
+  "extent": [
+   5.1,
+   5.1,
+   0.225
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.125
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.helitailrotor": {
+  "extent": [
+   0.07,
+   0.08,
+   0.95
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.hivisvest": {
+  "extent": [
+   0.186,
+   0.227,
+   0.278
+  ],
+  "location": [
+   -0.025,
+   -0.0,
+   1.278
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.horse": {
+  "extent": [
+   1.271,
+   0.352,
+   0.95
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.95
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.horsebody": {
+  "extent": [
+   1.271,
+   0.354,
+   0.677
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   1.223
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.horseleglf": {
+  "extent": [
+   0.083,
+   0.052,
+   0.281
+  ],
+  "location": [
+   0.005,
+   -0.002,
+   -0.605
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.horseleglh": {
+  "extent": [
+   0.106,
+   0.052,
+   0.343
+  ],
+  "location": [
+   0.012,
+   -0.001,
+   -0.542
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.horselegrf": {
+  "extent": [
+   0.083,
+   0.052,
+   0.281
+  ],
+  "location": [
+   0.005,
+   0.002,
+   -0.605
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.horselegrh": {
+  "extent": [
+   0.106,
+   0.052,
+   0.343
+  ],
+  "location": [
+   0.012,
+   0.001,
+   -0.542
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hoseldh07": {
+  "extent": [
+   0.415,
+   3.524,
+   0.262
+  ],
+  "location": [
+   0.0,
+   -3.52,
+   0.242
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hoseldh09": {
+  "extent": [
+   0.415,
+   4.523,
+   0.262
+  ],
+  "location": [
+   0.0,
+   -4.521,
+   0.242
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hoseldh11": {
+  "extent": [
+   0.415,
+   5.523,
+   0.262
+  ],
+  "location": [
+   0.0,
+   -5.521,
+   0.242
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hoseldh13": {
+  "extent": [
+   0.415,
+   6.523,
+   0.262
+  ],
+  "location": [
+   0.0,
+   -6.521,
+   0.242
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hoseldh15": {
+  "extent": [
+   0.415,
+   7.523,
+   0.262
+  ],
+  "location": [
+   0.0,
+   -7.521,
+   0.242
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.housemodule": {
+  "extent": [
+   6.322,
+   2.4,
+   1.745
+  ],
+  "location": [
+   -0.002,
+   -0.0,
+   1.745
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.hydrant": {
+  "extent": [
+   0.215,
+   0.23,
+   0.425
+  ],
+  "location": [
+   0.025,
+   -0.0,
+   0.425
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.icepatch": {
+  "extent": [
+   2.046,
+   1.395,
+   0.003
+  ],
+  "location": [
+   0.137,
+   -0.069,
+   0.003
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.jerrycan": {
+  "extent": [
+   0.175,
+   0.085,
+   0.248
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.247
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.kayak": {
+  "extent": [
+   1.8,
+   0.32,
+   0.175
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.175
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.kiosk_01": {
+  "extent": [
+   0.813,
+   0.832,
+   1.644
+  ],
+  "location": [
+   -0.0,
+   0.019,
+   1.644
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.ladder": {
+  "extent": [
+   0.245,
+   0.032,
+   1.2
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   1.2
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.lcsgreenarrow": {
+  "extent": [
+   0.8,
+   0.19,
+   0.922
+  ],
+  "location": [
+   0.0,
+   0.04,
+   0.922
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.lcsoff": {
+  "extent": [
+   0.8,
+   0.19,
+   0.922
+  ],
+  "location": [
+   0.0,
+   0.04,
+   0.922
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.lcsredx": {
+  "extent": [
+   0.8,
+   0.19,
+   0.922
+  ],
+  "location": [
+   0.0,
+   0.04,
+   0.922
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.lightaircraft": {
+  "extent": [
+   4.349,
+   5.5,
+   1.458
+  ],
+  "location": [
+   -1.399,
+   0.0,
+   1.458
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.locomotive": {
+  "extent": [
+   10.0,
+   1.485,
+   2.1
+  ],
+  "location": [
+   0.5,
+   -0.0,
+   2.1
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.log": {
+  "extent": [
+   1.756,
+   0.2,
+   0.2
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.2
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.logbundle": {
+  "extent": [
+   6.949,
+   1.35,
+   0.986
+  ],
+  "location": [
+   -0.087,
+   -0.0,
+   0.546
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.logtrailer": {
+  "extent": [
+   5.825,
+   1.3,
+   1.215
+  ],
+  "location": [
+   -5.225,
+   -0.0,
+   1.685
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.logtrailerbraking": {
+  "extent": [
+   5.825,
+   1.3,
+   1.215
+  ],
+  "location": [
+   -5.225,
+   -0.0,
+   1.685
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.mailbox": {
+  "extent": [
+   0.263,
+   0.219,
+   0.579
+  ],
+  "location": [
+   0.194,
+   -0.177,
+   0.579
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.maptable": {
+  "extent": [
+   0.787,
+   0.309,
+   0.591
+  ],
+  "location": [
+   0.0,
+   0.293,
+   0.591
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.mattress": {
+  "extent": [
+   0.955,
+   0.455,
+   0.1
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.1
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.mobile": {
+  "extent": [
+   0.04,
+   0.004,
+   0.083
+  ],
+  "location": [
+   0.0,
+   0.004,
+   0.083
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.motorhelmet": {
+  "extent": [
+   0.1,
+   0.13,
+   0.129
+  ],
+  "location": [
+   -0.0,
+   -0.042,
+   -0.097
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.oilslick": {
+  "extent": [
+   1.929,
+   1.22,
+   0.003
+  ],
+  "location": [
+   0.274,
+   0.001,
+   0.003
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.pallet": {
+  "extent": [
+   0.602,
+   0.4,
+   0.072
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.072
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.pergola": {
+  "extent": [
+   2.515,
+   2.543,
+   1.771
+  ],
+  "location": [
+   -0.0,
+   0.0,
+   1.543
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.pig": {
+  "extent": [
+   0.908,
+   0.307,
+   0.425
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.425
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.pigbody": {
+  "extent": [
+   0.906,
+   0.307,
+   0.328
+  ],
+  "location": [
+   -0.0,
+   0.0,
+   0.522
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.pigleglf": {
+  "extent": [
+   0.089,
+   0.042,
+   0.124
+  ],
+  "location": [
+   -0.023,
+   0.001,
+   -0.228
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.pigleglh": {
+  "extent": [
+   0.051,
+   0.042,
+   0.098
+  ],
+  "location": [
+   0.006,
+   -0.0,
+   -0.254
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.piglegrf": {
+  "extent": [
+   0.089,
+   0.042,
+   0.124
+  ],
+  "location": [
+   -0.023,
+   -0.001,
+   -0.228
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.piglegrh": {
+  "extent": [
+   0.051,
+   0.042,
+   0.098
+  ],
+  "location": [
+   0.006,
+   0.0,
+   -0.254
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.planepropeller": {
+  "extent": [
+   0.175,
+   0.17,
+   0.96
+  ],
+  "location": [
+   0.12,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plank": {
+  "extent": [
+   1.2,
+   0.1,
+   0.02
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.02
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.plantpot01": {
+  "extent": [
+   0.545,
+   0.238,
+   0.279
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.279
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.plantpot02": {
+  "extent": [
+   0.553,
+   0.551,
+   0.623
+  ],
+  "location": [
+   0.028,
+   -0.026,
+   0.623
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plantpot03": {
+  "extent": [
+   0.974,
+   0.982,
+   0.922
+  ],
+  "location": [
+   -0.043,
+   -0.028,
+   0.922
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plantpot04": {
+  "extent": [
+   0.541,
+   0.547,
+   0.681
+  ],
+  "location": [
+   0.009,
+   0.016,
+   0.681
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plantpot05": {
+  "extent": [
+   0.247,
+   0.238,
+   0.279
+  ],
+  "location": [
+   -0.0,
+   0.0,
+   0.279
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plantpot06": {
+  "extent": [
+   0.797,
+   0.797,
+   0.425
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.425
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plantpot07": {
+  "extent": [
+   0.265,
+   0.265,
+   0.244
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.244
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plasticbag": {
+  "extent": [
+   0.155,
+   0.201,
+   0.276
+  ],
+  "location": [
+   0.0,
+   0.008,
+   -0.25
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plasticbagblue": {
+  "extent": [
+   0.212,
+   0.133,
+   0.197
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.197
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.plasticchair": {
+  "extent": [
+   0.365,
+   0.375,
+   0.636
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.636
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.plastictable": {
+  "extent": [
+   1.241,
+   1.241,
+   1.24
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.24
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.platformgarbage01": {
+  "extent": [
+   1.817,
+   0.856,
+   0.166
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.048
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.policesignfollow": {
+  "extent": [
+   0.15,
+   0.58,
+   0.36
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.36
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.policesignoff": {
+  "extent": [
+   0.15,
+   0.58,
+   0.36
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.36
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.policesignpolizei": {
+  "extent": [
+   0.15,
+   0.58,
+   0.36
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.36
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.policesignstop": {
+  "extent": [
+   0.15,
+   0.58,
+   0.36
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.36
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.portablelightgreen": {
+  "extent": [
+   1.125,
+   0.59,
+   2.005
+  ],
+  "location": [
+   -0.425,
+   -0.0,
+   2.005
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.portablelightred": {
+  "extent": [
+   1.125,
+   0.59,
+   2.005
+  ],
+  "location": [
+   -0.425,
+   -0.0,
+   2.005
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.pram": {
+  "extent": [
+   0.49,
+   0.306,
+   0.535
+  ],
+  "location": [
+   -0.05,
+   -0.0,
+   0.535
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.purse": {
+  "extent": [
+   0.08,
+   0.166,
+   0.293
+  ],
+  "location": [
+   -0.261,
+   0.058,
+   1.18
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.railcrossingpanel": {
+  "extent": [
+   1.6,
+   2.0,
+   0.014
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.013
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.railtrack": {
+  "extent": [
+   1.7,
+   5.01,
+   0.235
+  ],
+  "location": [
+   0.0,
+   -0.01,
+   0.01
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.recyclecardboard": {
+  "extent": [
+   1.295,
+   1.192,
+   1.005
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.005
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.recycleglass": {
+  "extent": [
+   0.51,
+   0.888,
+   0.972
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.972
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.recycleorganic": {
+  "extent": [
+   0.51,
+   0.888,
+   0.972
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.972
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.recycleplastic": {
+  "extent": [
+   1.295,
+   0.994,
+   1.094
+  ],
+  "location": [
+   -0.081,
+   0.0,
+   1.086
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.risingbollard": {
+  "extent": [
+   0.112,
+   0.112,
+   0.457
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.457
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.rollator": {
+  "extent": [
+   0.372,
+   0.291,
+   0.462
+  ],
+  "location": [
+   -0.032,
+   -0.0,
+   0.462
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.rollatorsoft": {
+  "extent": [
+   0.372,
+   0.291,
+   0.462
+  ],
+  "location": [
+   -0.032,
+   -0.0,
+   0.462
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.runwaysignall": {
+  "extent": [
+   0.625,
+   0.28,
+   2.102
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.097
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.runwaysignaloff": {
+  "extent": [
+   0.625,
+   0.28,
+   2.102
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.097
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.runwaysignalr": {
+  "extent": [
+   0.625,
+   0.28,
+   2.102
+  ],
+  "location": [
+   0.0,
+   0.03,
+   2.097
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.runwaystopbar": {
+  "extent": [
+   0.2,
+   1.75,
+   0.003
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.003
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.saggingline": {
+  "extent": [
+   1.1,
+   9.039,
+   4.75
+  ],
+  "location": [
+   0.0,
+   5.101,
+   4.75
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.sandbag": {
+  "extent": [
+   0.35,
+   0.22,
+   0.1
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.1
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.schoolbus": {
+  "extent": [
+   5.31,
+   1.52,
+   1.585
+  ],
+  "location": [
+   -0.23,
+   -0.0,
+   1.585
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.sheep": {
+  "extent": [
+   0.678,
+   0.255,
+   0.5
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.5
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.sheepbody": {
+  "extent": [
+   0.679,
+   0.255,
+   0.469
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.531
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.sheepleglf": {
+  "extent": [
+   0.04,
+   0.035,
+   0.032
+  ],
+  "location": [
+   0.006,
+   -0.001,
+   -0.212
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.sheepleglh": {
+  "extent": [
+   0.053,
+   0.037,
+   0.051
+  ],
+  "location": [
+   -0.004,
+   -0.001,
+   -0.193
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.sheeplegrf": {
+  "extent": [
+   0.04,
+   0.035,
+   0.032
+  ],
+  "location": [
+   0.006,
+   0.001,
+   -0.212
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.sheeplegrh": {
+  "extent": [
+   0.053,
+   0.037,
+   0.051
+  ],
+  "location": [
+   -0.004,
+   0.001,
+   -0.193
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.shoppingbag": {
+  "extent": [
+   0.237,
+   0.122,
+   0.3
+  ],
+  "location": [
+   -0.007,
+   -0.006,
+   -0.281
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.shoppingcart": {
+  "extent": [
+   0.335,
+   0.604,
+   0.54
+  ],
+  "location": [
+   -0.161,
+   0.58,
+   -0.54
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.shoppingtrolley": {
+  "extent": [
+   0.253,
+   0.166,
+   0.547
+  ],
+  "location": [
+   -0.0,
+   0.089,
+   -0.532
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.signaltrailerdark": {
+  "extent": [
+   2.722,
+   1.24,
+   0.915
+  ],
+  "location": [
+   0.947,
+   -0.0,
+   1.205
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.signaltrailerlit": {
+  "extent": [
+   2.722,
+   1.24,
+   0.915
+  ],
+  "location": [
+   0.947,
+   -0.0,
+   1.205
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.standingwater": {
+  "extent": [
+   6.053,
+   1.848,
+   0.003
+  ],
+  "location": [
+   0.441,
+   0.055,
+   0.003
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.stepdecktrailer": {
+  "extent": [
+   8.425,
+   1.35,
+   0.563
+  ],
+  "location": [
+   -7.625,
+   0.0,
+   1.033
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.stopslowpaddle": {
+  "extent": [
+   0.296,
+   0.03,
+   1.158
+  ],
+  "location": [
+   0.0,
+   0.003,
+   1.158
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.streetbarrier": {
+  "extent": [
+   0.607,
+   0.186,
+   0.535
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.535
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.streetfountain": {
+  "extent": [
+   0.203,
+   0.492,
+   0.524
+  ],
+  "location": [
+   -0.002,
+   0.287,
+   0.524
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.streetsign": {
+  "extent": [
+   0.532,
+   0.063,
+   1.077
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   1.077
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.streetsign01": {
+  "extent": [
+   1.235,
+   0.151,
+   1.939
+  ],
+  "location": [
+   0.002,
+   -0.026,
+   1.939
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.streetsign04": {
+  "extent": [
+   0.585,
+   0.062,
+   1.386
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.386
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.suitcase": {
+  "extent": [
+   0.26,
+   0.145,
+   0.407
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.407
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.swing": {
+  "extent": [
+   2.053,
+   0.788,
+   1.286
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.28
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.swingcouch": {
+  "extent": [
+   0.679,
+   1.181,
+   1.125
+  ],
+  "location": [
+   -0.004,
+   -0.205,
+   1.138
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.taxiwaydeck": {
+  "extent": [
+   7.0,
+   2.0,
+   0.012
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.012
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.taxiwayslab": {
+  "extent": [
+   7.0,
+   5.0,
+   0.252
+  ],
+  "location": [
+   0.0,
+   0.0,
+   -0.218
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.timbertractor": {
+  "extent": [
+   4.0,
+   1.4,
+   2.19
+  ],
+  "location": [
+   2.6,
+   -0.0,
+   2.61
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.towbar": {
+  "extent": [
+   0.8,
+   0.56,
+   0.162
+  ],
+  "location": [
+   -0.74,
+   -0.0,
+   0.428
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trafficcone01": {
+  "extent": [
+   0.478,
+   0.478,
+   0.617
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.617
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trafficcone02": {
+  "extent": [
+   0.228,
+   0.197,
+   0.591
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trafficwarning": {
+  "extent": [
+   1.187,
+   1.435,
+   1.785
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.785
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trailerwheel": {
+  "extent": [
+   0.33,
+   0.135,
+   0.33
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.tramcabfront": {
+  "extent": [
+   5.05,
+   1.357,
+   1.675
+  ],
+  "location": [
+   0.05,
+   -0.0,
+   1.97
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.tramcabrear": {
+  "extent": [
+   5.05,
+   1.357,
+   1.675
+  ],
+  "location": [
+   0.05,
+   -0.0,
+   1.97
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trammiddle": {
+  "extent": [
+   4.8,
+   1.357,
+   1.675
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   1.97
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trampoline": {
+  "extent": [
+   2.066,
+   2.066,
+   1.401
+  ],
+  "location": [
+   0.0,
+   0.0,
+   1.4
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.tramtrack2": {
+  "extent": [
+   1.0,
+   0.977,
+   0.003
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.006
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trashbag": {
+  "extent": [
+   0.189,
+   0.215,
+   0.351
+  ],
+  "location": [
+   0.001,
+   -0.002,
+   0.353
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trashcan01": {
+  "extent": [
+   0.272,
+   0.187,
+   0.607
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.607
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trashcan02": {
+  "extent": [
+   0.397,
+   0.335,
+   0.53
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.53
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trashcan03": {
+  "extent": [
+   0.378,
+   0.379,
+   0.494
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.494
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trashcan04": {
+  "extent": [
+   0.262,
+   0.257,
+   0.523
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.523
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.trashcan05": {
+  "extent": [
+   0.281,
+   0.215,
+   0.475
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.475
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.travelcase": {
+  "extent": [
+   0.284,
+   0.164,
+   0.631
+  ],
+  "location": [
+   0.013,
+   0.142,
+   -0.626
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.trexcostume": {
+  "extent": [
+   1.653,
+   0.51,
+   1.291
+  ],
+  "location": [
+   -0.663,
+   -0.0,
+   1.379
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.tyre": {
+  "extent": [
+   0.335,
+   0.109,
+   0.335
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.33
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.vendingmachine": {
+  "extent": [
+   0.436,
+   0.551,
+   1.054
+  ],
+  "location": [
+   -0.049,
+   0.0,
+   0.98
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.warningaccident": {
+  "extent": [
+   0.653,
+   0.528,
+   0.93
+  ],
+  "location": [
+   0.0,
+   0.007,
+   0.929
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.warningconstruction": {
+  "extent": [
+   0.653,
+   0.528,
+   0.93
+  ],
+  "location": [
+   0.0,
+   0.007,
+   0.929
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.warningtriangle": {
+  "extent": [
+   0.225,
+   0.21,
+   0.225
+  ],
+  "location": [
+   0.0,
+   -0.12,
+   0.225
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.wheelchair": {
+  "extent": [
+   0.603,
+   0.396,
+   0.524
+  ],
+  "location": [
+   -0.048,
+   -0.0,
+   0.524
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.windsock": {
+  "extent": [
+   1.484,
+   0.38,
+   3.14
+  ],
+  "location": [
+   1.234,
+   -0.0,
+   3.14
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.wireonroad": {
+  "extent": [
+   1.1,
+   9.039,
+   4.75
+  ],
+  "location": [
+   0.0,
+   5.101,
+   4.75
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.wolf": {
+  "extent": [
+   0.81,
+   0.179,
+   0.425
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.425
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.wolfbody": {
+  "extent": [
+   0.8,
+   0.177,
+   0.32
+  ],
+  "location": [
+   -0.0,
+   -0.0,
+   0.53
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.wolfleglf": {
+  "extent": [
+   0.08,
+   0.038,
+   0.158
+  ],
+  "location": [
+   0.002,
+   -0.002,
+   -0.253
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.wolfleglh": {
+  "extent": [
+   0.125,
+   0.039,
+   0.141
+  ],
+  "location": [
+   0.031,
+   -0.005,
+   -0.274
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.wolflegrf": {
+  "extent": [
+   0.08,
+   0.038,
+   0.158
+  ],
+  "location": [
+   0.002,
+   0.002,
+   -0.253
+  ],
+  "wrong_at_yaw90": false
+ },
+ "static.prop.wolflegrh": {
+  "extent": [
+   0.125,
+   0.039,
+   0.141
+  ],
+  "location": [
+   0.031,
+   0.005,
+   -0.274
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.yellowline": {
+  "extent": [
+   1.5,
+   0.075,
+   0.003
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.002
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.yellowmergeright": {
+  "extent": [
+   2.452,
+   0.575,
+   0.003
+  ],
+  "location": [
+   2.452,
+   0.487,
+   0.003
+  ],
+  "wrong_at_yaw90": true
+ },
+ "static.prop.zebrabar": {
+  "extent": [
+   1.5,
+   0.25,
+   0.003
+  ],
+  "location": [
+   0.0,
+   0.0,
+   0.002
+  ],
+  "wrong_at_yaw90": true
+ }
+}

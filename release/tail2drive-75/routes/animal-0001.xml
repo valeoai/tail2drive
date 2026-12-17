@@ -1,0 +1,117 @@
+<routes>
+  <route id="900001" town="Town04">
+    <waypoints>
+      <position x="82.7" y="248.3" z="0.0" />
+      <position x="84.3" y="247.2" z="0.0" />
+      <position x="86.0" y="246.2" z="0.0" />
+      <position x="87.6" y="245.1" z="0.0" />
+      <position x="89.3" y="244.1" z="0.0" />
+      <position x="91.0" y="243.0" z="0.0" />
+      <position x="92.6" y="242.0" z="0.0" />
+      <position x="94.3" y="241.0" z="0.0" />
+      <position x="96.0" y="240.0" z="0.0" />
+      <position x="97.7" y="239.0" z="0.0" />
+      <position x="99.4" y="238.0" z="0.0" />
+      <position x="101.1" y="237.0" z="0.0" />
+      <position x="102.8" y="236.1" z="0.0" />
+      <position x="104.5" y="235.1" z="0.0" />
+      <position x="106.3" y="234.2" z="0.0" />
+      <position x="108.0" y="233.3" z="0.0" />
+      <position x="109.7" y="232.4" z="0.0" />
+      <position x="111.5" y="231.5" z="0.0" />
+      <position x="113.2" y="230.6" z="0.0" />
+      <position x="115.0" y="229.7" z="0.0" />
+      <position x="116.8" y="228.9" z="0.0" />
+      <position x="118.5" y="228.0" z="0.0" />
+      <position x="120.3" y="227.2" z="0.0" />
+      <position x="122.1" y="226.4" z="0.0" />
+      <position x="123.9" y="225.6" z="0.0" />
+      <position x="125.7" y="224.8" z="0.0" />
+      <position x="127.5" y="224.0" z="0.0" />
+      <position x="129.3" y="223.2" z="0.0" />
+      <position x="131.1" y="222.4" z="0.0" />
+      <position x="132.9" y="221.7" z="0.0" />
+      <position x="134.7" y="221.0" z="0.0" />
+      <position x="136.6" y="220.2" z="0.0" />
+      <position x="138.4" y="219.5" z="0.0" />
+      <position x="140.2" y="218.8" z="0.0" />
+      <position x="142.1" y="218.2" z="0.0" />
+      <position x="143.9" y="217.5" z="0.0" />
+      <position x="145.8" y="216.8" z="0.0" />
+      <position x="147.6" y="216.2" z="0.0" />
+      <position x="149.5" y="215.6" z="0.0" />
+      <position x="151.3" y="214.9" z="0.0" />
+      <position x="153.2" y="214.3" z="0.0" />
+      <position x="155.1" y="213.7" z="0.0" />
+      <position x="157.0" y="213.1" z="0.0" />
+      <position x="158.9" y="212.5" z="0.0" />
+      <position x="160.8" y="211.9" z="0.0" />
+      <position x="162.7" y="211.3" z="0.0" />
+      <position x="164.6" y="210.7" z="0.0" />
+      <position x="166.6" y="210.1" z="0.0" />
+      <position x="168.5" y="209.4" z="0.0" />
+      <position x="170.4" y="208.8" z="0.0" />
+      <position x="172.3" y="208.2" z="0.0" />
+      <position x="174.2" y="207.6" z="0.0" />
+      <position x="176.1" y="207.0" z="0.0" />
+      <position x="178.0" y="206.4" z="0.0" />
+      <position x="179.9" y="205.8" z="0.0" />
+      <position x="181.8" y="205.2" z="0.0" />
+      <position x="183.7" y="204.5" z="0.0" />
+      <position x="185.6" y="203.9" z="0.0" />
+      <position x="187.5" y="203.3" z="0.0" />
+      <position x="189.4" y="202.7" z="0.0" />
+      <position x="191.3" y="202.1" z="0.0" />
+      <position x="193.2" y="201.5" z="0.0" />
+      <position x="195.1" y="200.9" z="0.0" />
+      <position x="197.0" y="200.3" z="0.0" />
+      <position x="198.9" y="199.6" z="0.0" />
+      <position x="200.9" y="199.0" z="0.0" />
+      <position x="202.8" y="198.4" z="0.0" />
+      <position x="204.7" y="197.7" z="0.0" />
+      <position x="206.6" y="197.1" z="0.0" />
+      <position x="208.5" y="196.4" z="0.0" />
+      <position x="210.4" y="195.7" z="0.0" />
+      <position x="212.3" y="195.1" z="0.0" />
+      <position x="214.2" y="194.4" z="0.0" />
+      <position x="216.1" y="193.7" z="0.0" />
+      <position x="218.0" y="193.0" z="0.0" />
+      <position x="219.9" y="192.3" z="0.0" />
+      <position x="221.8" y="191.6" z="0.0" />
+      <position x="223.7" y="190.8" z="0.0" />
+      <position x="225.6" y="190.1" z="0.0" />
+      <position x="227.5" y="189.4" z="0.0" />
+      <position x="229.3" y="188.6" z="0.0" />
+      <position x="231.2" y="187.9" z="0.0" />
+      <position x="233.1" y="187.1" z="0.0" />
+      <position x="235.0" y="186.3" z="0.0" />
+      <position x="236.8" y="185.6" z="0.0" />
+      <position x="238.7" y="184.8" z="0.0" />
+      <position x="240.5" y="184.0" z="0.0" />
+      <position x="242.4" y="183.2" z="0.0" />
+      <position x="244.2" y="182.4" z="0.0" />
+      <position x="246.1" y="181.6" z="0.0" />
+      <position x="247.9" y="180.8" z="0.0" />
+      <position x="249.7" y="180.0" z="0.0" />
+      <position x="251.6" y="179.2" z="0.0" />
+      <position x="253.4" y="178.4" z="0.0" />
+      <position x="255.3" y="177.6" z="0.0" />
+      <position x="257.1" y="176.8" z="0.0" />
+      <position x="258.9" y="176.1" z="0.0" />
+      <position x="260.8" y="175.3" z="0.0" />
+      <position x="262.6" y="174.5" z="0.0" />
+      <position x="264.4" y="173.7" z="0.0" />
+      <position x="266.3" y="172.9" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;animal-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;deer&quot;,&quot;asset&quot;:&quot;static.prop.deer&quot;,&quot;place&quot;:{&quot;along_m&quot;:80,&quot;lane&quot;:&quot;ego&quot;,&quot;lateral_m&quot;:-0.43,&quot;yaw_deg&quot;:60},&quot;motion&quot;:{&quot;type&quot;:&quot;static&quot;}}]}" />
+        <trigger_point x="96.0" y="240.0" yaw="-30.5" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="20" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="0" sun_altitude_angle="-25" fog_density="3" wetness="0" />
+      <weather route_percentage="100" cloudiness="20" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="0" sun_altitude_angle="-25" fog_density="3" wetness="0" />
+    </weathers>
+  </route>
+</routes>

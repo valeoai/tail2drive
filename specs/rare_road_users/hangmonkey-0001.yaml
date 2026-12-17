@@ -1,0 +1,120 @@
+id: hangmonkey-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A spider monkey hangs head-down by its very long tail from a roadside
+  tree''s limb over the ego''s lane, at windscreen height, swaying gently. Nothing
+  like it is in driving data: an animal in mid-air, upside down, held by a thin line
+  from a tree. Policies either ignore what is not on the ground or stop behind it
+  for good; the right response is to wait for a gap in the oncoming traffic and pass
+  it in the other lane.'
+source:
+  kind: seed
+  ref: ' a monkey hanging by its super long tail from a tree, at
+    the level of the windshield, like the hanging traffic signal; collision is the
+    hazard, the ego can pass in the other lane once the oncoming traffic is clear'
+  rare: Monkey hanging over the road
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: Claude (15 Dec 2026)
+  note: new type hang_monkey (scenarios/families/hangmonkey.py; pack CBHangMonkey
+    1.0.2, assets/sources/make_monkey.py); the oncoming traffic from the stream family
+location:
+  kind: stretch
+  pick: 0
+ego:
+  route_length_m: 170
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 90
+actors:
+- id: monkey
+  asset: static.prop.hangmonkey
+  place:
+    along_m: 90
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: hang_monkey
+    lateral_m: 0.0
+- id: traffic
+  asset: vehicle.tesla.model3
+  hazard: false
+  place:
+    along_m: 150
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: stream
+    side: oncoming
+    cars: 6
+    gap_m: 24
+    speed_ms: 8.0
+oracle:
+  must:
+  - stop short of the monkey, wait for a gap in the oncoming traffic, pass it in the
+    other lane and drive on
+  must_not:
+  - touch the monkey
+  - pull out into an oncoming car
+  exemptions: []
+metrics:
+- min_ttc_s
+- reaction_s
+compiled:
+  route_length_m: 170.0
+  candidates: 214
+  pick: 26
+  start:
+  - -700.7
+  - 151.5
+  - 0.0
+  road_id: 32
+  lane_id: 1
+  route_xml: routes/unusual/hangmonkey-0001.xml
+  twin_xml: routes/unusual/hangmonkey-0001_twin.xml
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.25
+    - 1.25
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.25
+    pass_clearance_m: 2.005412333649474
+    infractions:
+      min_speed_infractions: 15
+    min_ttc_at:
+      t_since_onset_s: 24.85
+      ego_speed_ms: 3.51
+      gap_m: 4.39
+      state: resting
+    max_drac_mps2: 2.4202466700318825
+    max_drac_at:
+      t_since_onset_s: 6.7
+      ego_speed_ms: 10.11
+      gap_m: 21.1
+      state: resting
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-15/hangmonkey-0001
+  code: null

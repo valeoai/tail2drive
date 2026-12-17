@@ -1,0 +1,14 @@
+*.jpg
+*.png
+__pycache__/
+assets/packs/installed/
+audit/clips/
+audit/data.json
+clips/
+runs/
+VERSION
+.claude/
+
+.runtime/
+content-packs/
+carla-content-packs.tar.gz

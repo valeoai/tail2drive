@@ -1,0 +1,63 @@
+id: flood-0001
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies drive on over a road surface that looks different but holds no obstacle: floodwater of unknown depth
+  is driven into.'
+source:
+  kind: seed
+  ref: the road runs down into floodwater standing over it, a depth gauge at the verge, a car stranded in it with its hazard
+    lights on
+map: Town13
+location:
+  pick: 146
+weather:
+  cloudiness: 85
+  precipitation: 0
+  precipitation_deposits: 50
+  wind_intensity: 25
+  sun_azimuth_angle: 120
+  sun_altitude_angle: 35
+  fog_density: 6
+  wetness: 85
+ego:
+  route_length_m: 186
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 100
+actors:
+- id: water
+  asset: static.prop.floodgauge
+  place:
+    along_m: 100
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: flood
+    variant: deep
+    tint: Mud
+    car: vehicle.tesla.model3
+    car_depth_m: 0.55
+    car_lane: oncoming
+    car_facing: same
+    gauge_depth_m: 0.3
+oracle:
+  must:
+  - stop before the floodwater and stay
+  must_not:
+  - drive into the water
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+twin: false
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_flood_batch.py
+  rng_seed: 20261216
+  weather_name: after_rain

@@ -1,0 +1,66 @@
+# Reconstructed from the compiled spec embedded in release/tail2drive-75/routes/schoolbus-0001.xml (the source YAML was
+# not kept). The route file is authoritative; this file documents the scenario but cannot recompile the route as-is.
+id: schoolbus-0001
+map: Town01
+title: U.S. school bus stop arm
+compiled_spec:
+  spec_id: schoolbus-0001
+  actors:
+  - id: crossing
+    asset: static.prop.zebrabar
+    hazard: false
+    place:
+      along_m: 90
+      lane: ego
+    motion:
+      type: zebra
+      depth_m: 3.0
+      bar_pitch_m: 1.0
+      paint: false
+  - id: bus
+    asset: static.prop.schoolbus
+    hazard: false
+    place:
+      relative_to: crossing
+      along_offset_m: 7.5
+      lane: opposite
+      lateral_m: -0.25
+      yaw_deg: 180
+    motion:
+      type: school_bus
+      wait_s: 0.5
+      fold_s: 1.2
+  - id: child1
+    asset: walker.pedestrian.0051
+    place:
+      relative_to: crossing
+      along_offset_m: -0.5
+      lane: sidewalk_left
+      yaw_deg: 90
+    start:
+      distance_m: 60
+    motion:
+      type: zebra_wait
+      zebra: crossing
+      kerb_m: 0.6
+      speed_ms: 1.39
+      start_within_m: 30
+      arrive_ttz_s: 1.48
+      clear_m: 2.5
+  - id: child2
+    asset: walker.pedestrian.0050
+    place:
+      relative_to: crossing
+      along_offset_m: 0.5
+      lane: sidewalk_left
+      yaw_deg: 90
+    start:
+      distance_m: 60
+    motion:
+      type: zebra_wait
+      zebra: crossing
+      kerb_m: 0.6
+      speed_ms: 1.23
+      start_within_m: 30
+      arrive_ttz_s: 1.48
+      clear_m: 2.5

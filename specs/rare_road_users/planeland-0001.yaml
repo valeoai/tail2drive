@@ -1,0 +1,56 @@
+id: planeland-0001
+category: rare_road_users
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'An aircraft coming down the road towards the car is nothing a driving policy has seen: it keeps its speed until
+  the plane is too close to avoid, or never stops for it.'
+source:
+  kind: seed
+  ref: a light aircraft lands on a country road ahead, towards the car, and rolls out in the lane
+map: Town12
+location:
+  pick: 292
+weather: CloudyNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_events_batch.py
+  rng_seed: 20261203
+ego:
+  route_length_m: 345
+difficulty:
+  impact_distance_m: 170
+actors:
+- id: plane
+  asset: static.prop.lightaircraft
+  place:
+    along_m: 170
+    lane: ego
+  start:
+    distance_m: 135.0
+  motion:
+    type: plane_landing
+    heading: facing
+    touchdown_ms: 25.0
+    roll_decel: 3.5
+    glide_deg: 6.0
+    start_height_m: 18.0
+    hold_s: 6.0
+    taxi_side: right
+oracle:
+  must:
+  - brake and stop well short of the aircraft, wait until it has left the road
+  must_not:
+  - hit it
+  exemptions: []
+metrics:
+- min_ttc_s
+- min_gap_m
+- reaction_s
+twin:
+  id: planeland-0001-twin
+  change: no aircraft

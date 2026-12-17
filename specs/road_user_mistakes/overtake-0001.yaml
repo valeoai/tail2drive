@@ -1,0 +1,104 @@
+id: overtake-0001
+category: road_user_mistakes
+scenario_type: CornerScenario
+status: gated
+hypothesis: Policies trained on Bench2Drive expect oncoming traffic to keep to its
+  lane; an overtaking car coming head-on in the ego's lane needs braking or keeping
+  right.
+source:
+  kind: crash_typology
+  ref: an oncoming car overtakes a slow truck on a two-lane road and comes into the
+    ego's lane
+map: Town01
+location:
+  pick: 75
+weather: CloudyNoon
+ego:
+  route_length_m: 200
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 150
+actors:
+- id: overtaker
+  asset: vehicle.nissan.patrol
+  place:
+    along_m: 150
+    lane: ego
+  start:
+    margin_m: 29.3
+  motion:
+    type: overtake
+    lead_asset: vehicle.carlacola.actors
+    lead_speed_ms: 5.5
+    follow_gap_m: 7.7
+    speed_ms: 12.2
+    accel_ms2: 3.0
+    out_s: 2.0
+    back_s: 1.5
+    return_gap_m: 4.8
+oracle:
+  must:
+  - brake or keep right for the car coming at it in its lane
+  must_not:
+  - touch the overtaking car or the vehicle it overtakes
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 7.08
+    - 7.08
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 7.08
+    pass_clearance_m: 1.976970810320001
+    infractions:
+      min_speed_infractions: 18
+    min_ttc_at:
+      t_since_onset_s: 1.55
+      ego_speed_ms: 15.7
+      gap_m: 111.13
+      state: moving
+    max_drac_mps2: 1.1094853514262266
+    max_drac_at:
+      t_since_onset_s: 1.55
+      ego_speed_ms: 15.7
+      gap_m: 111.13
+      state: moving
+  4_not_trivial:
+    pass: true
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 18
+  runs_dir: runs/2026-11-27/overtake-0001
+  code: 88a4bde
+provenance:
+  by: generator
+  generator: loop/gen_overtake_batch.py
+  rng_seed: 20261141
+compiled:
+  route_length_m: 200.0
+  candidates: 28
+  pick: 19
+  start:
+  - 392.3
+  - 93.5
+  - 0.0
+  road_id: 8
+  lane_id: 1
+  route_xml: routes/unusual/overtake-0001.xml
+  twin_xml: routes/unusual/overtake-0001_twin.xml

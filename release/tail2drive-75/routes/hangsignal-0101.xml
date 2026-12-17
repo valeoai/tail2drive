@@ -1,0 +1,95 @@
+<routes>
+  <route id="900101" town="Town_C">
+    <waypoints>
+      <position x="-224.4" y="28.8" z="0.0" />
+      <position x="-223.9" y="30.8" z="0.0" />
+      <position x="-223.4" y="32.7" z="0.0" />
+      <position x="-222.9" y="34.6" z="0.0" />
+      <position x="-222.4" y="36.6" z="0.0" />
+      <position x="-221.9" y="38.5" z="0.0" />
+      <position x="-221.5" y="40.5" z="0.0" />
+      <position x="-221.0" y="42.4" z="0.0" />
+      <position x="-220.5" y="44.3" z="0.0" />
+      <position x="-220.0" y="46.3" z="0.0" />
+      <position x="-219.5" y="48.2" z="0.0" />
+      <position x="-219.0" y="50.2" z="0.0" />
+      <position x="-218.5" y="52.1" z="0.0" />
+      <position x="-218.1" y="54.0" z="0.0" />
+      <position x="-217.6" y="56.0" z="0.0" />
+      <position x="-217.1" y="57.9" z="0.0" />
+      <position x="-216.6" y="59.9" z="0.0" />
+      <position x="-216.1" y="61.8" z="0.0" />
+      <position x="-215.6" y="63.7" z="0.0" />
+      <position x="-215.1" y="65.7" z="0.0" />
+      <position x="-214.7" y="67.6" z="0.0" />
+      <position x="-214.2" y="69.6" z="0.0" />
+      <position x="-213.7" y="71.5" z="0.0" />
+      <position x="-213.2" y="73.4" z="0.0" />
+      <position x="-212.7" y="75.4" z="0.0" />
+      <position x="-212.2" y="77.3" z="0.0" />
+      <position x="-211.7" y="79.3" z="0.0" />
+      <position x="-211.3" y="81.2" z="0.0" />
+      <position x="-210.8" y="83.1" z="0.0" />
+      <position x="-210.3" y="85.1" z="0.0" />
+      <position x="-209.8" y="87.0" z="0.0" />
+      <position x="-209.3" y="89.0" z="0.0" />
+      <position x="-208.8" y="90.9" z="0.0" />
+      <position x="-208.3" y="92.8" z="0.0" />
+      <position x="-207.9" y="94.8" z="0.0" />
+      <position x="-207.4" y="96.7" z="0.0" />
+      <position x="-206.9" y="98.7" z="0.0" />
+      <position x="-206.4" y="100.6" z="0.0" />
+      <position x="-205.9" y="102.5" z="0.0" />
+      <position x="-205.4" y="104.5" z="0.0" />
+      <position x="-205.0" y="106.4" z="0.0" />
+      <position x="-204.5" y="108.4" z="0.0" />
+      <position x="-204.0" y="110.3" z="0.0" />
+      <position x="-203.5" y="112.2" z="0.0" />
+      <position x="-203.0" y="114.2" z="0.0" />
+      <position x="-202.6" y="116.1" z="0.0" />
+      <position x="-202.1" y="118.1" z="0.0" />
+      <position x="-201.6" y="120.0" z="0.0" />
+      <position x="-201.1" y="121.9" z="0.0" />
+      <position x="-200.6" y="123.9" z="0.0" />
+      <position x="-200.2" y="125.8" z="0.0" />
+      <position x="-199.7" y="127.8" z="0.0" />
+      <position x="-199.2" y="129.7" z="0.0" />
+      <position x="-198.7" y="131.7" z="0.0" />
+      <position x="-198.3" y="133.6" z="0.0" />
+      <position x="-197.8" y="135.5" z="0.0" />
+      <position x="-197.3" y="137.5" z="0.0" />
+      <position x="-196.8" y="139.4" z="0.0" />
+      <position x="-196.3" y="141.4" z="0.0" />
+      <position x="-195.9" y="143.3" z="0.0" />
+      <position x="-195.4" y="145.3" z="0.0" />
+      <position x="-194.9" y="147.2" z="0.0" />
+      <position x="-194.4" y="149.1" z="0.0" />
+      <position x="-193.9" y="151.1" z="0.0" />
+      <position x="-193.5" y="153.0" z="0.0" />
+      <position x="-193.0" y="155.0" z="0.0" />
+      <position x="-192.5" y="156.9" z="0.0" />
+      <position x="-192.0" y="158.8" z="0.0" />
+      <position x="-191.5" y="160.8" z="0.0" />
+      <position x="-191.0" y="162.7" z="0.0" />
+      <position x="-190.6" y="164.7" z="0.0" />
+      <position x="-190.1" y="166.6" z="0.0" />
+      <position x="-189.6" y="168.6" z="0.0" />
+      <position x="-189.1" y="170.5" z="0.0" />
+      <position x="-188.6" y="172.4" z="0.0" />
+      <position x="-188.1" y="174.4" z="0.0" />
+      <position x="-187.6" y="176.3" z="0.0" />
+      <position x="-187.1" y="178.3" z="0.0" />
+      <position x="-186.5" y="180.2" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_101" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;hangsignal-0101&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;signal&quot;,&quot;asset&quot;:&quot;static.prop.signalheadloose&quot;,&quot;place&quot;:{&quot;along_m&quot;:120,&quot;lane&quot;:&quot;ego&quot;},&quot;start&quot;:{&quot;time_s&quot;:0},&quot;motion&quot;:{&quot;type&quot;:&quot;hang_signal&quot;,&quot;lateral_m&quot;:0.2}}],&quot;traffic&quot;:{&quot;alone&quot;:true}}" />
+        <trigger_point x="-220.5" y="44.3" yaw="76.0" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="70" precipitation="0" precipitation_deposits="0" wind_intensity="20" sun_azimuth_angle="150" sun_altitude_angle="55" fog_density="5" wetness="0" />
+      <weather route_percentage="100" cloudiness="70" precipitation="0" precipitation_deposits="0" wind_intensity="20" sun_azimuth_angle="150" sun_altitude_angle="55" fog_density="5" wetness="0" />
+    </weathers>
+  </route>
+</routes>

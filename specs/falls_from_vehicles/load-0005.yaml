@@ -1,0 +1,95 @@
+id: load-0005
+category: falls_from_vehicles
+scenario_type: CornerScenario
+status: rejected
+hypothesis: 'A load coming off the vehicle ahead is reacted to late: policies follow
+  the vehicle and only brake for the load once it lies in the lane.'
+source:
+  kind: crash_typology
+  ref: a cardboard box blows off the roof of the van ahead
+map: Town13
+weather: Night
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 1.11
+    - 1.11
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 1.11
+    pass_clearance_m: 0.6596382527113747
+    infractions:
+      min_speed_infractions: 20
+    min_ttc_at:
+      t_since_onset_s: 0.45
+      ego_speed_ms: 14.28
+      gap_m: 15.8
+      state: falling
+    max_drac_mps2: 7.279793020754164
+    max_drac_at:
+      t_since_onset_s: 0.1
+      ego_speed_ms: 16.64
+      gap_m: 19.02
+      state: falling
+  4_not_trivial:
+    pass: false
+    blind_status: Completed
+    blind_hit: false
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 20
+  runs_dir: runs/2026-11-26/load-0005
+  failed_at: 4_not_trivial
+provenance:
+  by: generator
+  generator: loop/gen_forge_falls.py
+  rng_seed: 20261126
+location:
+  pick: 32
+ego:
+  route_length_m: 260
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 30
+actors:
+- id: cardboardbox
+  asset: static.prop.cardboardbox
+  place:
+    along_m: 30
+    lane: ego
+  start:
+    activate_after_s: 6.0
+    release_after_s: 10.0
+    gap_s: 3.0   # by time behind it, as fast or slow as the ego drives
+  motion:
+    type: drop
+    source: truck
+    carrier: vehicle.sprinter.mercedes
+    carrier_speed_ms: 8.5
+    kick_ms: 2.1
+    load_rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    load_lateral_m: -0.02
+    side_kick_ms: -0.51
+compiled:
+  route_length_m: 260.0
+  candidates: 8818
+  pick: 32
+  start:
+  - -5996.8
+  - 2097.0
+  - 173.8
+  road_id: 1406
+  lane_id: -3
+  route_xml: routes/forge_falls/load-0005.xml
+  twin_xml: routes/forge_falls/load-0005_twin.xml

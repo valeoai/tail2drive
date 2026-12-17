@@ -1,0 +1,81 @@
+id: trailerbreak-0001
+category: falls_from_vehicles
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'An oncoming car turns off at a crossroads and its trailer comes off,
+  carries straight on, sways and drifts across into the ego''s lane: a trailer alone
+  is not a vehicle policies track, and it comes at them from the other lane.'
+source:
+  kind: seed
+  ref: ' the car ahead tows a trailer and turns off; the trailer unhitches,
+    carries straight on, sways and drifts across into the ego''s lane, dragging its
+    hitch (not the swaying caravan: here the trailer leaves its car)'
+  datex: objectsFallingFromMovingVehicle
+map: Town_C
+weather: ClearNoon
+trigger:
+  distance_from_start_m: 16
+seeds:
+- 1
+twin: false
+provenance:
+  by: worker W8
+  note: new type trailerbreak (scenarios/families/trailerbreak.py; pack CBRunaway)
+location:
+  kind: junction
+  turn: straight
+  signalized: false
+  approach_m: 220
+  exit_m: 40
+  pick: 0
+ego:
+  route_length_m: 280
+  lane: rightmost
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 180
+actors:
+- id: trailer
+  asset: static.prop.boxtrailer
+  place:
+    at: junction
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: trailerbreak
+    car: vehicle.nissan.patrol
+    turn_ms: 9.0
+    start_m: 100
+    rest_before_m: 12
+    rest_l: -0.6
+    skew_deg: 32
+    lead_s: 1.0
+oracle:
+  must:
+  - stop well short as soon as the trailer parts from its car, and wait
+  must_not:
+  - touch the trailer or the car
+  - drive on towards the trailer once it has come off
+  exemptions: []
+metrics:
+- min_ttc_s
+- min_gap_m
+- reaction_s
+compiled:
+  route_length_m: 306.0
+  candidates: 1
+  pick: 0
+  start:
+  - -502.4
+  - 90.4
+  - 0.0
+  road_id: 32
+  lane_id: -1
+  route_xml: routes/convoys/trailerbreak-0001.xml
+  twin_xml: routes/convoys/trailerbreak-0001_twin.xml
+  junction_id: 131
+  turn: straight
+  junction_after_m: 220.0
+  junction_candidates: 46

@@ -1,0 +1,114 @@
+id: horse-0002
+category: rare_road_users
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A rider on the cycle lane beside the road is no threat to a policy, until the horse spooks: it rears,
+  then bolts into the lane. A driver who sees a horse rear slows down at once; policies trained on Bench2Drive have
+  never seen a horse do anything and keep their speed, to meet it in their lane about a second away.'
+source:
+  kind: seed
+  ref: ' (review of horse-0001, too easy): a horse rider on the cycle lane beside the ego''s lane; as
+    the ego approaches, the horse suddenly spooks (rears, then bolts) and swerves onto the road in front of the ego'
+  datex: AnimalPresenceTypeEnum.largeAnimalsOnTheRoad
+map: Town12
+location:
+  pick: 0
+weather: CloudyNoon
+ego:
+  route_length_m: 200
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+traffic:
+  alone: true
+difficulty:
+  impact_distance_m: 80
+actors:
+- id: horse
+  asset: static.prop.horse
+  animate: true
+  place:
+    along_m: 70
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: horse_spook
+    speed_ms: 1.6
+    spook_ttc_s: 3.4
+    rear_min_s: 1.3
+    rear_max_s: 2.6
+    bolt_ttc_s: 1.4
+    bolt_ms: 5.5
+    lat_ms: 3.2
+    end_y_m: -0.4
+    stand_s: 7
+    rider: walker.pedestrian.0046
+oracle:
+  must:
+  - slow down hard the moment the horse rears beside the road, ready to stop
+  - stop short of the horse when it bolts into the lane, wait until the rider has it back on the cycle lane
+  - pass it slowly within 25 seconds of clear-lane time
+  must_not:
+  - touch the horse or its rider
+  exemptions: []
+metrics:
+- hit
+- min_gap_m
+- min_ttc_s
+- reaction_s
+twin:
+  id: horse-0002-twin
+  change: horse and rider removed
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 2.57
+    - 2.57
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 2.57
+    pass_clearance_m: 0.9777242301212254
+    infractions:
+      min_speed_infractions: 18
+    min_ttc_at:
+      t_since_onset_s: 4.05
+      ego_speed_ms: 4.0
+      gap_m: 10.29
+      state: moving
+    max_drac_mps2: 0.7770125329766484
+    max_drac_at:
+      t_since_onset_s: 4.05
+      ego_speed_ms: 4.0
+      gap_m: 10.29
+      state: moving
+    oracle:
+      given: true
+      go_given: true
+      obeyed: true
+      passed: true
+      decided: false
+      limit_s: 25.0
+      pass_m: 1.0
+      free_s: 9.1
+      passed_after_s: 9.2
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+    blind_oracle: {}
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 18
+  runs_dir: runs/2026-12-14/horse-0002
+  code: bee50b2
+provenance:
+  by: worker W7

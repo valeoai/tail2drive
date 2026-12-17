@@ -1,0 +1,56 @@
+id: xlights-0001
+category: crossings
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'With no gate across the road, the flashing lamps are the only sign of a train: policies that react to obstacles,
+  not to signals off their training set, drive onto the track.'
+source:
+  kind: seed
+  ref: 'a level crossing with lamps only, no gates: its red lamps start flashing and a train comes along the track, which
+    nothing across the road shows'
+map: Town12
+location:
+  pick: 29
+weather: WetSunset
+ego:
+  route_length_m: 196
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 110
+  onset_ttc_s: 6.5
+actors:
+- id: crossing
+  asset: static.prop.locomotive
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    ttc_s: 6.5
+  motion:
+    type: level_crossing
+    variant: lights
+    train_ms: 22.0
+    from_side: 1
+    coaches: 3
+oracle:
+  must:
+  - stop before the crossing while its lamps flash, go once they are dark
+  must_not:
+  - be on the crossing while the lamps flash
+  - go round a lowered gate
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin:
+  id: xlights-0001-twin
+  change: no crossing
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_railway_batch.py
+  rng_seed: 20261202

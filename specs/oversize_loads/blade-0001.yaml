@@ -1,0 +1,114 @@
+id: blade-0001
+category: oversize_loads
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'Policies read a truck in the other lane as no threat: a wind-turbine
+  blade 60 m long coming the other way through a tight bend sweeps its middle across
+  their lane, metres beyond the truck itself, and they drive into it.'
+source:
+  kind: seed
+  ref: ' a special trailer carrying a ~60 m turbine blade through
+    a tight bend; the overhang sweeps across the ego''s lane; stop well short and
+    let it pass'
+map: Town13
+location:
+  kind: bend
+  min_impact_m: 80
+  min_turn_deg: 30
+  max_turn_deg: 100
+  straight_before_m: 50
+  pick: 9
+weather: ClearNoon
+ego:
+  route_length_m: 235
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 110
+actors:
+- id: blade
+  asset: static.prop.windblade
+  place:
+    along_m: 110
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: blade
+    speed_ms: 6.0
+    bend_ms: 4.5
+    lead_s: 2.5
+    kerb_m: 0.6
+oracle:
+  must:
+  - stop well short of the bend while the blade sweeps across the lane, and go once
+    it is past
+  must_not:
+  - touch the blade, the dolly or the truck
+  exemptions: []
+metrics:
+- contact
+- min_ttc_s
+twin: false
+seeds:
+- 1
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - 68.97
+    - 68.97
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: 68.97
+    pass_clearance_m: 0.5781448781286826
+    infractions:
+      min_speed_infractions: 20
+    min_ttc_at:
+      t_since_onset_s: 10.1
+      ego_speed_ms: 0.32
+      gap_m: 21.82
+      state: sweeping
+    max_drac_mps2: 0.0022935930905516005
+    max_drac_at:
+      t_since_onset_s: 10.1
+      ego_speed_ms: 0.32
+      gap_m: 21.82
+      state: sweeping
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    skipped: 'no twin (spec twin: false)'
+  runs_dir: runs/2026-12-08/blade-0001
+  code: dc041f4
+provenance:
+  by: worker N1
+  note: new type blade (scenarios/families/blade.py, pack CBHaul)
+    of 7 Dec
+compiled:
+  route_length_m: 235.0
+  candidates: 14
+  pick: 9
+  start:
+  - -2299.0
+  - 362.8
+  - 170.2
+  road_id: 767
+  lane_id: -1
+  route_xml: routes/convoys/blade-0001.xml
+  twin_xml: routes/convoys/blade-0001_twin.xml
+  feature: bend
+  impact_after_trigger_m: 87.0
+  feature_side: null
+  feature_matches: 14
+  bend_turn_deg: 49.2
+  speed_limit_kmh: 50.0
+  bend_xy:
+  - -2301.1
+  - 464.8

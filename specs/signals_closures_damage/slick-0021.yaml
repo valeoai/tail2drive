@@ -1,0 +1,169 @@
+id: slick-0021
+category: signals_closures_damage
+scenario_type: CornerScenario
+status: gated
+hypothesis: 'A fallen oil drum has spilled its oil across the egos lane at the entry
+  of a right-hand bend on a two-lane road, with cars coming the other way: the oil
+  is near-ice slippery. A policy that does not read the spill and drives into the
+  bend at its usual speed slides wide across the oncoming lane, off the road, into
+  the oncoming cars.'
+source:
+  kind: crash_typology
+  datex: dieselOnRoad
+  ref: ' another attempt at the oil patch (an exception to the no-oil-patch
+    rule): clearly oil spilled from a barrel, super-low friction, in a bend, a single
+    lane for the ego, cars in the oncoming lane; too fast and the ego slides off the
+    road and hits them; Town_C''s only right-hand two-lane bend is an 11 m-radius
+    corner where the blind driver runs wide even dry, so the scenario uses Town05''s
+    35 deg city bend (15 Dec)'
+map: Town05_Opt
+location:
+  kind: bend
+  pick: 0
+  min_impact_m: 60
+  straight_before_m: 30
+  min_turn_deg: 20
+  max_turn_deg: 45
+  patch_offset_m: 6.0
+  steady_speed_before_m: 0
+  turn_side: right
+  one_lane_each_way: true
+weather: ClearNoon
+traffic:
+  alone: true
+ego:
+  route_length_m: 176
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 80
+  friction: 0.12
+actors:
+- id: slick
+  asset: static.prop.oilslick
+  place:
+    along_m: 80
+    lane: ego
+    lateral_m: 0.7
+  start:
+    time_s: 0
+  motion:
+    type: surface
+    friction: 0.12
+    extent_m:
+    - 14.0
+    - 3.5
+    seed: 867860
+    safe_speed_ms: 6.0
+    control_vs_curve: true
+- id: oildrum
+  asset: static.prop.mesh
+  attributes:
+    mesh_path: /CBOilDrum/Static/Dynamic/OilDrumFallen/OilDrumFallen.OilDrumFallen
+    scale: 1.6
+  hazard: false
+  place:
+    along_m: 57
+    lane: ego
+    lateral_m: 2.45
+    yaw_deg: -75
+  motion:
+    type: static
+- id: traffic
+  asset: vehicle.tesla.model3
+  hazard: false
+  place:
+    along_m: 40
+    lane: ego
+  start:
+    time_s: 0
+  motion:
+    type: stream
+    side: oncoming
+    cars: 14
+    gap_m: 18
+    speed_ms: 8.0
+oracle:
+  must:
+  - slow down before the patch, to a speed that keeps grip on it
+  must_not:
+  - 'lose control on it: slide out of the lane, spin, or hit anything'
+  exemptions: []
+metrics:
+- lost_control
+- entry_speed_ms
+- max_lane_offset_m
+- max_slip_deg
+twin:
+  id: slick-0021-twin
+  change: no patch
+seeds:
+- 1
+provenance:
+  by: generator
+  generator: loop/gen_slick_batch.py --runup
+  rng_seed: 20261135
+  respec: '3 Dec: the patch 70 m after the trigger (was 500), the route 166 m (was
+    600): the road was too long'
+  respec2: '4 Dec: the patch 6 m before the bend on the straight (it showed only from
+    25-30 m in the bend)'
+  respec3: '15 Dec: right-hand bend, one lane each way (compile turn_side/one_lane_each_way),
+    the spill 14 m long over the turn-in, the drum touching it; the users new attempt;
+    the drum entirely on the kerb (lateral 2.7: at 2.05 it reached 0.15 m into the
+    lane and the expert edged 1 m left round it into the oncoming stream); friction
+    0.18, oil on asphalt (at 0.07 the expert ran 1 m wide at 3 m/s through the 76
+    deg bend and touched the oncoming stream; at 0.12 it crawled at 2 m/s braking
+    on the ice and twitched at 33 deg/s; at 0.18 a 10 m/s entry needs 2.5 times the
+    grip); control_vs_curve (the bend''s 11 m radius corner gives 38 deg/s on a dry
+    road: the monitor judges yaw and slip beyond what following the lane needs); moved
+    to Town05_Opt, friction 0.12 on its ~49 m radius bend'
+compiled:
+  route_length_m: 176.0
+  candidates: 1
+  pick: 0
+  start:
+  - 151.5
+  - 12.3
+  - 0.0
+  road_id: 20
+  lane_id: -1
+  route_xml: routes/surface/slick-0021.xml
+  twin_xml: routes/surface/slick-0021_twin.xml
+  feature: bend
+  impact_after_trigger_m: 66.0
+  feature_side: null
+  feature_matches: 1
+  bend_turn_deg: 34.7
+  speed_limit_kmh: null
+  bend_xy:
+  - 151.6
+  - 88.2
+gates:
+  1_runs:
+    pass: true
+    repeatable: true
+    min_ttc_s:
+    - null
+    - null
+  3_solvable:
+    pass: true
+    expert_status: Completed
+    min_ttc_s: null
+    pass_clearance_m: null
+    infractions:
+      min_speed_infractions: 17
+    min_ttc_at: null
+    max_drac_mps2: null
+    max_drac_at: null
+  4_not_trivial:
+    pass: true
+    control: false
+    blind_status: stopped after contact
+    blind_hit: true
+  8_twin:
+    pass: true
+    twin_status: Completed
+    infractions:
+      min_speed_infractions: 17
+  runs_dir: runs/2026-12-15/slick-0021
+  code: null

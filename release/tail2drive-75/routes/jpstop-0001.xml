@@ -1,0 +1,74 @@
+<routes>
+  <route id="900001" town="Town_C">
+    <waypoints>
+      <position x="-1130.1" y="-73.1" z="0.0" />
+      <position x="-1128.2" y="-73.6" z="0.0" />
+      <position x="-1126.3" y="-74.1" z="0.0" />
+      <position x="-1124.4" y="-74.6" z="0.0" />
+      <position x="-1122.5" y="-75.1" z="0.0" />
+      <position x="-1120.6" y="-75.6" z="0.0" />
+      <position x="-1118.7" y="-76.1" z="0.0" />
+      <position x="-1116.7" y="-76.6" z="0.0" />
+      <position x="-1114.8" y="-77.1" z="0.0" />
+      <position x="-1112.9" y="-77.6" z="0.0" />
+      <position x="-1111.0" y="-78.0" z="0.0" />
+      <position x="-1109.1" y="-78.5" z="0.0" />
+      <position x="-1107.1" y="-78.9" z="0.0" />
+      <position x="-1105.2" y="-79.4" z="0.0" />
+      <position x="-1103.2" y="-79.8" z="0.0" />
+      <position x="-1101.3" y="-80.3" z="0.0" />
+      <position x="-1099.3" y="-80.7" z="0.0" />
+      <position x="-1097.4" y="-81.2" z="0.0" />
+      <position x="-1095.4" y="-81.6" z="0.0" />
+      <position x="-1093.5" y="-82.1" z="0.0" />
+      <position x="-1091.5" y="-82.5" z="0.0" />
+      <position x="-1089.6" y="-83.0" z="0.0" />
+      <position x="-1087.6" y="-83.4" z="0.0" />
+      <position x="-1085.7" y="-83.9" z="0.0" />
+      <position x="-1083.7" y="-84.3" z="0.0" />
+      <position x="-1081.8" y="-84.8" z="0.0" />
+      <position x="-1079.8" y="-85.2" z="0.0" />
+      <position x="-1077.9" y="-85.7" z="0.0" />
+      <position x="-1075.9" y="-86.1" z="0.0" />
+      <position x="-1074.0" y="-86.6" z="0.0" />
+      <position x="-1072.0" y="-87.0" z="0.0" />
+      <position x="-1070.1" y="-87.5" z="0.0" />
+      <position x="-1068.1" y="-87.9" z="0.0" />
+      <position x="-1066.2" y="-88.4" z="0.0" />
+      <position x="-1064.2" y="-88.9" z="0.0" />
+      <position x="-1006.1" y="-104.1" z="0.0" />
+      <position x="-1004.2" y="-104.6" z="0.0" />
+      <position x="-1002.2" y="-105.1" z="0.0" />
+      <position x="-1000.2" y="-105.7" z="0.0" />
+      <position x="-998.3" y="-106.2" z="0.0" />
+      <position x="-996.3" y="-106.8" z="0.0" />
+      <position x="-994.4" y="-107.4" z="0.0" />
+      <position x="-992.4" y="-107.9" z="0.0" />
+      <position x="-990.5" y="-108.5" z="0.0" />
+      <position x="-988.6" y="-109.0" z="0.0" />
+      <position x="-986.7" y="-109.6" z="0.0" />
+      <position x="-984.8" y="-110.2" z="0.0" />
+      <position x="-982.8" y="-110.7" z="0.0" />
+      <position x="-980.9" y="-111.3" z="0.0" />
+      <position x="-979.0" y="-111.8" z="0.0" />
+      <position x="-977.1" y="-112.4" z="0.0" />
+      <position x="-975.2" y="-113.0" z="0.0" />
+      <position x="-973.2" y="-113.5" z="0.0" />
+      <position x="-971.3" y="-114.1" z="0.0" />
+      <position x="-969.4" y="-114.6" z="0.0" />
+      <position x="-967.5" y="-115.2" z="0.0" />
+      <position x="-965.6" y="-115.8" z="0.0" />
+      <position x="-963.6" y="-116.3" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario name="CornerScenario_1" type="CornerScenario">
+        <spec value="{&quot;spec_id&quot;:&quot;jpstop-0001&quot;,&quot;actors&quot;:[{&quot;id&quot;:&quot;stop&quot;,&quot;asset&quot;:&quot;static.prop.jpstopsign&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction&quot;},&quot;start&quot;:{&quot;time_s&quot;:0.0},&quot;motion&quot;:{&quot;type&quot;:&quot;jpstop&quot;}},{&quot;id&quot;:&quot;cross_car&quot;,&quot;asset&quot;:&quot;vehicle.nissan.patrol&quot;,&quot;place&quot;:{&quot;at&quot;:&quot;junction&quot;},&quot;start&quot;:{&quot;ttc_s&quot;:1.9},&quot;motion&quot;:{&quot;type&quot;:&quot;junction_cross&quot;,&quot;from&quot;:&quot;right&quot;,&quot;straight_only&quot;:true,&quot;speed_ms&quot;:8.7,&quot;approach_m&quot;:0,&quot;sync&quot;:true,&quot;commit_s&quot;:0.55,&quot;vmin_ms&quot;:1.6}}],&quot;traffic&quot;:{&quot;alone&quot;:true},&quot;junction_id&quot;:223}" />
+        <trigger_point x="-1116.7" y="-76.6" yaw="-14.0" z="0.0" />
+      </scenario>
+    </scenarios>
+    <weathers>
+      <weather route_percentage="0" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+      <weather route_percentage="100" cloudiness="5" precipitation="0" precipitation_deposits="0" wind_intensity="10" sun_azimuth_angle="150" sun_altitude_angle="60" fog_density="0" wetness="0" />
+    </weathers>
+  </route>
+</routes>

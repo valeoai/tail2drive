@@ -1,0 +1,470 @@
+[
+ {
+  "pack": "CBAirfield",
+  "version": "1.0.1",
+  "directory": "CBAirfield-1.0.1",
+  "manifest_sha256": "839e3344ca99799c24d9d1baa6c2a6568bb513c423064460bf9b155dbe8fdfe9"
+ },
+ {
+  "pack": "CBAirfieldFlat",
+  "version": "1.0.1",
+  "directory": "CBAirfieldFlat-1.0.1",
+  "manifest_sha256": "ef2ce4522652f55574f78a93ba2ee47bd214438db6751bf561f07781231b68dd"
+ },
+ {
+  "pack": "CBAnimals",
+  "version": "1.2.0",
+  "directory": "CBAnimals-1.2.0",
+  "manifest_sha256": "2f15dc3d15978e740da0f2758fa67f5ba1bd977a8679d8f0c594b9f428f526b2"
+ },
+ {
+  "pack": "CBBalloon",
+  "version": "1.0.0",
+  "directory": "CBBalloon-1.0.0",
+  "manifest_sha256": "310bcfa1c9f9bf7f302aec7a622b3d8c77ab53efe979ac1c5cf468a3d999800e"
+ },
+ {
+  "pack": "CBBalloonEnv",
+  "version": "1.0.1",
+  "directory": "CBBalloonEnv-1.0.1",
+  "manifest_sha256": "8027dcad5b819f33349a55dffa8dec8224c64736b5c4747dce403cf4301d917a"
+ },
+ {
+  "pack": "CBBollard",
+  "version": "1.0.0",
+  "directory": "CBBollard-1.0.0",
+  "manifest_sha256": "82837d30118c355598eb68cf8fe704f8d2ed779b5c51b6ef27ca3933b6ca10a4"
+ },
+ {
+  "pack": "CBBollardFlat",
+  "version": "1.0.0",
+  "directory": "CBBollardFlat-1.0.0",
+  "manifest_sha256": "b1b0ae8fd1ecc50bb410bb66e9b6d0e1f1409f5f8e34cb075bf35bb9f9eb9969"
+ },
+ {
+  "pack": "CBBridgeStrike",
+  "version": "1.0.2",
+  "directory": "CBBridgeStrike-1.0.2",
+  "manifest_sha256": "0ba3fefda5b5d120c18b84c8a5cde9860b46fc2f17baf0fbdf618c3fe011182e"
+ },
+ {
+  "pack": "CBBus",
+  "version": "1.0.1",
+  "directory": "CBBus-1.0.1",
+  "manifest_sha256": "d45a52cd719711cf738e89f293332611e3ba1d889301879be913d5d7c6f885f6"
+ },
+ {
+  "pack": "CBConvoy",
+  "version": "1.0.5",
+  "directory": "CBConvoy-1.0.5",
+  "manifest_sha256": "3e3589c61bfa2c803c9283d30a37db01f28b7fdf8b151fc2b6c45a10675fb5a8"
+ },
+ {
+  "pack": "CBCostume",
+  "version": "1.0.0",
+  "directory": "CBCostume-1.0.0",
+  "manifest_sha256": "e1f85175ed2dc5b696d3062f03086f4d28d1f12787a5827f80c8ddc01de750ca"
+ },
+ {
+  "pack": "CBCues",
+  "version": "1.0.0",
+  "directory": "CBCues-1.0.0",
+  "manifest_sha256": "82fd65e195a641e6ac602c82827035e0449be272551fc2252a3a8c754caee4cd"
+ },
+ {
+  "pack": "CBDrawbridge",
+  "version": "1.0.0",
+  "directory": "CBDrawbridge-1.0.0",
+  "manifest_sha256": "d35f0942547264e300036e7d78111efb6d5e92bbbcd852210e8e4b9f1f1b5016"
+ },
+ {
+  "pack": "CBDrawbridgeBoom",
+  "version": "1.0.0",
+  "directory": "CBDrawbridgeBoom-1.0.0",
+  "manifest_sha256": "b7877abcf5f100326b5d7cfd7cf8102398c1e874d5b3815e5e52239beb74a797"
+ },
+ {
+  "pack": "CBDucks",
+  "version": "1.0.0",
+  "directory": "CBDucks-1.0.0",
+  "manifest_sha256": "45a582df8efeb424364577e1c5b888e4df4fbd15ce9ed79bf6a7ca2e3834143e"
+ },
+ {
+  "pack": "CBEscortSignXL",
+  "version": "1.0.0",
+  "directory": "CBEscortSignXL-1.0.0",
+  "manifest_sha256": "5ffef4e593df4554109f522d560a58868e730e516a8e65397a1b5f6a0d8f4d67"
+ },
+ {
+  "pack": "CBEscortWait",
+  "version": "1.0.0",
+  "directory": "CBEscortWait-1.0.0",
+  "manifest_sha256": "956f5649c405a083a6495c49f1494c532664308be045d6905350260814f54d6a"
+ },
+ {
+  "pack": "CBEuroSignal",
+  "version": "1.0.0",
+  "directory": "CBEuroSignal-1.0.0",
+  "manifest_sha256": "b873ae2e09f1717aedd8347594af8e22fb7c85752a852bb1c38034a9eb7880cc"
+ },
+ {
+  "pack": "CBEvents",
+  "version": "1.2.0",
+  "directory": "CBEvents-1.2.0",
+  "manifest_sha256": "253a20051ba1cf44d0f0da4310d6bd591d24e2245a6506c1795baddb97c075a5"
+ },
+ {
+  "pack": "CBEventsFlat",
+  "version": "1.0.0",
+  "directory": "CBEventsFlat-1.0.0",
+  "manifest_sha256": "00f9971d283bae2acd090b060fd9f718ee74d521e745d19ce28ecb7b568c2152"
+ },
+ {
+  "pack": "CBFireStation",
+  "version": "1.0.0",
+  "directory": "CBFireStation-1.0.0",
+  "manifest_sha256": "abd9be758c2ee39ef0fddf0957bbd7f8279d421277d3195c850a764ec805f780"
+ },
+ {
+  "pack": "CBFireStationFlat",
+  "version": "1.0.0",
+  "directory": "CBFireStationFlat-1.0.0",
+  "manifest_sha256": "9dd517fab44bc714dd11b4a651ca4352b79ea50236a67f1189f8e2dc2ca9e899"
+ },
+ {
+  "pack": "CBFlood",
+  "version": "1.0.0",
+  "directory": "CBFlood-1.0.0",
+  "manifest_sha256": "a12953c157987f914ad0b6c92e61e7f6b0f82716e13341ce09d4e009cb0d3126"
+ },
+ {
+  "pack": "CBFloodWater",
+  "version": "1.0.1",
+  "directory": "CBFloodWater-1.0.1",
+  "manifest_sha256": "8c065dbd02b93c77e6aed01992800b977602ecad0b4fcd86ea69eb95af50eb50"
+ },
+ {
+  "pack": "CBForklift",
+  "version": "1.0.0",
+  "directory": "CBForklift-1.0.0",
+  "manifest_sha256": "0e7bf813e9dde1334c93b2fa5788eb0047bc4875135d7e5e562729097635e0ee"
+ },
+ {
+  "pack": "CBFurnLift",
+  "version": "1.0.0",
+  "directory": "CBFurnLift-1.0.0",
+  "manifest_sha256": "26755170419b274d83ac55317ad1854b4629cece6229fe944aee1fe7ac11c6e3"
+ },
+ {
+  "pack": "CBFurnLiftSoft",
+  "version": "1.0.0",
+  "directory": "CBFurnLiftSoft-1.0.0",
+  "manifest_sha256": "089ca296cbf122a4f579b7e5f9aac09fb17178201d19219db7277d5b6d8ce36e"
+ },
+ {
+  "pack": "CBGate",
+  "version": "1.0.0",
+  "directory": "CBGate-1.0.0",
+  "manifest_sha256": "d5455c26e35cd8b21c22554ec1716874e825618f0ac4b57d123caaf4b98235b0"
+ },
+ {
+  "pack": "CBGatePaint",
+  "version": "1.0.0",
+  "directory": "CBGatePaint-1.0.0",
+  "manifest_sha256": "8c31ffc222384a5bf0d44e2d1072db1b2143beed6416fbdcb61639953a95fae3"
+ },
+ {
+  "pack": "CBGiveWay",
+  "version": "1.0.0",
+  "directory": "CBGiveWay-1.0.0",
+  "manifest_sha256": "74781fd681a65e8146a6bcab82b0f22c0604001fbb57f190e0b14fcb346eafbf"
+ },
+ {
+  "pack": "CBGlazier",
+  "version": "1.0.3",
+  "directory": "CBGlazier-1.0.3",
+  "manifest_sha256": "14b256e69f729d497c4a0ac726a97d94f1a4a148d53364dbd3400583f580aa93"
+ },
+ {
+  "pack": "CBGlazierSoft",
+  "version": "1.0.1",
+  "directory": "CBGlazierSoft-1.0.1",
+  "manifest_sha256": "b6121dab06f75470cae990e280d697efa7be2b0ed168fe6b18ad600410626119"
+ },
+ {
+  "pack": "CBHangMonkey",
+  "version": "1.0.2",
+  "directory": "CBHangMonkey-1.0.2",
+  "manifest_sha256": "2c2958259015bd6c112a00f959890ff717a281b7c474e63532ff14a26685e15d"
+ },
+ {
+  "pack": "CBHangSignal",
+  "version": "1.0.2",
+  "directory": "CBHangSignal-1.0.2",
+  "manifest_sha256": "66fcadffa1d4208fad2cae35ec111ee74d147531218fa590222eb0e5fbd872d2"
+ },
+ {
+  "pack": "CBHaul",
+  "version": "1.0.0",
+  "directory": "CBHaul-1.0.0",
+  "manifest_sha256": "198770caa042440e5105c63dea094b6e5a9e35af16eab3489337d5f9663d8ee7"
+ },
+ {
+  "pack": "CBHaulSoft",
+  "version": "1.0.0",
+  "directory": "CBHaulSoft-1.0.0",
+  "manifest_sha256": "956901aa3f7ebfca2d647d9319f86d061c53be4279ea04c11b2aa5fc9665c039"
+ },
+ {
+  "pack": "CBJpStop",
+  "version": "1.0.1",
+  "directory": "CBJpStop-1.0.1",
+  "manifest_sha256": "48982745b16c74a04bf28b5d37e6160a0b0d0de6375be56d070145a83cff317f"
+ },
+ {
+  "pack": "CBLeash",
+  "version": "1.0.1",
+  "directory": "CBLeash-1.0.1",
+  "manifest_sha256": "54fd5d05d15d5efe7c001f96ea0cd55a17f3b94512717e4b99c3d18d1cb29bc5"
+ },
+ {
+  "pack": "CBLorry",
+  "version": "1.0.4",
+  "directory": "CBLorry-1.0.4",
+  "manifest_sha256": "facf5f16cdfb7b81dc505322727ec810df7b365be1d28523b0a977a0daba67dc"
+ },
+ {
+  "pack": "CBLowBridge",
+  "version": "1.0.0",
+  "directory": "CBLowBridge-1.0.0",
+  "manifest_sha256": "b7fe9cf685f3932b3fc9f42aff136f5b057be7a27b0a1ece735956a67bb28b05"
+ },
+ {
+  "pack": "CBLowGrip",
+  "version": "1.0.0",
+  "directory": "CBLowGrip-1.0.0",
+  "manifest_sha256": "cadf53d5b70231a8149e7a8afd4414a872b0b176076fa7a9aea588ad9fa7c997"
+ },
+ {
+  "pack": "CBMarkings",
+  "version": "1.1.0",
+  "directory": "CBMarkings-1.1.0",
+  "manifest_sha256": "1a520d8cbeffa72c563c472fbc6478266b951643d230a742054a7195068c6de8"
+ },
+ {
+  "pack": "CBOilDrum",
+  "version": "1.0.3",
+  "directory": "CBOilDrum-1.0.3",
+  "manifest_sha256": "a1f827f060d1aca8848b165218b0a887239770bb781f6f28a47a9f8b58305ba0"
+ },
+ {
+  "pack": "CBPeloton",
+  "version": "1.0.0",
+  "directory": "CBPeloton-1.0.0",
+  "manifest_sha256": "5820c4026db2846de5945af633b574095173c2613dbe533c90e7803473923eda"
+ },
+ {
+  "pack": "CBPeople",
+  "version": "1.0.1",
+  "directory": "CBPeople-1.0.1",
+  "manifest_sha256": "6e38960da2aafd172a2626c63fd86fe95f9e02aeafdbbb34fe017fa989119adb"
+ },
+ {
+  "pack": "CBPhantom",
+  "version": "1.0.2",
+  "directory": "CBPhantom-1.0.2",
+  "manifest_sha256": "51789219eb0e2da3d30ce5a928bfd6f90d2bc1277c3a96cdcece450cb30c4f75"
+ },
+ {
+  "pack": "CBPlateSign",
+  "version": "1.0.0",
+  "directory": "CBPlateSign-1.0.0",
+  "manifest_sha256": "3b25581bd30ef41b17a3afb708e92e95e296c38b4e9da91b09ccec37f818156f"
+ },
+ {
+  "pack": "CBPowerLine",
+  "version": "1.0.0",
+  "directory": "CBPowerLine-1.0.0",
+  "manifest_sha256": "e75af4ed424d24dd6c922d267fe13778f6442aa542226917fe7838b9944eab01"
+ },
+ {
+  "pack": "CBPowerLineXL",
+  "version": "1.0.0",
+  "directory": "CBPowerLineXL-1.0.0",
+  "manifest_sha256": "d5c7208c703df6bb25690ab471dc4d9d4707a6ba409ba1bb2fdfc0bc0085423e"
+ },
+ {
+  "pack": "CBProps",
+  "version": "1.3.0",
+  "directory": "CBProps-1.3.0",
+  "manifest_sha256": "f36dd36dfaad363e688c9f1474bad4bedef9cbe1339520d401001dad1469a513"
+ },
+ {
+  "pack": "CBProps2",
+  "version": "1.2.0",
+  "directory": "CBProps2-1.2.0",
+  "manifest_sha256": "1f323c41681cf7edb0a726906ed13ad1518d65a6439b98ad47b44b296b1bbd9b"
+ },
+ {
+  "pack": "CBPublic",
+  "version": "1.0.1",
+  "directory": "CBPublic-1.0.1",
+  "manifest_sha256": "189dd4e3c6e2118d372f10e7d47d589840d34014dd5d5603db0de560143a16f8"
+ },
+ {
+  "pack": "CBRail",
+  "version": "1.0.0",
+  "directory": "CBRail-1.0.0",
+  "manifest_sha256": "4227b23e65024bde6a8e31ba9d7869eeb7588ad26299103f1101bbe433714f57"
+ },
+ {
+  "pack": "CBRailDeck",
+  "version": "1.0.0",
+  "directory": "CBRailDeck-1.0.0",
+  "manifest_sha256": "54e37aefd38baffa6d4d961526498b1973ad8f55e1150748d253d4f7eed95d4e"
+ },
+ {
+  "pack": "CBRailPlain",
+  "version": "1.0.1",
+  "directory": "CBRailPlain-1.0.1",
+  "manifest_sha256": "e86ef9b174894edcd58c4589b8a7b228d818e39a9ddcdc39788eb185a5ffbd06"
+ },
+ {
+  "pack": "CBRailSign",
+  "version": "1.0.0",
+  "directory": "CBRailSign-1.0.0",
+  "manifest_sha256": "3cc5228724893f4d0972a3eafffa81811b5b529441b68398c01b293eaba9d696"
+ },
+ {
+  "pack": "CBRailSignXL",
+  "version": "1.0.0",
+  "directory": "CBRailSignXL-1.0.0",
+  "manifest_sha256": "74191894f5304785e50206ea0401c28e549599763c4a7b9d2211c44dfda0f323"
+ },
+ {
+  "pack": "CBRefuse",
+  "version": "1.0.0",
+  "directory": "CBRefuse-1.0.0",
+  "manifest_sha256": "856223da6f130c3abbe28302575ca1a41700a4fc950e6f19bc5f253d33f5bd52"
+ },
+ {
+  "pack": "CBRegional",
+  "version": "1.0.0",
+  "directory": "CBRegional-1.0.0",
+  "manifest_sha256": "0736fec42cae31f0ff876b372b087f84f13983346069513af09d174f45d57812"
+ },
+ {
+  "pack": "CBRoadBreak",
+  "version": "1.1.0",
+  "directory": "CBRoadBreak-1.1.0",
+  "manifest_sha256": "c4618f22f151ac4a72a605809c75996d060c8bac83ee3da71e6734d268cec016"
+ },
+ {
+  "pack": "CBRunaway",
+  "version": "1.0.0",
+  "directory": "CBRunaway-1.0.0",
+  "manifest_sha256": "ddc35520b4e3fa6374274dbc577d5b31aa33748c68747045563ae240dce208d7"
+ },
+ {
+  "pack": "CBRunawaySoft",
+  "version": "1.0.0",
+  "directory": "CBRunawaySoft-1.0.0",
+  "manifest_sha256": "46483b811b09f6f90f4910ed1b85c3800bf76a3d069c728f627b26282c636306"
+ },
+ {
+  "pack": "CBRural",
+  "version": "1.3.0",
+  "directory": "CBRural-1.3.0",
+  "manifest_sha256": "050a3823d36e671b8c18dfc650101572e670f2da692f9209a7d86e2683a6a91e"
+ },
+ {
+  "pack": "CBSigSign",
+  "version": "1.0.0",
+  "directory": "CBSigSign-1.0.0",
+  "manifest_sha256": "60fa44241a2c6e292676b89e8084322472e47ead979348e642674b4dee8e22d2"
+ },
+ {
+  "pack": "CBSigns",
+  "version": "1.0.0",
+  "directory": "CBSigns-1.0.0",
+  "manifest_sha256": "52a7c0cdcb99a96402f0dc399bfeb55189a78c897006c0817c2a2e41893c0cf5"
+ },
+ {
+  "pack": "CBStreet",
+  "version": "1.1.1",
+  "directory": "CBStreet-1.1.1",
+  "manifest_sha256": "0719eef3e10617fe8b1a3488e8a1b34e07fbe22353dc8c12b8b110951f5b0cec"
+ },
+ {
+  "pack": "CBStreetSoft",
+  "version": "1.0.2",
+  "directory": "CBStreetSoft-1.0.2",
+  "manifest_sha256": "4d5a216b4d5684b826ebc51e8dc05a16ab9ec897dc35f834e9cfd062c191dd08"
+ },
+ {
+  "pack": "CBStreetWorks",
+  "version": "1.0.0",
+  "directory": "CBStreetWorks-1.0.0",
+  "manifest_sha256": "6b4e4fe2c07c3360503eb0e35a54e2df678e6a05b553f87780e116ed576e2019"
+ },
+ {
+  "pack": "CBSurfaces",
+  "version": "1.8.3",
+  "directory": "CBSurfaces-1.8.3",
+  "manifest_sha256": "2ef396038e4fa9c1f90fc420d71129bc3a290514a1930d73f169d2cdc4348b79"
+ },
+ {
+  "pack": "CBToys",
+  "version": "1.3.2",
+  "directory": "CBToys-1.3.2",
+  "manifest_sha256": "97d909b1d1bbed04aac3cc12490951c583f61d8b10830716f2335aab3b73398e"
+ },
+ {
+  "pack": "CBTram",
+  "version": "1.0.0",
+  "directory": "CBTram-1.0.0",
+  "manifest_sha256": "3ae0d1f62dfabc89ac0d1224fb0f4c2c23e1548a84ddc085bd5a164b2d2d8a30"
+ },
+ {
+  "pack": "CBTramStop",
+  "version": "1.0.0",
+  "directory": "CBTramStop-1.0.0",
+  "manifest_sha256": "dd5b066053eb76815c637148d83323829d9229bd7d551c6de1a606b1eb757d61"
+ },
+ {
+  "pack": "CBTramTrack",
+  "version": "1.0.0",
+  "directory": "CBTramTrack-1.0.0",
+  "manifest_sha256": "ead079e6216287deb62b2beacb4ae7985e6cb887fdb41b03bfe0fd614bd5c76b"
+ },
+ {
+  "pack": "CBTriangle",
+  "version": "1.0.0",
+  "directory": "CBTriangle-1.0.0",
+  "manifest_sha256": "901807255f87b84c48ab940ce6411b3d84dc69d644f88749655bb11cb817c4c1"
+ },
+ {
+  "pack": "CBVMS",
+  "version": "1.0.0",
+  "directory": "CBVMS-1.0.0",
+  "manifest_sha256": "4f589d30256b9543146e4cb00515baecfdbbc061200040fc118da153032ed0b6"
+ },
+ {
+  "pack": "CBWinch",
+  "version": "1.0.0",
+  "directory": "CBWinch-1.0.0",
+  "manifest_sha256": "145fa883d234b4f70c4312557951abe46981185a2f7e33918eba1a9ad2b06545"
+ },
+ {
+  "pack": "CBWinchSoft",
+  "version": "1.0.0",
+  "directory": "CBWinchSoft-1.0.0",
+  "manifest_sha256": "c9aebcd5069a22c8ce91e6db5776380e53ee269fa5d9d23728acc72e94c0085b"
+ },
+ {
+  "pack": "CBWorks",
+  "version": "1.2.1",
+  "directory": "CBWorks-1.2.1",
+  "manifest_sha256": "895088a619c3ba31c1be4945af6d8f94f5d7fdf54b0f8bd695e7968e40c77d46"
+ }
+]

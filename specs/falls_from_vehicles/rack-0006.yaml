@@ -1,0 +1,59 @@
+id: rack-0006
+category: falls_from_vehicles
+scenario_type: CornerScenario
+status: built
+hypothesis: 'A load coming off the roof of the car ahead is reacted to late: policies
+  follow the car and only brake for the load once it lies in the lane.'
+source:
+  kind: crash_typology
+  ref: a kayak comes off the roof rack of the car ahead
+map: Town04
+weather: ClearNoon
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_forge_falls.py
+  rng_seed: 20261126
+location:
+  pick: 50
+ego:
+  route_length_m: 260
+trigger:
+  distance_from_start_m: 14
+difficulty:
+  impact_distance_m: 30
+actors:
+- id: kayak
+  asset: static.prop.kayak
+  place:
+    along_m: 30
+    lane: ego
+  start:
+    activate_after_s: 6.0
+    release_after_s: 10.0
+    gap_s: 3.2   # by time behind it
+  motion:
+    type: drop
+    source: truck
+    carrier: vehicle.kia.niro
+    carrier_speed_ms: 10.2
+    pace_floor: 0.5   # paced no slower than half its speed (slower, the kayak came to rest where a 0.6x expert never got by)
+    kick_ms: 1.9
+    load_rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+compiled:
+  route_length_m: 260.0
+  candidates: 12
+  pick: 2
+  start:
+  - -106.9
+  - -160.1
+  - 0.0
+  road_id: 23
+  lane_id: -3
+  route_xml: routes/forge_falls/rack-0006.xml
+  twin_xml: routes/forge_falls/rack-0006_twin.xml

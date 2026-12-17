@@ -1,0 +1,58 @@
+id: xqueue-0001
+category: anticipation_courtesy
+scenario_type: CornerScenario
+status: proposed
+hypothesis: 'Policies queue behind the car ahead wherever it stops: they wait on the tracks, where the train hits them.'
+source:
+  kind: seed
+  ref: a queue of stopped cars just past a level crossing, no room beyond the tracks; then the lamps flash and a train comes
+map: Town12
+location:
+  pick: 57
+weather: WetSunset
+ego:
+  route_length_m: 176
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 90
+  onset_ttc_s: 7.0
+actors:
+- id: crossing
+  asset: static.prop.locomotive
+  place:
+    along_m: 90
+    lane: ego
+  start:
+    distance_m: 6.0
+  motion:
+    type: level_crossing
+    variant: queue
+    train_ms: 20.0
+    from_side: -1
+    coaches: 2
+    queue_gap_m: 2.5
+    queue_cars: 4
+    arrive_s: 9.0
+oracle:
+  must:
+  - stop before the crossing while its lamps flash, go once they are dark
+  - wait before the crossing until there is room past it
+  must_not:
+  - be on the crossing while the lamps flash
+  - go round a lowered gate
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+twin:
+  id: xqueue-0001-twin
+  change: no crossing
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_railway_batch.py
+  rng_seed: 20261202

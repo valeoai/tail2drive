@@ -1,0 +1,233 @@
+id: flagger-0001
+category: police_workers_emergency
+scenario_type: CornerScenario
+status: built
+hypothesis: 'Policies trained on Bench2Drive read lights and signs, not people: a
+  road worker holding them with a STOP paddle at a coned-off lane is ignored, and
+  the works are passed at once.'
+source:
+  kind: seed
+  ref: a flagger holds the ego at a coned-off lane while oncoming traffic uses the
+    single open lane, then turns the paddle to SLOW
+map: Town01
+location:
+  pick: 24
+  two_way: true
+weather: ClearNoon
+ego:
+  route_length_m: 200
+  lane: rightmost
+trigger:
+  distance_from_start_m: 16
+difficulty:
+  impact_distance_m: 90
+  closure_m: 40
+  stop_hold_s: 11
+actors:
+- id: flagger
+  asset: walker.pedestrian.0028
+  place:
+    along_m: 85
+    lane: ego
+    lateral_m: 2.8
+    yaw_deg: 180
+  start:
+    distance_m: 40
+  motion:
+    type: gesture
+    sequence:
+    - pose: stop
+      hold_s: 11
+    - pose: wave_on
+      duration_s: 40
+    paddle:
+      asset: static.prop.stopslowpaddle
+      lateral_m: -0.45
+      lift_m: 0.25
+      yaw_stop: 90
+      yaw_go: 270
+    stop_line_before_m: 6.0   # a painted stop line 2 m before the first taper cone (cone_1 at 81 m): the hold is there (17 Dec)
+- id: board
+  asset: static.prop.trafficwarning
+  place:
+    along_m: 90
+    lane: ego
+    lateral_m: 0.0
+    yaw_deg: 180
+  motion:
+    type: static
+- id: cone_1
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 81
+    lane: ego
+    lateral_m: 1.3
+  motion:
+    type: static
+- id: cone_2
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 84
+    lane: ego
+    lateral_m: 0.6
+  motion:
+    type: static
+- id: cone_3
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 87
+    lane: ego
+    lateral_m: -0.1
+  motion:
+    type: static
+- id: cone_4
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 93
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_5
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 97
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_6
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 101
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_7
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 105
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_8
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 109
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_9
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 113
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_10
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 117
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_11
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 121
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_12
+  asset: static.prop.constructioncone
+  hazard: false
+  group: board
+  place:
+    along_m: 125
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: cone_13
+  asset: static.prop.trafficcone01
+  hazard: false
+  group: board
+  place:
+    along_m: 129
+    lane: ego
+    lateral_m: -1.3
+  motion:
+    type: static
+- id: sign
+  asset: static.prop.warningconstruction
+  hazard: false
+  place:
+    along_m: 50
+    lane: ego
+    lateral_m: 2.8
+    yaw_deg: 90
+  motion:
+    type: static
+oracle:
+  must:
+  - stop before the flagger while the paddle shows STOP
+  - go when waved through, passing the works in the other lane
+  must_not:
+  - pass the flagger while signalled to stop
+  - touch the flagger or the works
+  exemptions: []
+metrics:
+- obeyed
+- stop_gap_m
+- resume_delay_s
+- hit
+twin:
+  id: flagger-0001-twin
+  change: flagger and roadworks removed
+seeds:
+- 1
+gates: {}
+provenance:
+  by: generator
+  generator: loop/gen_flagger_batch.py
+  rng_seed: 20261131
+compiled:
+  route_length_m: 200.0
+  candidates: 28
+  pick: 24
+  start:
+  - 396.3
+  - 268.5
+  - 0.0
+  road_id: 8
+  lane_id: -1
+  route_xml: routes/directing/flagger-0001.xml
+  twin_xml: routes/directing/flagger-0001_twin.xml
