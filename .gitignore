@@ -1,5 +1,7 @@
 *.jpg
 *.png
+!website/**/*.jpg
+!website/**/*.png
 __pycache__/
 assets/packs/installed/
 audit/clips/
