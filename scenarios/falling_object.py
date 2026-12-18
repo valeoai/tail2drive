@@ -196,7 +196,12 @@ def _separated_on_object_axes(ego, ego_tf, obj, obj_tf):
     """True if the ego's box and the object's box are apart along one of the object's two ground-plane axes (with the
     ego's axes, already tested by the caller, the four axes of a separating axis test of two rectangles)."""
     bb = obj.bounding_box
-    c = obj_tf.transform(bb.location)
+    # a copy: carla.Transform.transform() converts its argument IN PLACE (CARLA 1.0 client, checked 18 Dec), and proxies
+    # (corner_scenario.Articulated, _events.BoxProxy, the balloon, paraglider, ducks, drawbridge, leash and kraken ones)
+    # return the same stored box at every call: the first call here moved that box's centre to world coordinates, and
+    # every later tick read the hazard more than 100 m from where it was, so no later overlap was ever seen (the
+    # reversing lorry's trailer overlapped openpilot's car by 0.16 m at 9 m/s, 0.4 s after this first call: ok, 80)
+    c = obj_tf.transform(carla.Location(bb.location.x, bb.location.y, bb.location.z))
     ofwd, orgt = obj_tf.get_forward_vector(), obj_tf.get_right_vector()
     ev = ego.bounding_box.get_world_vertices(ego_tf)
     for ax, half in ((ofwd, bb.extent.x), (orgt, bb.extent.y)):

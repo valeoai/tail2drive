@@ -46,6 +46,18 @@ def installed(packs_dir=PACKS_DIR):
     return best
 
 
+def duplicates(packs_dir=PACKS_DIR):
+    """{blueprint id: [pack names]} for every prop name that more than one installed pack defines. CARLA 1.0 keeps one
+    blueprint per name, and which pack's mesh it spawns depends on the server's state, not only on the mount order
+    (18 Dec: the same mount order gave a fresh server CBLorry's 16 m semi-trailer for static.prop.boxtrailer and the
+    evaluation server CBRunaway's car trailer). A scenario using such a name may run with another pack's mesh."""
+    owners = {}
+    for name, (_, _, bps) in installed(packs_dir).items():
+        for bp in bps:
+            owners.setdefault(bp, []).append(name)
+    return {bp: sorted(names) for bp, names in owners.items() if len(names) > 1}
+
+
 def provides(blueprint_id, packs_dir=PACKS_DIR):
     """Whether an installed pack provides this blueprint."""
     return any(blueprint_id in bps for _, _, bps in installed(packs_dir).values())
@@ -56,6 +68,9 @@ def sync(client, packs_dir=PACKS_DIR, log=print):
     it is, even at an older build: CARLA 1.0's unmount removes the pack's assets but keeps its name registered, so the
     newer build then refuses to mount and the server is left with neither (lost-load scenarios could not spawn their
     props, 26 Nov). A server gets a new build by restarting. Returns the packs mounted."""
+    for bp, names in sorted(duplicates(packs_dir).items()):
+        log('[packs] WARNING {} is defined by {}: which mesh spawns is not fixed (tools/check_pack_names.py)'.format(
+            bp, ' and '.join(names)))
     mounted = {p.name: p for p in client.get_content_packs() if getattr(p, 'mounted', True)}
     done = []
     for name, (d, ver, _) in installed(packs_dir).items():

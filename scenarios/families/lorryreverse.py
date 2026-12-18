@@ -27,11 +27,15 @@ from families.wideload import (DUAL, FIFTH, TRACTOR, TRACTOR_BOX, TRACTOR_WHEELS
 if RUNTIME:
     from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
     from srunner.scenariomanager.timer import GameTime
-    from falling_object import write_hazard_log
+    from falling_object import HazardMonitor, write_hazard_log
 
 TRAILER = 'static.prop.boxtrailerreversing'
 TRAILER_PLAIN = 'static.prop.boxtrailer'
-TRAILER_BOX = {'extent': [8.1, 1.3, 1.4], 'center': [-6.9, 0.0, 2.6], 'stride_m': 1.0, 'amplitude_deg': 0.0}
+# The trailer's true box, measured as scenarios/prop_boxes.json is (tools/probe_prop_boxes.py: spawned at yaw 0 on a
+# CARLA 1.0 server, 18 Dec): 16.3 m long, 2.65 m wide, from 0.1 m above the road to 4.13 m. The earlier hand-set box
+# (1.3 m half width, its floor 1.2 m up) was 2.5 cm narrow and sat at a car's roof height, so the hazard monitor took it
+# for an object overhead and an ego clipping the body's overhang was no contact.
+TRAILER_BOX = {'extent': [8.15, 1.325, 2.015], 'center': [-6.95, 0.0, 2.115], 'stride_m': 1.0, 'amplitude_deg': 0.0}
 REAR_BEHIND_AXLES = 1.2         # the box's back behind the trailer's tandem middle
 SIDE_IN_M, OUT_M = 34.0, 25.0   # its path: this far into the side road; this far out along the oncoming lane (46 m:
                                 # 19 s for the trailer to reach the ego's lane, the blind run was by first, 16 Dec)
@@ -129,6 +133,7 @@ class Reverse(AtomicBehavior):
                 early = st['in_lead'] is not None and eta <= st['t_conf'] + st['in_lead']
                 if early or eta <= st['t_conf'] - st['lead'] or 0.0 < gap <= v * v / 5.0 + 8.0 or (v < 0.5 and 0.0 < gap < 40.0):
                     h.update(state='reversing', onset_frame=GameTime.get_frame(), onset_time=t)
+                    st['h_tractor'].update(state='reversing', onset_frame=h['onset_frame'], onset_time=t)
                     h['source_info'].update(ego_gap_at_release_m=round(gap, 1), ego_speed_at_release_ms=round(v, 2))
                     write_hazard_log(h)
             self.place()
@@ -140,7 +145,9 @@ class Reverse(AtomicBehavior):
         # clear: the tractor's front axle past the ego's way (into the side road, beyond the conflict)
         if h['state'] == 'reversing' and st['s'] <= st['s_clear']:
             h.update(state='driving', landing_frame=GameTime.get_frame(), cleared_time=t)
+            st['h_tractor'].update(state='driving', landing_frame=h['landing_frame'], cleared_time=t)
             write_hazard_log(h)
+            write_hazard_log(st['h_tractor'])
         return running()
 
 
@@ -244,8 +251,18 @@ def build(scn, cs, a, m, ctx):
             stop_along = entry - 1.0
             break
     stop_at = scn._route_at(stop_along).location
-    h = scn._hazard(dict(a, asset=TRAILER), tl_body, conflict, p1, scn._route_at(entry).get_forward_vector(), conflict,
-                    'lorryreverse', state='armed')
+    # The monitor watches the articulated trailer (its TRAILER_BOX, placed at the trailer's pose every tick), not the raw
+    # body prop: static.prop.boxtrailerreversing is not in scenarios/prop_boxes.json, so the raw prop read CARLA 1.0's
+    # box (world axes at spawn, never following the turn), and the lorry's meshes give the ego no collision events. The
+    # 18 Dec openpilot run overlapped the trailer at 13.0 s at 9 m/s and scored ok (tools/lorry_contact_replay.py).
+    # The tractor, which also backs through the ego's lane, gets its own record (corner_<id>__tractor.json). A stopped
+    # ego in the trailer's sweep is hit too (contact_at_standstill), as for the reversing car.
+    fwd_entry = scn._route_at(entry).get_forward_vector()
+    h = scn._hazard(dict(a, asset=TRAILER), trailer, conflict, p1, fwd_entry, conflict, 'lorryreverse', state='armed')
+    h_tr = scn._hazard(dict(a, asset=TRACTOR), tractor, conflict, p1, fwd_entry, conflict, 'lorryreverse', state='armed')
+    h_tr.update(drivable=False, contact_at_standstill=True, log_name='{}__tractor'.format(scn._spec_id),
+                source_info={'part': 'tractor'})
+    h.update(contact_at_standstill=True)
     h.update(drivable=False, stop_at=stop_at, also_ids=[tr_body.id] + [x.id for x, _ in tr_parts + tl_parts],
              source_info={'stop_before_junction_m': round(entry - stop_along, 1), 'junction': j.id, 'path_m': len(pts), 'side_road_m': len(back), 'conflict_on_path_m': i_conf,
                           'nominal_t_conf_s': round(t_conf, 1), 'rev_ms': v,
@@ -266,7 +283,7 @@ def build(scn, cs, a, m, ctx):
         lamps.append(x)
     st = {'lamps': lamps, 'lamp_side': lamp_side, 't': None, 'path': path, 's': s_start, 's_end': s_end, 's_clear': s_clear, 'v': 0.0, 'vmax': v,
           'tractor': tractor, 'trailer': trailer, 'entry_along': entry, 't_conf': t_conf, 'lead': float(m.get('lead_s', 1.5)),
-          'in_lead': float(m['in_lead_s']) if m.get('in_lead_s') is not None else None}
+          'in_lead': float(m['in_lead_s']) if m.get('in_lead_s') is not None else None, 'h_tractor': h_tr}
     # the warning sign on the ego's right before the junction
     s_along = max(5.0, entry - float(m.get('sign_m', SIGN_M)))
     rtf = scn._route_at(s_along)
@@ -283,7 +300,8 @@ def build(scn, cs, a, m, ctx):
     pre, run = Reverse(scn, h, st, name='LorryReverseEarly'), Reverse(scn, h, st)
     scn._pre_trigger.append(pre)
     scn._extra.append(run)
-    return tl_body, h, None, conflict
+    scn._extra.append(HazardMonitor(scn.ego_vehicles[0], tractor, h_tr))
+    return trailer, h, None, conflict
 
 
 def expert(agent, h, route_points, target_speed, brake, reduced):
