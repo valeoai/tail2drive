@@ -5,7 +5,7 @@
 <p align="center">
 Éloi Zablocki* · Elias Ramzi* · Ellington Kirby · Amaia Cardiel · Monika Wysoczańska · Alexandre Boulch · Andrei Bursuc · Matthieu Cord<br>
 <sub>valeo.ai · Sorbonne Université · Université Grenoble Alpes &nbsp;·&nbsp; * core contributors</sub><br>
-<a href="https://valeoai.github.io/tail2drive/"><b>Project page</b></a>
+<a href="https://valeoai.github.io/tail2drive/"><b>Project page</b></a> · <a href="https://arxiv.org/abs/2612.29206"><b>Paper</b></a>
 </p>
 
 <p align="center"><img src="docs/img/teaser.gif" alt="Twelve Tail2Drive scenarios, each driven by a policy trained on Bench2Drive" width="100%"></p>
@@ -42,7 +42,11 @@ Tail2Drive is released under the [Apache License 2.0](LICENSE).
   title   = {Tail2Drive: A Collaborative Benchmark for Long-Tail Driving},
   author  = {Zablocki, {\'E}loi and Ramzi, Elias and Kirby, Ellington and Cardiel, Amaia and Wysocza{\'n}ska, Monika and
              Boulch, Alexandre and Bursuc, Andrei and Cord, Matthieu},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.29206},
   year    = {2026}
 }
 ```
+
+## Acknowledgments
+
+We thank Milan Bulat for helpful discussions. This work was granted access to the HPC resources of IDRIS under the allocation A0201016203 made by GENCI. This work was supported by the European Union’s Horizon Europe research and innovation programme under grant agreement number 101214398 (ELLIOT).
