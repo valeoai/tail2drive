@@ -14,7 +14,7 @@ Use Linux with an NVIDIA GPU and Docker with NVIDIA Container Toolkit. Docker is
 docker build -t tail2drive -f release/tail2drive-75/Dockerfile .
 ```
 
-The image uses CARLA 1.0 and installs AdditionalMaps and the [pinned evaluator and expert](RUNTIME.md). Download `carla-content-packs.tar.gz` from the [v1.0.0 release](https://github.com/valeoai/tail2drive/releases/tag/v1.0.0) and place it at the repository root. The [pack manifest](pack-manifest.json) lists the required packs.
+The image uses CARLA 1.0 and installs AdditionalMaps and the [pinned evaluator and expert](RUNTIME.md). Download `carla-content-packs.tar.gz` from the [v1.0.1 release](https://github.com/valeoai/tail2drive/releases/tag/v1.0.1) and place it at the repository root. The [pack manifest](pack-manifest.json) lists the required packs.
 
 ```sh
 sha256sum -c release/tail2drive-75/pack-archive.sha256

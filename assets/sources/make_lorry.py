@@ -10,6 +10,9 @@ axles as StepDeckTrailer: the runtime reuses wideload's geometry). License-free,
     BoxTrailerReversing the same, its reversing lamps lit white and the rear amber beacons on (the runtime swaps it in
                         while the lorry backs up)
 
+Since CBLorry 1.0.5 the pack's catalog names BoxTrailer static.prop.lorryboxtrailer and IndicatorLamp
+static.prop.lorryindicatorlamp (CBRunaway and CBCues define boxtrailer and indicatorlamp; tools/check_pack_names.py).
+
     blender -b --python assets/sources/make_lorry.py -- <out dir> [name ...]     (default: all)
 """
 import os

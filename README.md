@@ -25,7 +25,7 @@ Policies run without modification: Tail2Drive uses the sensors, route format and
 
 ## Get started
 
-- **Evaluate a policy:** [install and run the benchmark](release/tail2drive-75/README.md). It needs CARLA 1.0 and the content packs attached to the [v1.0.0 release](https://github.com/valeoai/tail2drive/releases/tag/v1.0.0).
+- **Evaluate a policy:** [install and run the benchmark](release/tail2drive-75/README.md). It needs CARLA 1.0 and the content packs attached to the [v1.0.1 release](https://github.com/valeoai/tail2drive/releases/tag/v1.0.1).
 - **Write a scenario:** [create and check a scenario](release/tail2drive-75/README.md#create-a-scenario).
 - **Contribute:** the long tail has no end, and the benchmark grows generation after generation. [Propose or submit a scenario](release/tail2drive-75/README.md#contribute-a-scenario).
 

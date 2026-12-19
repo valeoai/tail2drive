@@ -30,7 +30,7 @@ if RUNTIME:
     from falling_object import HazardMonitor, write_hazard_log
 
 TRAILER = 'static.prop.boxtrailerreversing'
-TRAILER_PLAIN = 'static.prop.boxtrailer'
+TRAILER_PLAIN = 'static.prop.lorryboxtrailer'
 # The trailer's true box, measured as scenarios/prop_boxes.json is (tools/probe_prop_boxes.py: spawned at yaw 0 on a
 # CARLA 1.0 server, 18 Dec): 16.3 m long, 2.65 m wide, from 0.1 m above the road to 4.13 m. The earlier hand-set box
 # (1.3 m half width, its floor 1.2 m up) was 2.5 cm narrow and sat at a car's roof height, so the hazard monitor took it
@@ -43,7 +43,7 @@ STOP_MARGIN_M = 3.0
 ENGAGE_M = 6.0                  # the lorry starts this far into its reversal (see build)
 MIN_REAR_M = 9.0                # ... but its trailer's back at least this far (along its path) from the ego's lane
 SIGN = 'static.prop.trucksign'
-LAMP = 'static.prop.indicatorlamp'
+LAMP = 'static.prop.lorryindicatorlamp'
 # its turn signal, on the side of the side road:
 # (body, x forward, y towards that side, z) on the tractor (pivot: its rear tandem) and the trailer (pivot: the kingpin)
 # and its yaw on the body (the prop is 0.45 m along its y: 0 faces forwards or backwards, 90 along the side)

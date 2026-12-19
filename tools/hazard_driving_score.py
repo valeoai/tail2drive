@@ -22,7 +22,8 @@ from validated_set import SLOTS
 
 CONTACT_FACTORS = {'vulnerable': 0.50, 'vehicle': 0.60, 'other': 0.65}
 VEHICLE_PROPS = {
-    'static.prop.boxtrailer', 'static.prop.boxtrailerreversing', 'static.prop.haultractor',
+    'static.prop.boxtrailer', 'static.prop.lorryboxtrailer', 'static.prop.boxtrailerreversing',
+    'static.prop.haultractor',
     'static.prop.carriagebuggy', 'static.prop.carriagelandau',
     'static.prop.tramcabfront', 'static.prop.trammiddle', 'static.prop.tramcabrear',
 }

@@ -31,7 +31,7 @@ if RUNTIME:
     from srunner.scenariomanager.timer import GameTime
     from falling_object import write_hazard_log
 
-BOLLARD, SIGN, PAINT, PLATE = ('static.prop.risingbollard', 'static.prop.busgatesign', 'static.prop.busgatepaint',
+BOLLARD, SIGN, PAINT, PLATE = ('static.prop.gatebollard', 'static.prop.busgatesign', 'static.prop.busgatepaint',
                                'static.prop.bollardplate')
 SINK_M = 0.96      # a bollard down: its top just under the road
 SIGN_YAW = 90.0    # the sign's face (Blender -Y) towards the traffic

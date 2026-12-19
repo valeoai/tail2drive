@@ -31,7 +31,7 @@ The blueprint id of a pack prop is `static.prop.` followed by its name in lower 
 | CBForklift | 1.0.0 | `static.prop.forkliftbeacon`, `static.prop.forkliftloaded`, `static.prop.forkliftsign` |
 | CBFurnLift | 1.0.0 | `static.prop.flbalconyopen`, `static.prop.flbalconyshut`, `static.prop.flboom14`, `static.prop.flboom16`, `static.prop.flboom18`, `static.prop.flboom20`, `static.prop.flcarriage`, `static.prop.flplatform`, `static.prop.flrope`, `static.prop.flsofa`, `static.prop.fltrailer`, `static.prop.flturret` |
 | CBFurnLiftSoft | 1.0.0 | `static.prop.flcarriages`, `static.prop.flplatforms`, `static.prop.flropes`, `static.prop.flsofas` |
-| CBGate | 1.0.0 | `static.prop.busgatesign`, `static.prop.risingbollard` |
+| CBGate | 1.0.1 | `static.prop.busgatesign`, `static.prop.gatebollard` |
 | CBGatePaint | 1.0.0 | `static.prop.bollardplate`, `static.prop.busgatepaint` |
 | CBGiveWay | 1.0.0 | `static.prop.givewaysign` |
 | CBGlazier | 1.0.3 | `static.prop.glasslifter`, `static.prop.glasspane`, `static.prop.glassrack` |
@@ -42,7 +42,7 @@ The blueprint id of a pack prop is `static.prop.` followed by its name in lower 
 | CBHaulSoft | 1.0.0 | `static.prop.loosestrapsoft` |
 | CBJpStop | 1.0.1 | `static.prop.jpstopline`, `static.prop.jpstopsign`, `static.prop.jptomare` |
 | CBLeash | 1.0.1 | `static.prop.leadcord050`, `static.prop.leadhandle` |
-| CBLorry | 1.0.4 | `static.prop.boxtrailer`, `static.prop.boxtrailerreversing`, `static.prop.indicatorlamp`, `static.prop.trucksign` |
+| CBLorry | 1.0.5 | `static.prop.boxtrailerreversing`, `static.prop.lorryboxtrailer`, `static.prop.lorryindicatorlamp`, `static.prop.trucksign` |
 | CBLowBridge | 1.0.0 | `static.prop.bridgeabutment`, `static.prop.bridgedeck` |
 | CBLowGrip | 1.0.0 | `static.prop.chippings`, `static.prop.mudtracks`, `static.prop.sanddrift`, `static.prop.wetleaves` |
 | CBMarkings | 1.1.0 | `static.prop.yellowline`, `static.prop.yellowmergeright`, `static.prop.zebrabar` |

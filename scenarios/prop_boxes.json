@@ -1325,6 +1325,19 @@
   ],
   "wrong_at_yaw90": true
  },
+ "static.prop.gatebollard": {
+  "extent": [
+   0.112,
+   0.112,
+   0.457
+  ],
+  "location": [
+   0.0,
+   -0.0,
+   0.457
+  ],
+  "wrong_at_yaw90": false
+ },
  "static.prop.gnome": {
   "extent": [
    0.183,
@@ -2341,14 +2354,14 @@
  },
  "static.prop.risingbollard": {
   "extent": [
-   0.112,
-   0.112,
-   0.457
+   0.117,
+   0.124,
+   0.41
   ],
   "location": [
    0.0,
    -0.0,
-   0.457
+   0.39
   ],
   "wrong_at_yaw90": false
  },

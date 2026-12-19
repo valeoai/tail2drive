@@ -163,9 +163,9 @@
  },
  {
   "pack": "CBGate",
-  "version": "1.0.0",
-  "directory": "CBGate-1.0.0",
-  "manifest_sha256": "d5455c26e35cd8b21c22554ec1716874e825618f0ac4b57d123caaf4b98235b0"
+  "version": "1.0.1",
+  "directory": "CBGate-1.0.1",
+  "manifest_sha256": "a5ae2179e6678cc191d59c6e4af7c96e7d46c8c15d29122ea3d18249406ef098"
  },
  {
   "pack": "CBGatePaint",
@@ -229,9 +229,9 @@
  },
  {
   "pack": "CBLorry",
-  "version": "1.0.4",
-  "directory": "CBLorry-1.0.4",
-  "manifest_sha256": "facf5f16cdfb7b81dc505322727ec810df7b365be1d28523b0a977a0daba67dc"
+  "version": "1.0.5",
+  "directory": "CBLorry-1.0.5",
+  "manifest_sha256": "497ad65c7db5ca19e064bb19b542e45465da15621758b6312ceda224bd9ac7d8"
  },
  {
   "pack": "CBLowBridge",
