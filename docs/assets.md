@@ -1,6 +1,6 @@
 # Content-pack asset ids
 
-The blueprint id of a pack prop is `static.prop.` followed by its name in lower case (`scenarios/packs.py`). These are the ids each pack of the [pack manifest](../release/tail2drive-75/pack-manifest.json) provides. CARLA's own blueprints (`vehicle.*`, `walker.*`, `static.prop.*` of the base game) are listed by `carla.World.get_blueprint_library()`.
+The blueprint id of a pack prop is `static.prop.` followed by its name in lower case (`scenarios/packs.py`). These are the ids each pack of the [pack manifest](../release/tail2drive-75/pack-manifest.json) provides. CARLA's own blueprints (`vehicle.*`, `walker.*`, `static.prop.*` of the base game) are listed by `carla.World.get_blueprint_library()`. The sources and licences of the animal models are in [ANIMALS.md](../assets/sources/ANIMALS.md).
 
 | Pack | Version | Blueprint ids |
 | --- | --- | --- |
